@@ -214,6 +214,19 @@ const page = `<!doctype html>
   (function () {
     var f = function (n) { return Number(n).toLocaleString('en-US'); };
     var utc = function (d, o) { return new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o)); };
+      // Bots also ask for paths that don't exist (guesses, old links, probes). Mark those so the list stays accurate.
+      function markMissing(tbl) {
+        [].forEach.call(tbl.tBodies[0].rows, function (r) {
+          var p = r.cells[0].textContent;
+          if (!p || p.charAt(0) !== '/') return;
+          fetch(p, { method: 'HEAD', cache: 'no-store' }).then(function (x) {
+            if (x.status !== 404) return;
+            var t = document.createElement('span'); t.className = 'tag warn'; t.textContent = 'not a page here';
+            t.title = 'This path does not exist on the site; the bot asked for it anyway (404)';
+            r.cells[0].appendChild(t);
+          }).catch(function () {});
+        });
+      }
     function fill(tbl, list, more) {
       var tb = tbl.tBodies[0] || tbl.appendChild(document.createElement('tbody'));
       if (!list.length) { var r0 = tb.insertRow(), c0 = r0.insertCell(); c0.colSpan = 3; c0.textContent = 'None yet'; return; }
@@ -241,7 +254,7 @@ const page = `<!doctype html>
       fill(document.getElementById('list7'), d.last7.bots, true);
       fill(document.getElementById('listAll'), d.allTime.bots);
       fill(document.getElementById('listDay'), d.daily.slice().reverse().map(function (x) { return { name: utc(x.day, { weekday: 'short', month: 'short', day: 'numeric' }), count: x.requests }; }));
-      if (d.pages7 && d.pages7.length) { fill(document.getElementById('listPages'), d.pages7.map(function (x) { return { name: x.path, count: x.count }; })); document.getElementById('pageBox').hidden = false; }
+      if (d.pages7 && d.pages7.length) { fill(document.getElementById('listPages'), d.pages7.map(function (x) { return { name: x.path, count: x.count }; })); document.getElementById('pageBox').hidden = false; markMissing(document.getElementById('listPages')); }
       if (d.tools7) { var tl = document.getElementById('tools'); tl.textContent = 'Not counted as bots: ' + f(d.tools7) + ' requests from developer tools and scripts (such as curl) in the last 7 days.'; tl.hidden = false; }
       document.getElementById('totals').hidden = false; document.getElementById('cols').hidden = false;
       status.textContent = 'Counting since ' + since + ' (UTC). Updated ' + new Date(d.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) + '.';

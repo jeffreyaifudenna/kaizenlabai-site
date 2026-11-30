@@ -64,6 +64,19 @@
   <script>
     (function () {
       var f = function (n) { return Number(n).toLocaleString('en-US'); };
+      // Bots also ask for paths that don't exist (guesses, old links, probes). Mark those so the list stays accurate.
+      function markMissing(tbl) {
+        [].forEach.call(tbl.tBodies[0].rows, function (r) {
+          var p = r.cells[0].textContent;
+          if (!p || p.charAt(0) !== '/') return;
+          fetch(p, { method: 'HEAD', cache: 'no-store' }).then(function (x) {
+            if (x.status !== 404) return;
+            var t = document.createElement('span'); t.className = 'tag warn'; t.textContent = 'not a page here';
+            t.title = 'This path does not exist on the site; the bot asked for it anyway (404)';
+            r.cells[0].appendChild(t);
+          }).catch(function () {});
+        });
+      }
       function fill(tbl, list, more) {
         var tb = tbl.tBodies[0] || tbl.appendChild(document.createElement('tbody'));
         if (!list.length) { var r = tb.insertRow(), c = r.insertCell(); c.className = 'empty'; c.colSpan = 3; c.textContent = 'None yet'; return; }
@@ -92,7 +105,7 @@
         fill(document.getElementById('list7'), d.last7.bots, true);
         fill(document.getElementById('listAll'), d.allTime.bots);
         if (d.daily && d.daily.length) { fill(document.getElementById('listDay'), d.daily.slice().reverse().map(function (x) { return { name: new Date(x.day + 'T00:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }), count: x.requests }; })); document.getElementById('dayBox').hidden = false; }
-        if (d.pages7 && d.pages7.length) { fill(document.getElementById('listPages'), d.pages7.map(function (x) { return { name: x.path, count: x.count }; })); document.getElementById('pageBox').hidden = false; }
+        if (d.pages7 && d.pages7.length) { fill(document.getElementById('listPages'), d.pages7.map(function (x) { return { name: x.path, count: x.count }; })); document.getElementById('pageBox').hidden = false; markMissing(document.getElementById('listPages')); }
         document.getElementById('totals').hidden = false; document.getElementById('cols').hidden = false;
         var upd = new Date(d.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
         status.textContent = 'Counting since ' + since + ' (UTC). Updated ' + upd + '.';
