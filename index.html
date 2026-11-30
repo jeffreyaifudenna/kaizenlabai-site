@@ -86,7 +86,6 @@
   .bp table { width:100%; border-collapse:collapse; font-size:1rem; }
   .bp th { color:#a8996f; font-size:.74rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; text-align:left; padding:.25rem .2rem; border-bottom:1px solid #3a3222; }
   .bp td { color:#f2ead8; padding:.42rem .2rem; border-bottom:1px solid #1d1b16; overflow-wrap:anywhere; }
-  .bp td a { color:#f2ead8; text-decoration-color:#6a5a36; } .bp td a:hover { color:var(--gold); }
   .bp .n { text-align:right; color:var(--gold); font-variant-numeric:tabular-nums; white-space:nowrap; }
   .bp .vt { display:inline-block; margin-left:.35rem; padding:0 .35rem; border-radius:6px; font-size:.72rem; vertical-align:1px; white-space:nowrap; }
   .bp .vt.ok { color:#9fd18b; border:1px solid #3f5a33; } .bp .vt.warn { color:#e8a37a; border:1px solid #6a3f28; }
@@ -405,7 +404,7 @@
   <section class="kwin devview" id="dev" role="dialog" aria-label="Terminal"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TERMINAL</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b txt" data-kw="close" id="devX" aria-label="Exit the terminal">Exit</button></div><div class="kw-body" id="devBody"><div>KaizenLabAI
 AI experiments. A little better every day.
 
-Sections<dl class="dsec"><dt>Learning</dt><dd>Educational AI videos on YouTube<br>Video: <a href="https://www.youtube.com/watch?v=diDHi31MHFA">21 Layers from the Edge of the Universe</a></dd><dt>Agents</dt><dd>AI workers (coming soon)</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited my sites</a> (live counts)</dd></dl>
+Sections<dl class="dsec"><dt>Learning</dt><dd>Educational AI videos on YouTube<br>Video: <a href="https://www.youtube.com/watch?v=diDHi31MHFA">21 Layers from the Edge of the Universe</a></dd><dt>Agents</dt><dd>AI workers (coming soon)</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
 Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class="tout" id="tout">Type a command below. Esc or "exit" to leave.
 </div><form id="tf" autocomplete="off"><label for="tin">kaizen@lab:~$</label><input id="tin" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></form></div></div>
   </section>
@@ -1251,12 +1250,6 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           d.daily.map(function (x) { return '<div><em>' + (x.requests ? f(x.requests) : '') + '</em><i style="height:' + Math.round(x.requests / mx * 70) + 'px"></i></div>'; }).join('') +
           '</div><div class="bp-days" aria-hidden="true">' + d.daily.map(function (x) { return '<span>' + date(x.day, { weekday: 'short' }) + '</span>'; }).join('') + '</div>';
       }
-      // by site
-      if (d.sites && d.sites.length > 1) {
-        h += '<h3>By site</h3><table><thead><tr><th>Site</th><th class="n">7 days</th><th class="n">All time</th></tr></thead><tbody>' + d.sites.map(function (s) {
-          return '<tr><td>' + (s.url ? '<a href="' + e(s.url) + '">' + e(s.name) + '</a>' : e(s.name)) + '</td><td class="n">' + f(s.last7) + '</td><td class="n">' + f(s.allTime) + '</td></tr>';
-        }).join('') + '</tbody></table>';
-      }
       // every bot
       h += '<h3>Bots, last 7 days</h3>';
       if (d.last7.bots.length) {
@@ -1267,14 +1260,14 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       } else h += '<p class="note">None in the last 7 days.</p>';
       // pages they read
       if (d.pages7 && d.pages7.length) {
-        h += '<h3>What they read, last 7 days</h3><table><tbody>' + d.pages7.map(function (x) { return '<tr><td>' + e(x.where || x.path) + '</td><td class="n">' + f(x.count) + '</td></tr>'; }).join('') + '</tbody></table>';
+        h += '<h3>What they read, last 7 days</h3><table><tbody>' + d.pages7.map(function (x) { return '<tr><td>' + e(x.path) + '</td><td class="n">' + f(x.count) + '</td></tr>'; }).join('') + '</tbody></table>';
       }
       // all time
       if (d.allTime.bots.length) {
         h += '<h3>All time, since ' + e(since) + '</h3><table><tbody>' + d.allTime.bots.map(function (b) { return '<tr><td>' + e(b.name) + '</td><td class="n">' + f(b.count) + '</td></tr>'; }).join('') + '</tbody></table>';
       }
       h += '<p class="note">' + (d.tools7 ? 'Not counted as bots: ' + f(d.tools7) + ' requests from developer tools (curl and the like) in the last 7 days. ' : '') +
-        'How we count: each site&rsquo;s own request log. A visit counts when its browser name says it is a bot. Visitors is an estimate made from a one-way scramble, so no addresses are kept. Googlebot, Bingbot, GPTBot, OAI-SearchBot and ChatGPT-User are checked against the addresses Google, Microsoft and OpenAI publish. Bots that pretend to be a normal browser are not counted.</p></div>' +
+        'How we count: our own request log. A visit counts when its browser name says it is a bot. Visitors is an estimate made from a one-way scramble, so no addresses are kept. Googlebot, Bingbot, GPTBot, OAI-SearchBot and ChatGPT-User are checked against the addresses Google, Microsoft and OpenAI publish. Bots that pretend to be a normal browser are not counted.</p></div>' +
         '<div class="bp-btns"><a class="pbtn" href="/bots/">Full page</a> <button type="button" class="pbtn" data-radar>Bot radar</button></div>';
       window.kzBotsHtml = h;
     });

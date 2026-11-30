@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bots · KaizenLabAI</title>
-<meta name="description" content="Self-identified bots that visited kaizenlabai.com and my other sites, counted by their servers.">
+<meta name="description" content="Self-identified bots that visited kaizenlabai.com, counted by our server.">
 <meta property="og:title" content="Bots · KaizenLabAI">
-<meta property="og:description" content="Self-identified bots that visited kaizenlabai.com and my other sites, counted by their servers.">
+<meta property="og:description" content="Self-identified bots that visited kaizenlabai.com, counted by our server.">
 <meta property="og:image" content="https://www.kaizenlabai.com/logo.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kaizenlabai.com/bots/">
@@ -28,9 +28,6 @@
   .stat { border:1px solid #3a3222; border-radius:14px; padding:1rem 1.4rem; min-width:170px; }
   .stat b { display:block; font-size:2.2rem; color:#e5b84c; font-variant-numeric:tabular-nums; }
   .stat span { color:#a8996f; font-size:.85rem; }
-  .cols .wide { grid-column:1 / -1; }
-  td a { color:#e9dcc0; text-decoration-color:#6a5a36; } td a:hover { color:#e5b84c; }
-  td.top { color:#a8996f; font-size:.88rem; padding-left:1rem; } th.top { padding-left:1rem; }
   .cols { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; width:min(720px, 100%); margin-top:2rem; text-align:left; }
   @media (max-width: 600px) { .cols { grid-template-columns:1fr; } }
   h2 { color:#d9c08a; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.5rem; }
@@ -49,14 +46,13 @@
 <body>
   <a class="home" href="/"><img src="/logo.webp" alt="">KaizenLabAI</a>
   <h1>Bots</h1>
-  <p class="lead">Bots that visited my sites and said who they are.</p>
+  <p class="lead">Bots that visited this site and said who they are.</p>
   <div class="totals" id="totals" hidden>
     <div class="stat"><b id="t7"></b><span>requests, last 7 days</span></div>
     <div class="stat"><b id="v7"></b><span>different visitors (estimate)</span></div>
     <div class="stat"><b id="tAll"></b><span id="sinceLbl">all time</span></div>
   </div>
   <div class="cols" id="cols" hidden>
-    <div class="wide" id="siteBox" hidden><h2>By site</h2><table id="listSites"><thead><tr><th>Site</th><th class="n">Last 7 days</th><th class="n">All time</th><th class="top">Top bot, 7 days</th></tr></thead><tbody></tbody></table></div>
     <div><h2>Last 7 days</h2><table id="list7"><thead><tr><th>Bot</th><th class="n">Requests</th><th class="n">Visitors</th></tr></thead></table></div>
     <div><h2>All time</h2><table id="listAll"></table></div>
     <div id="dayBox" hidden><h2>Each day (UTC)</h2><table id="listDay"></table></div>
@@ -64,7 +60,7 @@
   </div>
   <p class="empty" id="status">Loading counts&hellip;</p>
   <p class="tools" id="tools" hidden></p>
-  <p class="src" id="src">Source: each site&rsquo;s own server log of page requests whose browser name (user agent) says it is a bot, such as GPTBot or Googlebot. Bots that pretend to be a normal browser are not counted. Requests: every page or file a bot asked for. Visitors: an estimate of different bots, from a one-way scramble of address and browser name (no addresses are kept). Verified: for Googlebot, Bingbot, GPTBot, OAI-SearchBot and ChatGPT-User we check the visit came from the addresses Google, Microsoft and OpenAI publish; a visit that uses the name from anywhere else is marked unverified. Developer tools such as curl are counted apart, not as bots.</p>
+  <p class="src" id="src">Source: our own server log of page requests whose browser name (user agent) says it is a bot, such as GPTBot or Googlebot. Bots that pretend to be a normal browser are not counted. Requests: every page or file a bot asked for. Visitors: an estimate of different bots, from a one-way scramble of address and browser name (no addresses are kept). Verified: for Googlebot, Bingbot, GPTBot, OAI-SearchBot and ChatGPT-User we check the visit came from the addresses Google, Microsoft and OpenAI publish; a visit that uses the name from anywhere else is marked unverified. Developer tools such as curl are counted apart, not as bots.</p>
   <script>
     (function () {
       var f = function (n) { return Number(n).toLocaleString('en-US'); };
@@ -96,19 +92,7 @@
         fill(document.getElementById('list7'), d.last7.bots, true);
         fill(document.getElementById('listAll'), d.allTime.bots);
         if (d.daily && d.daily.length) { fill(document.getElementById('listDay'), d.daily.slice().reverse().map(function (x) { return { name: new Date(x.day + 'T00:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }), count: x.requests }; })); document.getElementById('dayBox').hidden = false; }
-        if (d.pages7 && d.pages7.length) { fill(document.getElementById('listPages'), d.pages7.map(function (x) { return { name: x.where || x.path, count: x.count }; })); document.getElementById('pageBox').hidden = false; }
-        if (d.sites && d.sites.length > 1) {
-          var sb = document.getElementById('listSites').tBodies[0];
-          d.sites.forEach(function (s) {
-            var r = sb.insertRow(), nm = r.insertCell();
-            if (s.url) { var a = document.createElement('a'); a.href = s.url; a.textContent = s.name; nm.appendChild(a); } else nm.textContent = s.name;
-            if (s.since && s.since !== d.since) nm.title = 'Counting since ' + s.since + ' (UTC)';
-            var c7 = r.insertCell(); c7.className = 'n'; c7.textContent = f(s.last7);
-            var ca = r.insertCell(); ca.className = 'n'; ca.textContent = f(s.allTime);
-            var tp = r.insertCell(); tp.className = 'top'; tp.textContent = s.bots && s.bots.length ? s.bots[0].name : '\u2013';
-          });
-          document.getElementById('siteBox').hidden = false;
-        }
+        if (d.pages7 && d.pages7.length) { fill(document.getElementById('listPages'), d.pages7.map(function (x) { return { name: x.path, count: x.count }; })); document.getElementById('pageBox').hidden = false; }
         document.getElementById('totals').hidden = false; document.getElementById('cols').hidden = false;
         var upd = new Date(d.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
         status.textContent = 'Counting since ' + since + ' (UTC). Updated ' + upd + '.';

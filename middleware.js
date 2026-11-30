@@ -7,12 +7,6 @@
 //   bots:v:d:<day> / bots:x:d:<day> verified / unverified requests, for bots whose operators publish addresses
 //   bots:p:d:<day>                 which of our pages and files bots asked for
 //   tools:d:<day>                  developer tools and scripts (curl etc.), kept out of the bot counts
-// Written only by the other sites (their middleware.js, made by tools/make-satellite.mjs), on top of the keys above:
-//   bots:s:since / bots:s:all      per site: first day counted / all-time requests
-//   bots:s:d:<day>                 per site: requests that day
-//   bots:s:b:d:<day>:<site>        per site: requests per bot name that day
-//   bots:p:d:<day> fields "<site>|<path>" (this hub's own fields are plain paths)
-// The keys above are the all-sites totals; the hub's own share is the total minus the other sites (api/bots.js).
 import { botName, isTool, verify, visitorHash, redisConfig, redisPipeline, day } from './lib/bots.js';
 
 export const config = {
