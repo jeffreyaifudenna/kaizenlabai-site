@@ -7,7 +7,7 @@
 //   bots:v:d:<day> / bots:x:d:<day> verified / unverified requests, for bots whose operators publish addresses
 //   bots:p:d:<day>                 which of our pages and files bots asked for
 //   tools:d:<day>                  developer tools and scripts (curl etc.), kept out of the bot counts
-//   bots:ua:d:<day>                user agents of "Other bots" (sorted set, member = user agent, score = requests; top UA_KEEP kept)
+//   bots:ua:d:<day>                user agents of "Other bots" (sorted set, member = user agent, score = requests; top UA_KEEP kept; kept 90 days)
 //   bots:uh:d:<day>                same, for visits that tripped the catch-all but look like a person's browser (not counted as bots)
 import { botName, isTool, maybePerson, verify, visitorHash, redisConfig, redisPipeline, day, UA_KEEP, UA_MAX } from './lib/bots.js';
 
@@ -17,9 +17,10 @@ export const config = {
 };
 
 const TEN_DAYS = 60 * 60 * 24 * 10;
+const NINETY_DAYS = 60 * 60 * 24 * 90; // only the user-agent lists, so unnamed bots can be reviewed over time
 
 function logUa(key, ua) {
-  return [['ZINCRBY', key, 1, ua.slice(0, UA_MAX)], ['ZREMRANGEBYRANK', key, 0, -(UA_KEEP + 1)], ['EXPIRE', key, TEN_DAYS]];
+  return [['ZINCRBY', key, 1, ua.slice(0, UA_MAX)], ['ZREMRANGEBYRANK', key, 0, -(UA_KEEP + 1)], ['EXPIRE', key, NINETY_DAYS]];
 }
 
 async function count(request, name, tool, person) {
