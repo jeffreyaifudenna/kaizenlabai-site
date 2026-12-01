@@ -53,8 +53,9 @@
   <div class="stage" id="stage" hidden></div>
   <div class="vgrid">
   <!-- New series thumbnail: the playlist cover, saved here. After a video is public you can swap src to https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg -->
-  <a class="video" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series on YouTube: Zen the Pet Rock Tries to Go to Space">
+  <a class="video" data-yt="videoseries" data-list="PLEYwBomKgABs" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series: Zen the Pet Rock Tries to Go to Space">
     <img src="/videos/zen-pet-rock.jpg" alt="Zen the Pet Rock Tries to Go to Space" width="854" height="480" loading="lazy">
+    <span class="play" aria-hidden="true"></span>
   </a>
   <a class="video" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe">
     <img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg'" alt="21 Layers from the Edge of the Universe" width="1280" height="720" loading="lazy">
@@ -69,7 +70,7 @@
       var t = e.target.closest('a[data-yt]'); if (!t || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       var f = document.createElement('iframe'); f.title = t.getAttribute('aria-label').replace(/^Watch [^:]*: /, '');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1' + (t.dataset.list ? '&list=' + t.dataset.list : '');
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
       stage.replaceChildren(f); stage.hidden = false; this.classList.add('playing');
       document.querySelectorAll('.vgrid .on').forEach(function (x) { x.classList.remove('on'); }); t.classList.add('on');
