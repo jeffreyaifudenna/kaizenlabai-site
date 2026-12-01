@@ -62,7 +62,9 @@
   body.secopen h1 { font-size:clamp(2.25rem, min(10vw, 8vh), 5.5rem); margin-top:1rem; }
   body.secopen nav { margin-top:clamp(.9rem, 2.5vh, 1.5rem); }
   .panel { width:min(760px, 100%); overflow:hidden; height:0; }
-  .panel.wide { width:min(760px, 100%, calc((100dvh - 470px) * 1.78)); min-width:min(320px, 100%); }
+  .panel.wide { width:100%; }
+  @media (min-width:720px) { .panel.wide { width:min(1040px, 100%, calc((100dvh - 400px) * 3.56)); min-width:min(560px, 100%); } }
+  .panel.wide.playing { width:min(1040px, 100%, calc((100dvh - 130px) * 1.42)); min-width:min(320px, 100%); }
   .panel-in { margin-top:18px; padding:22px 24px; border:1px solid var(--gold); border-radius:16px; background:#0d0d0b; text-align:center; opacity:0; transform:translateY(10px); transition:opacity .36s ease .14s, transform .48s cubic-bezier(.22,1,.36,1) .14s; }
   .panel.open .panel-in { opacity:1; transform:none; }
   .panel h2 { color:var(--gold); font-size:1.6rem; }
@@ -106,12 +108,17 @@
   .panel-in.media .play { width:76px; height:76px; }
   .panel-in.media .play::after { left:29px; top:22px; border-width:15px 0 15px 24px; }
   .panel-in.media .pbtn { margin:16px 0 18px; }
-  .panel-in.media .vgrid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--gold); border-bottom:1px solid var(--gold); }
+  .panel-in.media .vgrid { display:grid; grid-template-columns:1fr; gap:2px; background:var(--gold); border-bottom:1px solid var(--gold); }
   .panel-in.media .vgrid > :last-child:nth-child(odd) { grid-column:1 / -1; }
   .panel-in.media .ystage { aspect-ratio:16/9; background:#000; border-bottom:1px solid var(--gold); }
   .panel-in.media .thumb.on { opacity:.55; }
-  .panel-in.media .vgrid .play { width:52px; height:52px; }
-  .panel-in.media .vgrid .play::after { left:20px; top:12px; border-width:12px 0 12px 17px; }
+  @media (min-width:720px) { .panel-in.media .vgrid { grid-template-columns:1fr 1fr; } }
+  /* once a video plays, the thumbnails shrink to a strip under the big player */
+  .panel.playing .panel-in.media .vgrid { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:8px; background:none; }
+  .panel.playing .panel-in.media .vgrid .thumb { width:calc(50% - 4px); border-radius:8px; }
+  @media (min-width:720px) { .panel.playing .panel-in.media .vgrid .thumb { width:calc(25% - 6px); } }
+  .panel.playing .panel-in.media .vgrid .play { width:44px; height:44px; }
+  .panel.playing .panel-in.media .vgrid .play::after { left:16px; top:10px; border-width:10px 0 10px 15px; }
   nav a.active { background:var(--gold); color:#050505; }
   nav { display:grid; grid-template-columns:repeat(4, auto); gap:14px; margin-top:clamp(1.25rem, 4vh, 2.25rem); }
   nav a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.4rem; border:1px solid var(--gold); border-radius:999px; color:var(--gold); text-decoration:none; font-size:clamp(1rem, 1.4vw, 1.15rem); letter-spacing:.02em; transition:background .15s ease, color .15s ease; }
@@ -1323,7 +1330,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           document.body.appendChild(ghost);
         }
         // jump straight to the end layout...
-        document.body.classList.toggle('secopen', !!id); panel.classList.toggle('wide', id === 'videos'); panel.classList.remove('open');
+        document.body.classList.toggle('secopen', !!id); panel.classList.toggle('wide', id === 'videos'); panel.classList.remove('open', 'playing');
         if (id) { cur = id; inner.innerHTML = id === 'bots' ? window.kzBotsHtml : S[id]; inner.classList.toggle('media', id === 'videos'); fitBp(); setH(true); history.replaceState(null, '', '#' + id); }
         else { cur = null; setH(false); history.replaceState(null, '', location.pathname); }
         var last = rects();
@@ -1369,7 +1376,8 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var st = inner.querySelector('.ystage'); if (!st) { st = document.createElement('div'); st.className = 'ystage'; (t.closest('.vgrid') || t).before(st); }
         st.replaceChildren(f);
         Array.prototype.forEach.call(inner.querySelectorAll('.thumb.on'), function (x) { x.classList.remove('on'); }); t.classList.add('on');
-        setH(true);
+        panel.classList.add('playing'); setH(true);
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
       window.addEventListener('resize', function () { if (cur) { fitBp(); setH(true); } });
       window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning') k = 'videos'; if (S[k] && k !== cur) show(k, true); });
