@@ -26,8 +26,9 @@
   p { color:#d9c08a; font-size:clamp(1.05rem, 3.6vw, 1.6rem); margin-top:1rem; }
   .soon { display:inline-block; margin-top:2rem; padding:.4rem 1rem; border:1px solid #3a3222; border-radius:999px; color:#a8996f; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
   .btn { display:inline-block; margin-top:1.75rem; padding:.75rem 1.5rem; border:1px solid #e5b84c; border-radius:999px; color:#e5b84c; text-decoration:none; font-size:1rem; transition:background .15s ease, color .15s ease; }
-  .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:0 12px; margin-top:.75rem; }
-  .btns .btn { margin-top:1rem; }
+  .vgrid { display:grid; gap:16px; width:min(1040px, 100%); margin-top:2rem; }
+  .vgrid .video { width:100%; margin-top:0; }
+  @media (min-width:720px) { .vgrid { grid-template-columns:1fr 1fr; } }
   .btn:focus-visible { background:#e5b84c; color:#050505; }
   @media (hover:hover) { .btn:hover { background:#e5b84c; color:#050505; } }
   .video { display:block; position:relative; width:min(760px, 100%); aspect-ratio:16/9; margin-top:2rem; border:1px solid #e5b84c; border-radius:14px; overflow:hidden; }
@@ -44,14 +45,17 @@
 <body>
   <a class="home" href="/"><img src="/logo.webp" alt="">KaizenLabAI</a>
   <h1>Videos</h1>
+  <div class="vgrid">
+  <!-- New series thumbnail: the playlist cover, saved here. After a video is public you can swap src to https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg -->
+  <a class="video" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series on YouTube: Zen the Pet Rock Tries to Go to Space">
+    <img src="/videos/zen-pet-rock.jpg" alt="Zen the Pet Rock Tries to Go to Space" width="854" height="480" loading="lazy">
+  </a>
   <a class="video" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe">
     <img src="https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg" alt="21 Layers from the Edge of the Universe" width="480" height="360" loading="lazy">
     <span class="play" aria-hidden="true"></span>
   </a>
-  <div class="btns">
-    <a class="btn" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">New: Zen the Pet Rock</a>
-    <a class="btn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>
   </div>
+  <a class="btn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>
   <script>
     // Play the video right here on the page (privacy-enhanced YouTube player), never on a new page
     document.querySelector('a[data-yt]').addEventListener('click', function (e) {

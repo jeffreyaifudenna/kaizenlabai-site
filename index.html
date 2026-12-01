@@ -105,8 +105,10 @@
   .panel-in.media .thumb { width:100%; margin:0; border:0; border-radius:0; }
   .panel-in.media .play { width:76px; height:76px; }
   .panel-in.media .play::after { left:29px; top:22px; border-width:15px 0 15px 24px; }
-  .panel-in.media .vbtns { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 12px; margin:16px 12px 18px; }
-  .panel-in.media .vbtns .pbtn { margin:0; }
+  .panel-in.media .pbtn { margin:16px 0 18px; }
+  .panel-in.media .vgrid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--gold); border-bottom:1px solid var(--gold); }
+  .panel-in.media .vgrid .play { width:52px; height:52px; }
+  .panel-in.media .vgrid .play::after { left:20px; top:12px; border-width:12px 0 12px 17px; }
   nav a.active { background:var(--gold); color:#050505; }
   nav { display:grid; grid-template-columns:repeat(4, auto); gap:14px; margin-top:clamp(1.25rem, 4vh, 2.25rem); }
   nav a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.4rem; border:1px solid var(--gold); border-radius:999px; color:var(--gold); text-decoration:none; font-size:clamp(1rem, 1.4vw, 1.15rem); letter-spacing:.02em; transition:background .15s ease, color .15s ease; }
@@ -1288,7 +1290,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
     // Sections open in a panel below the buttons, on the same page (links still work without JavaScript)
     (function () {
       var S = {
-        'videos': '<a class="thumb" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe"><img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg\'" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><div class="vbtns"><a class="pbtn" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">New: Zen the Pet Rock</a><a class="pbtn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a></div>',
+        'videos': '<div class="vgrid"><a class="thumb" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series on YouTube: Zen the Pet Rock Tries to Go to Space"><img src="/videos/zen-pet-rock.jpg" alt="" loading="lazy"></a><a class="thumb" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe"><img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg\'" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div><a class="pbtn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>',
         'agents': '<h2>Agents</h2><p>AI workers.</p><span class="soon">Coming soon</span>',
         'open-source': '<h2>Open Source</h2><p>Code from the lab, open for anyone to use and build on.</p><a class="pbtn" href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a> <a class="pbtn" href="https://github.com/jeffreyaifudenna">All projects on GitHub</a>'
       };
