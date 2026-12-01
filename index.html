@@ -61,7 +61,7 @@
   body.secopen .logo { width:min(200px, 34vw, 13vh); }
   body.secopen h1 { font-size:clamp(2.25rem, min(10vw, 8vh), 5.5rem); margin-top:1rem; }
   body.secopen nav { margin-top:clamp(.9rem, 2.5vh, 1.5rem); }
-  .panel { width:min(760px, 100%); overflow:hidden; height:0; }
+  .panel { width:min(1040px, 100%); overflow:hidden; height:0; }
   .panel.wide { width:100%; }
   @media (min-width:720px) { .panel.wide { width:min(1040px, 100%, calc((100dvh - 400px) * 3.56)); min-width:min(560px, 100%); } }
   .panel.wide.playing { width:min(1040px, 100%, calc((100dvh - 130px) * 1.42)); min-width:min(320px, 100%); }
@@ -119,6 +119,24 @@
   @media (min-width:720px) { .panel.playing .panel-in.media .vgrid .thumb { width:calc(25% - 6px); } }
   .panel.playing .panel-in.media .vgrid .play { width:44px; height:44px; }
   .panel.playing .panel-in.media .vgrid .play::after { left:16px; top:10px; border-width:10px 0 10px 15px; }
+  /* Wider screens: every section box opens big, with type sized to match */
+  .panel-in:not(.media):not(:has(.bp)) { min-height:clamp(240px, 40vh, 384px); display:flex; flex-flow:row wrap; justify-content:center; align-content:center; column-gap:.75rem; }
+  .panel-in:not(.media):not(:has(.bp)) > :is(h2, p) { flex:0 0 100%; }
+  @media (min-width:720px) {
+    .panel-in { padding:clamp(28px, 5.5vh, 56px) clamp(28px, 4vw, 56px); }
+    .panel h2 { font-size:clamp(1.8rem, 2.6vw, 2.4rem); }
+    .panel p { font-size:clamp(1.15rem, 1.7vw, 1.4rem); margin-top:.7rem; }
+    .panel .pbtn { min-height:56px; padding:0 1.8rem; font-size:1.15rem; margin-top:1.4rem; }
+    .panel button.pbtn { font-size:1.15rem; }
+    .panel .soon { font-size:1rem; padding:.5rem 1.2rem; margin-top:1.4rem; }
+    .panel .src, .bp .note { font-size:1rem; }
+    .panel-in:has(.bp) { padding-block:24px; } .panel .bp-btns .pbtn { margin-top:1rem; }
+    .bp-tot { gap:14px; } .bp-tot div { padding:1rem .6rem; }
+    .bp-tot b { font-size:2.4rem; } .bp-tot span { font-size:.95rem; }
+    .bp h3 { font-size:.92rem; margin-top:1.5rem; }
+    .bp-trend em { font-size:.92rem; } .bp-days span { font-size:.85rem; }
+    .bp table { font-size:1.1rem; } .bp th { font-size:.82rem; } .bp td { padding:.55rem .3rem; }
+  }
   nav a.active { background:var(--gold); color:#050505; }
   nav { display:grid; grid-template-columns:repeat(4, auto); gap:14px; margin-top:clamp(1.25rem, 4vh, 2.25rem); }
   nav a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.4rem; border:1px solid var(--gold); border-radius:999px; color:var(--gold); text-decoration:none; font-size:clamp(1rem, 1.4vw, 1.15rem); letter-spacing:.02em; transition:background .15s ease, color .15s ease; }
@@ -1310,7 +1328,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var bp = inner.querySelector('.bp'); if (!bp) return;
         bp.style.maxHeight = '0px';
         var heroEl = document.querySelector('.hero'), rest = heroEl.offsetHeight - panel.offsetHeight + inner.offsetHeight + 18; // page height with the stats folded away
-        bp.style.maxHeight = Math.max(160, Math.min(innerHeight - 40 - rest, 560)) + 'px';
+        bp.style.maxHeight = Math.max(innerWidth >= 720 ? 320 : 160, Math.min(innerHeight - 40 - rest, 640)) + 'px'; // on a short desktop screen the page scrolls a little instead of squeezing the stats
       }
       function setH(open) { panel.style.height = open ? (inner.offsetHeight + 18) + 'px' : '0px'; }
       var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'cubic-bezier(.22,1,.36,1)', MS = 480;
