@@ -5,7 +5,9 @@
 //   tools7:  requests from developer tools and scripts (not counted as bots),
 //   daily:   [{ day, requests, visitors }] oldest first, last 7 days
 //   pages7:  [{ path, count }] which pages and files bots asked for, last 7 days
-//   verifiable: bot names whose operators publish their addresses }
+//   verifiable: bot names whose operators publish their addresses
+//   unnamed7: [{ ua, count, label }] user agents behind "Other bots" (label "likely bot") and visits that tripped
+//             the bot check but look like a person's browser (label "possibly a person", not in the counts), last 7 days }
 // visitors is an estimate (HyperLogLog), counted from the day it was added; verified/unverified only for verifiable bots.
 import { redisConfig, redisPipeline, day, VERIFY } from '../lib/bots.js';
 
@@ -39,6 +41,8 @@ export default async function handler() {
       ['PFCOUNT', ...days.map(d => 'bots:u:' + d + ':_total')],
       ...days.map(d => ['PFCOUNT', 'bots:u:' + d + ':_total']),
       ...days.map(d => ['HGETALL', 'bots:p:d:' + d]),
+      ...days.map(d => ['ZRANGE', 'bots:ua:d:' + d, 0, -1, 'WITHSCORES']),
+      ...days.map(d => ['ZRANGE', 'bots:uh:d:' + d, 0, -1, 'WITHSCORES']),
     ]);
     const since = res[0].result || null;
     const allTime = toList(toMap(res[1].result));
@@ -53,6 +57,13 @@ export default async function handler() {
     const pg = {}; res.slice(38, 45).forEach(r => addInto(pg, toMap(r.result)));
     // "site|path" fields are other sites' pages left over from Nov 28-29, when all sites briefly shared these keys
     const pages7 = Object.entries(pg).filter(([path]) => !path.includes('|')).map(([path, count]) => ({ path, count })).sort((a, b) => b.count - a.count);
+    const ub = {}, uh = {};
+    res.slice(45, 52).forEach(r => addInto(ub, toMap(r.result)));
+    res.slice(52, 59).forEach(r => addInto(uh, toMap(r.result)));
+    const unnamed7 = [
+      ...Object.entries(ub).map(([ua, count]) => ({ ua, count, label: 'likely bot' })),
+      ...Object.entries(uh).map(([ua, count]) => ({ ua, count, label: 'possibly a person' })),
+    ].sort((a, b) => b.count - a.count).slice(0, 100);
     // different visitors per bot (union of the 7 daily estimates)
     if (last7.bots.length) {
       const u = await redisPipeline(last7.bots.map(b => ['PFCOUNT', ...days.map(d => 'bots:u:' + d + ':' + b.name)]));
@@ -61,7 +72,7 @@ export default async function handler() {
         if (VERIFY[b.name]) { b.verified = ver[b.name] || 0; b.unverified = unv[b.name] || 0; }
       });
     }
-    return new Response(JSON.stringify({ since, updated: new Date().toISOString(), last7, allTime, tools7, daily, pages7, verifiable: Object.keys(VERIFY) }), { status: 200, headers });
+    return new Response(JSON.stringify({ since, updated: new Date().toISOString(), last7, allTime, tools7, daily, pages7, verifiable: Object.keys(VERIFY), unnamed7 }), { status: 200, headers });
   } catch (e) {
     return new Response(JSON.stringify({ error: 'unavailable' }), { status: 503, headers });
   }

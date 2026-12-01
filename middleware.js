@@ -7,7 +7,9 @@
 //   bots:v:d:<day> / bots:x:d:<day> verified / unverified requests, for bots whose operators publish addresses
 //   bots:p:d:<day>                 which of our pages and files bots asked for
 //   tools:d:<day>                  developer tools and scripts (curl etc.), kept out of the bot counts
-import { botName, isTool, verify, visitorHash, redisConfig, redisPipeline, day } from './lib/bots.js';
+//   bots:ua:d:<day>                user agents of "Other bots" (sorted set, member = user agent, score = requests; top UA_KEEP kept)
+//   bots:uh:d:<day>                same, for visits that tripped the catch-all but look like a person's browser (not counted as bots)
+import { botName, isTool, maybePerson, verify, visitorHash, redisConfig, redisPipeline, day, UA_KEEP, UA_MAX } from './lib/bots.js';
 
 export const config = {
   // Pages and the files bots read; skip images, icons, scripts and the API itself.
@@ -16,10 +18,15 @@ export const config = {
 
 const TEN_DAYS = 60 * 60 * 24 * 10;
 
-async function count(request, name, tool) {
+function logUa(key, ua) {
+  return [['ZINCRBY', key, 1, ua.slice(0, UA_MAX)], ['ZREMRANGEBYRANK', key, 0, -(UA_KEEP + 1)], ['EXPIRE', key, TEN_DAYS]];
+}
+
+async function count(request, name, tool, person) {
   const ua = request.headers.get('user-agent') || '';
   const ip = (request.headers.get('x-real-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0] || '').trim();
   const d = day(new Date());
+  if (person) return redisPipeline(logUa('bots:uh:d:' + d, ua));
   if (tool) {
     const k = 'tools:d:' + d;
     return redisPipeline([['HINCRBY', k, '_total', 1], ['EXPIRE', k, TEN_DAYS]]);
@@ -38,6 +45,7 @@ async function count(request, name, tool) {
     ['PFADD', uAll, hash], ['EXPIRE', uAll, TEN_DAYS],
     ['HINCRBY', pKey, path, 1], ['EXPIRE', pKey, TEN_DAYS],
   ];
+  if (name === 'Other bots') cmds.push(...logUa('bots:ua:d:' + d, ua));
   if (ok !== null) { const k = (ok ? 'bots:v:d:' : 'bots:x:d:') + d; cmds.push(['HINCRBY', k, name, 1], ['EXPIRE', k, TEN_DAYS]); }
   return redisPipeline(cmds);
 }
@@ -45,8 +53,8 @@ async function count(request, name, tool) {
 export default function middleware(request, context) {
   if (!redisConfig()) return;
   const ua = request.headers.get('user-agent') || '';
-  const name = botName(ua), tool = !name && isTool(ua);
-  if (!name && !tool) return;
-  const work = count(request, name, tool).catch(() => {});
+  const name = botName(ua), tool = !name && isTool(ua), person = !name && !tool && maybePerson(ua);
+  if (!name && !tool && !person) return;
+  const work = count(request, name, tool, person).catch(() => {});
   if (context && typeof context.waitUntil === 'function') context.waitUntil(work);
 }
