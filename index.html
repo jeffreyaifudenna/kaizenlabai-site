@@ -107,6 +107,9 @@
   .panel-in.media .play::after { left:29px; top:22px; border-width:15px 0 15px 24px; }
   .panel-in.media .pbtn { margin:16px 0 18px; }
   .panel-in.media .vgrid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--gold); border-bottom:1px solid var(--gold); }
+  .panel-in.media .vgrid > :last-child:nth-child(odd) { grid-column:1 / -1; }
+  .panel-in.media .ystage { aspect-ratio:16/9; background:#000; border-bottom:1px solid var(--gold); }
+  .panel-in.media .thumb.on { opacity:.55; }
   .panel-in.media .vgrid .play { width:52px; height:52px; }
   .panel-in.media .vgrid .play::after { left:20px; top:12px; border-width:12px 0 12px 17px; }
   nav a.active { background:var(--gold); color:#050505; }
@@ -1362,7 +1365,11 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var f = document.createElement('iframe'); f.className = 'ytframe'; f.title = t.getAttribute('aria-label').replace(/^Watch /, '');
         f.src = 'https://www.youtube-nocookie.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-        var box = document.createElement('div'); box.className = t.className; box.appendChild(f); t.replaceWith(box);
+        // a big player above the thumbnails; the panel grows to fit it
+        var st = inner.querySelector('.ystage'); if (!st) { st = document.createElement('div'); st.className = 'ystage'; (t.closest('.vgrid') || t).before(st); }
+        st.replaceChildren(f);
+        Array.prototype.forEach.call(inner.querySelectorAll('.thumb.on'), function (x) { x.classList.remove('on'); }); t.classList.add('on');
+        setH(true);
       });
       window.addEventListener('resize', function () { if (cur) { fitBp(); setH(true); } });
       window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning') k = 'videos'; if (S[k] && k !== cur) show(k, true); });

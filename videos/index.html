@@ -37,7 +37,10 @@
   .video:focus-visible { outline:2px solid #e5b84c; outline-offset:4px; }
   .play { position:absolute; inset:0; margin:auto; width:68px; height:68px; border-radius:50%; background:rgba(5,5,5,.7); border:2px solid #e5b84c; }
   .play::after { content:""; position:absolute; left:26px; top:20px; border-style:solid; border-width:13px 0 13px 21px; border-color:transparent transparent transparent #e5b84c; }
-  .video iframe { display:block; width:100%; height:100%; border:0; }
+  .stage { width:min(1040px, 100%, calc((100dvh - 48px) * 1.78)); aspect-ratio:16/9; margin-top:2rem; border:1px solid #e5b84c; border-radius:14px; overflow:hidden; background:#000; }
+  .stage[hidden] { display:none; }
+  .stage iframe { display:block; width:100%; height:100%; border:0; }
+  .video.on { box-shadow:0 0 0 3px #e5b84c; }
   .vcap { margin-top:.75rem; color:#d9c08a; font-size:.95rem; }
   .soon { margin-top:1.5rem; }
 </style>
@@ -45,6 +48,7 @@
 <body>
   <a class="home" href="/"><img src="/logo.webp" alt="">KaizenLabAI</a>
   <h1>Videos</h1>
+  <div class="stage" id="stage" hidden></div>
   <div class="vgrid">
   <!-- New series thumbnail: the playlist cover, saved here. After a video is public you can swap src to https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg -->
   <a class="video" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series on YouTube: Zen the Pet Rock Tries to Go to Space">
@@ -57,14 +61,17 @@
   </div>
   <a class="btn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>
   <script>
-    // Play the video right here on the page (privacy-enhanced YouTube player), never on a new page
-    document.querySelector('a[data-yt]').addEventListener('click', function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    // Play a video right here on the page (privacy-enhanced YouTube player), in a big player above the list
+    var stage = document.getElementById('stage');
+    document.querySelector('.vgrid').addEventListener('click', function (e) {
+      var t = e.target.closest('a[data-yt]'); if (!t || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      var f = document.createElement('iframe'); f.title = '21 Layers from the Edge of the Universe';
-      f.src = 'https://www.youtube-nocookie.com/embed/' + this.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      var f = document.createElement('iframe'); f.title = t.getAttribute('aria-label').replace(/^Watch [^:]*: /, '');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-      var box = document.createElement('div'); box.className = 'video'; box.appendChild(f); this.replaceWith(box);
+      stage.replaceChildren(f); stage.hidden = false;
+      document.querySelectorAll('.vgrid .on').forEach(function (x) { x.classList.remove('on'); }); t.classList.add('on');
+      stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   </script>
 </body>
