@@ -366,7 +366,7 @@
       <p class="tag">AI experiments. A little better every day.</p>
     </div>
     <nav class="fade" aria-label="Sections">
-      <a href="/learning/" data-sec="learning" aria-controls="panel" aria-expanded="false">Videos</a>
+      <a href="/videos/" data-sec="videos" aria-controls="panel" aria-expanded="false">Videos</a>
       <a href="/agents/" data-sec="agents" aria-controls="panel" aria-expanded="false">Agents</a>
       <a href="/open-source/" data-sec="open-source" aria-controls="panel" aria-expanded="false">Open Source</a>
       <a href="/bots/" data-sec="bots" aria-controls="panel" aria-expanded="false">Bots</a>
@@ -1016,7 +1016,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       var CMD = {
         help: function () { return '<b>help</b>      list commands\n<b>about</b>     what KaizenLabAI is\n<b>sections</b>  the three sections\n<b>ping</b>      round trip to our server, in ms\n<b>uptime</b>    how long the site has been live\n<b>bots</b>      bots that visited (live counts)\n<b>draw</b> &middot; <b>kintsugi</b> &middot; <b>zen</b> &middot; <b>xray</b> &middot; <b>radar</b> &middot; <b>kaizen</b>   same as the remote keys\n<b>clear</b>     clear this window\n<b>exit</b>      close the terminal'; },
         about: function () { return 'An AI lab applying kaizen, continuous improvement, to building with AI.\nA little better every day.'; },
-        sections: function () { return 'learning  agents  open-source  bots'; },
+        sections: function () { return 'videos  agents  open-source  bots'; },
         ping: function () {
           var t0 = performance.now();
           fetch('/robots.txt?ping=' + Date.now(), { cache: 'no-store' }).then(function (r) {
@@ -1288,7 +1288,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
     // Sections open in a panel below the buttons, on the same page (links still work without JavaScript)
     (function () {
       var S = {
-        'learning': '<a class="thumb" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe"><img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg\'" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><div class="vbtns"><a class="pbtn" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">New: Zen the Pet Rock</a><a class="pbtn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a></div>',
+        'videos': '<a class="thumb" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe"><img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg\'" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><div class="vbtns"><a class="pbtn" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">New: Zen the Pet Rock</a><a class="pbtn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a></div>',
         'agents': '<h2>Agents</h2><p>AI workers.</p><span class="soon">Coming soon</span>',
         'open-source': '<h2>Open Source</h2><p>Code from the lab, open for anyone to use and build on.</p><a class="pbtn" href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a> <a class="pbtn" href="https://github.com/jeffreyaifudenna">All projects on GitHub</a>'
       };
@@ -1318,8 +1318,8 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           document.body.appendChild(ghost);
         }
         // jump straight to the end layout...
-        document.body.classList.toggle('secopen', !!id); panel.classList.toggle('wide', id === 'learning'); panel.classList.remove('open');
-        if (id) { cur = id; inner.innerHTML = id === 'bots' ? window.kzBotsHtml : S[id]; inner.classList.toggle('media', id === 'learning'); fitBp(); setH(true); history.replaceState(null, '', '#' + id); }
+        document.body.classList.toggle('secopen', !!id); panel.classList.toggle('wide', id === 'videos'); panel.classList.remove('open');
+        if (id) { cur = id; inner.innerHTML = id === 'bots' ? window.kzBotsHtml : S[id]; inner.classList.toggle('media', id === 'videos'); fitBp(); setH(true); history.replaceState(null, '', '#' + id); }
         else { cur = null; setH(false); history.replaceState(null, '', location.pathname); }
         var last = rects();
         document.dispatchEvent(new Event('kz:secmoved'));
@@ -1363,8 +1363,8 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var box = document.createElement('div'); box.className = t.className; box.appendChild(f); t.replaceWith(box);
       });
       window.addEventListener('resize', function () { if (cur) { fitBp(); setH(true); } });
-      window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (S[k] && k !== cur) show(k, true); });
-      var h = location.hash.slice(1); if (S[h]) show(h, false);
+      window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning') k = 'videos'; if (S[k] && k !== cur) show(k, true); });
+      var h = location.hash.slice(1); if (h === 'learning') h = 'videos'; if (S[h]) show(h, false);
     })();
   </script></body>
 </html>
