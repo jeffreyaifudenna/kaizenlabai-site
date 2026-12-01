@@ -180,8 +180,7 @@
 
   /* Zen mode */
   body.zen .fade { opacity:0; pointer-events:none; }
-  body.zen .logo { transform:scale(1.25); animation:breathe 6s ease-in-out infinite; }
-  @keyframes breathe { 50% { filter:drop-shadow(0 0 22px rgba(229,184,76,.45)); } }
+  body.zen .logo, body.zen .logo-btn:hover .logo, body.zen .logo-btn:focus-visible .logo { transform:scale(1.25); filter:none; }
   .zenhint { position:fixed; bottom:calc(16px + env(safe-area-inset-bottom)); left:0; right:0; text-align:center; color:#a8996f; font-size:.95rem; opacity:0; transition:opacity 1.2s; z-index:3; pointer-events:none; }
   body.zen .zenhint { opacity:1; }
 
@@ -353,7 +352,7 @@
   #xrCode .hk { color:var(--gold); font-weight:700; } #xrCode .ha { color:var(--tan); } #xrCode .hs { color:#b9e09f; }
   @media (max-width:600px) { #xrCode pre { font-size:.98rem; padding:8px 10px; } #xrCode .what { font-size:1.12rem; } }
   @media (prefers-reduced-motion: reduce) { body.xray > * { transition:none; } #xr-layer .b { animation:none; opacity:1; } }
-  @media (prefers-reduced-motion: reduce) { body.zen .logo { animation:none; } .fade, .logo { transition:none; } }
+  @media (prefers-reduced-motion: reduce) { .fade, .logo { transition:none; } }
 </style>
 </head><body>
   <canvas class="layer" id="cv" aria-hidden="true"></canvas>
@@ -585,7 +584,9 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var p = s.p; penStyle();
         if (s.k === 'stamp') {
           var q = ctx.getTransform().transformPoint(new DOMPoint(p[0].x, p[0].y)); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          var x = q.x / dpr, y = q.y / dpr, r = 22; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(x - r, y - r, r * 2, r * 2, 6); ctx.stroke();
+          var x = q.x / dpr, y = q.y / dpr;
+          if (SEAL) { var sw = 60, sh = sw * SEAL.height / SEAL.width; ctx.drawImage(SEAL, x - sw / 2, y - sh / 2, sw, sh); return; }
+          var r = 22; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(x - r, y - r, r * 2, r * 2, 6); ctx.stroke();
           ctx.font = '700 28px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('改', x, y + 1); return;
         }
         if (p.length < 2) return;
@@ -598,6 +599,16 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         s.cw = (s.k === 'brush' ? 8 : 3) * s.w; for (var j = 1; j < p.length; j++) segment(s, j);
       }
       function redraw() { ctx.clearRect(0, 0, W(), H()); strokes.forEach(render); }
+      // Seal stamp = the KaizenLabAI logo. Its black background is turned transparent once, so stamps don't cover ink underneath.
+      var SEAL = null;
+      (function () {
+        var im = new Image(); im.onload = function () {
+          var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+          var x = c.getContext('2d'); x.drawImage(im, 0, 0); var d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+          for (var i = 0; i < a.length; i += 4) { var m = Math.max(a[i], a[i + 1], a[i + 2]); a[i + 3] = Math.max(0, Math.min(255, (m - 24) * 5)); }
+          x.putImageData(d, 0, 0); SEAL = c; redraw();
+        }; im.src = 'logo.webp';
+      })();
       function setPen(p) {
         pen = p; body.classList.remove('P-fine', 'P-brush', 'P-nib', 'P-line', 'P-stamp'); body.classList.add('P-' + p);
         Array.prototype.forEach.call(document.querySelectorAll('#pens [data-p]'), function (b) { var on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
