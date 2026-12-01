@@ -26,6 +26,8 @@
   p { color:#d9c08a; font-size:clamp(1.05rem, 3.6vw, 1.6rem); margin-top:1rem; }
   .soon { display:inline-block; margin-top:2rem; padding:.4rem 1rem; border:1px solid #3a3222; border-radius:999px; color:#a8996f; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
   .btn { display:inline-block; margin-top:1.75rem; padding:.75rem 1.5rem; border:1px solid #e5b84c; border-radius:999px; color:#e5b84c; text-decoration:none; font-size:1rem; transition:background .15s ease, color .15s ease; }
+  .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:0 12px; margin-top:.75rem; }
+  .btns .btn { margin-top:1rem; }
   .btn:focus-visible { background:#e5b84c; color:#050505; }
   @media (hover:hover) { .btn:hover { background:#e5b84c; color:#050505; } }
   .video { display:block; position:relative; width:min(760px, 100%); aspect-ratio:16/9; margin-top:2rem; border:1px solid #e5b84c; border-radius:14px; overflow:hidden; }
@@ -46,7 +48,10 @@
     <img src="https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg" alt="21 Layers from the Edge of the Universe" width="480" height="360" loading="lazy">
     <span class="play" aria-hidden="true"></span>
   </a>
-  <a class="btn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>
+  <div class="btns">
+    <a class="btn" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">New: Zen the Pet Rock</a>
+    <a class="btn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>
+  </div>
   <script>
     // Play the video right here on the page (privacy-enhanced YouTube player), never on a new page
     document.querySelector('a[data-yt]').addEventListener('click', function (e) {
