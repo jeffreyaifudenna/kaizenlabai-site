@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agents · KaizenLabAI</title>
-<meta name="description" content="AI workers.">
+<meta name="description" content="The AI agents running in the lab: Today Report, Health Checks, Kaizen, Site Commenter, Email Scanners and AI Daily News.">
 <meta property="og:title" content="Agents · KaizenLabAI">
-<meta property="og:description" content="AI workers.">
+<meta property="og:description" content="The AI agents running in the lab.">
 <meta property="og:image" content="https://www.kaizenlabai.com/logo.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kaizenlabai.com/agents/">
@@ -15,26 +15,68 @@
 <link rel="canonical" href="https://www.kaizenlabai.com/agents/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>
+  /* Fonts: Cinzel (titles) and Marcellus (text), self-hosted from /fonts, SIL Open Font License 1.1 */
+  @font-face { font-family:"Cinzel"; src:url("/fonts/cinzel-latin.woff2") format("woff2"); font-weight:400 900; font-display:swap; }
+  @font-face { font-family:"Marcellus"; src:url("/fonts/marcellus-latin.woff2") format("woff2"); font-weight:400; font-display:swap; }
+  :root { --bg:#050505; --card:#0d0d0b; --gold:#e5b84c; --tan:#d9c08a; --dim:#a8996f; --line:#3a3222; --ink:#f2ead8; --ok:#7fbf7f; }
   * { margin:0; box-sizing:border-box; }
-  html { height:100%; } body { min-height:100%; }
-  body { background:#050505; color:#fff; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:72px 16px 32px; text-align:center; }
-  .home { position:absolute; top:12px; left:12px; display:flex; align-items:center; gap:.5rem; min-height:48px; padding:0 12px 0 4px; border-radius:999px; color:#d9c08a; text-decoration:none; font-size:1rem; }
-  :focus-visible { outline:2px solid #e5b84c; outline-offset:3px; }
+  body { background:var(--bg); color:var(--ink); font-family:Marcellus, Georgia, serif; padding:72px 16px 48px; }
+  .home { position:absolute; top:12px; left:12px; display:flex; align-items:center; gap:.5rem; min-height:48px; padding:0 12px 0 4px; border-radius:999px; color:var(--tan); text-decoration:none; font-size:1rem; font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   .home img { width:36px; height:auto; }
-  .home:hover, .home:focus-visible { color:#e5b84c; }
-  h1 { font-size:clamp(2.5rem, 10vw, 5.5rem); font-weight:700; color:#e5b84c; letter-spacing:-0.01em; }
-  p { color:#d9c08a; font-size:clamp(1.05rem, 3.6vw, 1.6rem); margin-top:1rem; }
-  .soon { display:inline-block; margin-top:2rem; padding:.4rem 1rem; border:1px solid #3a3222; border-radius:999px; color:#a8996f; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
-  .cta { display:block; margin-top:1.25rem; color:#e5b84c; }
+  .home:hover, .home:focus-visible { color:var(--gold); }
+  :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  h1 { font-family:Cinzel, Georgia, serif; color:var(--gold); font-size:clamp(2.2rem, 8vw, 3.6rem); text-align:center; }
+  .sub { color:var(--tan); text-align:center; font-size:1.15rem; margin-top:.4rem; }
+  .list { margin-top:2rem; display:grid; gap:12px; }
+  details { border:1px solid var(--line); border-radius:16px; background:var(--card); transition:border-color .2s; }
+  details[open], details:hover { border-color:var(--gold); }
+  summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; min-height:64px; padding:12px 18px; border-radius:16px; }
+  summary::-webkit-details-marker { display:none; }
+  .dot { flex:none; width:10px; height:10px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(127,191,127,.15); }
+  .name { font-family:Cinzel, Georgia, serif; color:var(--gold); font-size:1.15rem; font-weight:700; flex:1; }
+  .when { color:var(--dim); font-size:.9rem; white-space:nowrap; }
+  .chev { flex:none; width:10px; height:10px; border-right:2px solid var(--dim); border-bottom:2px solid var(--dim); transform:rotate(45deg); transition:transform .2s; margin-left:4px; }
+  details[open] .chev { transform:rotate(-135deg); }
+  .body { padding:0 18px 18px 42px; }
+  .body p { color:var(--tan); line-height:1.5; }
+  .foot { color:var(--dim); text-align:center; font-size:.9rem; margin-top:1.6rem; }
+  @media (max-width:420px) { .when { display:none; } .body { padding-left:18px; } }
+  .runs { color:var(--dim); font-size:.9rem; margin-top:.5rem; }
 </style>
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
   <a class="home" href="/"><img src="/logo.webp" alt="">KaizenLabAI</a>
-  <h1>Agents</h1>
-  <p>AI workers.</p>
-  <span class="soon">Coming soon</span>
-  
+  <div class="wrap">
+    <h1>Agents</h1>
+    <p class="sub">AI workers running in the lab.</p>
+    <div class="list">
+      <details open>
+        <summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Today Report</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>My daily dashboard: today&rsquo;s focus, to-dos, project status and local and AI news, refreshed each morning.</p><p class="runs">Runs: every morning</p></div>
+      </details>
+      <details>
+        <summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Health Checks</span><span class="when">Daily, 8:28 AM</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Reads my watch data each morning and sets a simple green, yellow or red plan for the day.</p><p class="runs">Runs: Daily, 8:28 AM (Pacific)</p></div>
+      </details>
+      <details>
+        <summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Kaizen</span><span class="when">Daily, 7:55 AM</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Reviews yesterday, then proposes one small tweak and one focus for today.</p><p class="runs">Runs: Daily, 7:55 AM (Pacific)</p></div>
+      </details>
+      <details>
+        <summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Site Commenter</span><span class="when">On demand</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Visits websites and leaves comments.</p><p class="runs">Runs: when I start it</p></div>
+      </details>
+      <details>
+        <summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Email Scanners</span><span class="when">Daily</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Check my email for updates on what I&rsquo;m focusing on, and summarize what&rsquo;s new.</p><p class="runs">Runs: daily</p></div>
+      </details>
+      <details>
+        <summary><span class="dot" role="img" aria-label="Running"></span><span class="name">AI Daily News</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="body"><p>Picks the top AI stories, checks every source link, and publishes a plain-English digest.</p><p class="runs">Runs: every morning</p></div>
+      </details>
+    </div>
+    <p class="foot">A little better every day.</p>
+  </div>
 </body>
 </html>
