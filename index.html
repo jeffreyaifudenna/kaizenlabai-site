@@ -93,6 +93,24 @@
   .bp .vt.ok { color:#9fd18b; border:1px solid #3f5a33; } .bp .vt.warn { color:#e8a37a; border:1px solid #6a3f28; }
   .bp .note { color:#a8996f; font-size:.9rem; line-height:1.5; margin-top:.7rem; }
   .bp-btns { margin-top:.4rem; }
+  /* Agents tab: tap a row to read what that agent does; the list scrolls inside the panel if it runs long */
+  .ag { display:grid; gap:8px; margin-top:1rem; padding-bottom:2px; }
+  .ag details { border:1px solid #3a3222; border-radius:12px; background:#050505; transition:border-color .2s; }
+  .ag details[open] { border-color:var(--gold); }
+  @media (hover:hover) { .ag details:hover { border-color:var(--gold); } }
+  .ag summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 16px; border-radius:12px; }
+  .ag summary::-webkit-details-marker { display:none; }
+  .ag summary:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+  .ag .dot { flex:none; width:10px; height:10px; border-radius:50%; background:#7fbf7f; box-shadow:0 0 0 4px rgba(127,191,127,.15); }
+  .ag .name { font-family:Cinzel, Georgia, serif; color:var(--gold); font-size:1.05rem; font-weight:700; flex:1; }
+  .ag .when { color:#a8996f; font-size:.9rem; white-space:nowrap; }
+  .ag .chev { flex:none; width:9px; height:9px; border-right:2px solid #a8996f; border-bottom:2px solid #a8996f; transform:rotate(45deg); transition:transform .2s; margin:0 2px 3px 4px; }
+  .ag details[open] .chev { transform:rotate(-135deg); margin-bottom:-3px; }
+  .ag .body { padding:0 16px 14px 38px; }
+  .panel .ag p { margin:0; max-width:none; font-size:1rem; }
+  .panel .ag .runs { color:#a8996f; font-size:.9rem; margin-top:.4rem; }
+  @media (max-width:420px) { .ag .when { display:none; } .ag .body { padding-left:16px; } }
+  @media (min-width:720px) { .ag { grid-template-columns:1fr 1fr; align-items:start; gap:10px; } .ag .name { font-size:1.15rem; } .ag summary { min-height:56px; } .panel .ag p { font-size:1.05rem; } }
   .panel .soon { display:inline-block; margin-top:1rem; padding:.35rem .9rem; border:1px solid #4a4232; border-radius:999px; color:#a8996f; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
   .panel .pbtn { display:inline-flex; align-items:center; margin-top:1rem; padding:0 1.4rem; border:1px solid var(--gold); border-radius:999px; color:var(--gold); text-decoration:none; font-size:1rem; min-height:48px; }
   .panel .pbtn:focus-visible { background:var(--gold); color:#050505; }
@@ -1321,7 +1339,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
     (function () {
       var S = {
         'videos': '<div class="vgrid"><a class="thumb" data-yt="videoseries" data-list="PLEYwBomKgABs" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series: Zen the Pet Rock Tries to Go to Space"><img src="/videos/zen-pet-rock.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><a class="thumb" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe"><img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg\'" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div><a class="pbtn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>',
-        'agents': '<h2>Agents</h2><p>AI agents and automations running in the lab.</p><a class="pbtn" href="/agents/">See the agents</a>',
+        'agents': '<h2>Agents</h2><p>AI agents and automations running in the lab.</p><div class="bp ag"><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Today Report</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>My daily dashboard: today&rsquo;s focus, to-dos, project status and my smartwatch data, refreshed each morning.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Health Checks</span><span class="when">Daily, 8:28 AM</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reads my watch data each morning and sets a simple green, yellow or red plan for the day.</p><p class="runs">Runs: Daily, 8:28 AM (Pacific)</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Kaizen</span><span class="when">In Claude Code</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews yesterday, then proposes one small tweak and one focus for today.</p><p class="runs">Runs: inside my Claude Code</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Site Commenter</span><span class="when">On demand</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Visits websites and leaves comments.</p><p class="runs">Runs: when I start it</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Email Scanners</span><span class="when">Daily</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Checks my email for updates on what I&rsquo;m focusing on, and summarizes what&rsquo;s new.</p><p class="runs">Runs: daily</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">AI Daily News</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Picks the top AI stories, checks every source link, and publishes a plain-English digest.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Job Search</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Finds job postings that fit, checks each one is still open, applies for me, and tracks the replies.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Project Tracker</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Updates my project board from my notes and logs new messages from my website.</p><p class="runs">Runs: every morning</p></div></details></div>',
         'open-source': '<h2>Open Source</h2><p>Code from the lab, open for anyone to use and build on.</p><a class="pbtn" href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a> <a class="pbtn" href="https://github.com/jeffreyaifudenna">All projects on GitHub</a>'
       };
       var panel = document.getElementById('panel'), inner = document.getElementById('panelIn'), links = document.querySelectorAll('nav a[data-sec]'), cur = null;
@@ -1399,6 +1417,12 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         panel.classList.add('playing'); setH(true);
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
+      inner.addEventListener('toggle', function (e) {
+        var d = e.target; if (!d.matches || !d.matches('.ag details')) return;
+        if (d.open) Array.prototype.forEach.call(inner.querySelectorAll('.ag details[open]'), function (x) { if (x !== d) x.open = false; });
+        setH(true);
+        if (d.open) { var ag = d.parentNode, top = d.offsetTop - ag.offsetTop; if (top < ag.scrollTop || top + d.offsetHeight > ag.scrollTop + ag.clientHeight) ag.scrollTo({ top: Math.min(top, top + d.offsetHeight - ag.clientHeight), behavior: reduceMo ? 'auto' : 'smooth' }); }
+      }, true);
       window.addEventListener('resize', function () { if (cur) { fitBp(); setH(true); } });
       window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning') k = 'videos'; if (S[k] && k !== cur) show(k, true); });
       var h = location.hash.slice(1); if (h === 'learning') h = 'videos'; if (S[h]) show(h, false);
