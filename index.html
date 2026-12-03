@@ -155,12 +155,35 @@
     .bp-trend em { font-size:.92rem; } .bp-days span { font-size:.85rem; }
     .bp table { font-size:1.1rem; } .bp th { font-size:.82rem; } .bp td { padding:.55rem .3rem; }
   }
+  /* Contact: a short form that sends through Formspree; the hidden "website" field catches spam bots */
+  .panel .cform { flex:0 0 100%; width:min(520px, 100%); margin:1rem auto 0; display:grid; gap:.8rem; text-align:left; }
+  .cform label { display:grid; gap:.3rem; color:#a8996f; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
+  .cform input, .cform textarea { width:100%; font:inherit; font-size:1rem; color:#f2ead8; background:#050505; border:1px solid #3a3222; border-radius:10px; padding:.75rem .9rem; letter-spacing:normal; text-transform:none; }
+  .cform textarea::placeholder { color:#6b6150; }
+  .cform textarea { min-height:7.5rem; resize:vertical; line-height:1.5; }
+  .cform input:focus, .cform textarea:focus { outline:none; border-color:var(--gold); }
+  .cform .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .cform .pbtn { justify-self:center; margin-top:.4rem; }
+  .cform .cerr { color:#e8a37a; font-size:.95rem; text-align:center; min-height:1.2em; }
+  .cform .chips { border:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .cform .chips legend { width:100%; text-align:center; color:#a8996f; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.5rem; }
+  .cform .chips label { display:block; letter-spacing:normal; text-transform:none; font-size:1rem; }
+  .cform .chips input { position:absolute; opacity:0; width:1px; height:1px; }
+  .cform .chips span { display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid #4a4232; border-radius:999px; color:var(--tan); cursor:pointer; }
+  .cform .chips input:checked + span { background:var(--gold); border-color:var(--gold); color:#050505; }
+  .cform .chips input:focus-visible + span { outline:2px solid var(--gold); outline-offset:3px; }
+  .cform label em { font-style:normal; text-transform:none; letter-spacing:normal; color:#6b6150; }
+  .cform .cnote { color:#a8996f; font-size:.9rem; text-align:center; margin:0 auto; }
+  .cform .cerr:empty { display:none; }
+  .panel .csent { flex:0 0 100%; }
+  .panel .csent .tick { display:inline-grid; place-items:center; width:56px; height:56px; border:1px solid var(--gold); border-radius:50%; color:var(--gold); font-size:1.6rem; margin-bottom:.6rem; }
+  @media (min-width:720px) { .cform label { font-size:.9rem; } .cform input, .cform textarea { font-size:1.1rem; } }
   nav a.active { background:var(--gold); color:#050505; }
-  nav { display:grid; grid-template-columns:repeat(4, auto); gap:14px; margin-top:clamp(1.25rem, 4vh, 2.25rem); }
+  nav { display:grid; grid-template-columns:repeat(5, auto); gap:14px; margin-top:clamp(1.25rem, 4vh, 2.25rem); }
   nav a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:0 1.4rem; border:1px solid var(--gold); border-radius:999px; color:var(--gold); text-decoration:none; font-size:clamp(1rem, 1.4vw, 1.15rem); letter-spacing:.02em; transition:background .15s ease, color .15s ease; }
   nav a:focus-visible { background:var(--gold); color:#050505; }
   @media (hover:hover) { nav a:hover { background:var(--gold); color:#050505; } }
-  @media (max-width: 640px) { nav { grid-template-columns:auto auto auto auto; width:min(100%, 400px); gap:6px; justify-content:center; } nav a { padding:0 .7rem; font-size:clamp(.86rem, 3.9vw, 1rem); } }
+  @media (max-width: 640px) { nav { display:flex; flex-wrap:wrap; width:min(100%, 400px); gap:6px; justify-content:center; } nav a { padding:0 .7rem; font-size:clamp(.86rem, 3.9vw, 1rem); } }
 
   [hidden] { display:none !important; }
   .mono { font-family:ui-monospace, Consolas, monospace; }
@@ -420,6 +443,7 @@
       <a href="/agents/" data-sec="agents" aria-controls="panel" aria-expanded="false">Agents</a>
       <a href="/open-source/" data-sec="open-source" aria-controls="panel" aria-expanded="false">Open Source</a>
       <a href="/bots/" data-sec="bots" aria-controls="panel" aria-expanded="false">Bots</a>
+      <a href="#contact" data-sec="contact" aria-controls="panel" aria-expanded="false">Contact</a>
     </nav>
     <div class="panel fade" id="panel" role="region" aria-live="polite"><div class="panel-in" id="panelIn"></div></div>
   </main>
@@ -1066,7 +1090,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       var CMD = {
         help: function () { return '<b>help</b>      list commands\n<b>about</b>     what KaizenLabAI is\n<b>sections</b>  the three sections\n<b>ping</b>      round trip to our server, in ms\n<b>uptime</b>    how long the site has been live\n<b>bots</b>      bots that visited (live counts)\n<b>draw</b> &middot; <b>kintsugi</b> &middot; <b>zen</b> &middot; <b>xray</b> &middot; <b>radar</b> &middot; <b>kaizen</b>   same as the remote keys\n<b>clear</b>     clear this window\n<b>exit</b>      close the terminal'; },
         about: function () { return 'An AI lab applying kaizen, continuous improvement, to building with AI.\nA little better every day.'; },
-        sections: function () { return 'videos  agents  open-source  bots'; },
+        sections: function () { return 'videos  agents  open-source  bots  contact'; },
         ping: function () {
           var t0 = performance.now();
           fetch('/robots.txt?ping=' + Date.now(), { cache: 'no-store' }).then(function (r) {
@@ -1340,6 +1364,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       var S = {
         'videos': '<div class="vgrid"><a class="thumb" data-yt="videoseries" data-list="PLEYwBomKgABs" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series: Zen the Pet Rock Tries to Go to Space"><img src="/videos/zen-pet-rock.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><a class="thumb" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe"><img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg\'" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div><a class="pbtn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>',
         'agents': '<h2>Agents</h2><p>AI agents and automations running in the lab.</p><div class="bp ag"><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Today Report</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>My daily dashboard: today&rsquo;s focus, to-dos, project status and my smartwatch data, refreshed each morning.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Health Checks</span><span class="when">Daily, 8:28 AM</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reads my watch data each morning and sets a simple green, yellow or red plan for the day.</p><p class="runs">Runs: Daily, 8:28 AM (Pacific)</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Kaizen</span><span class="when">In Claude Code</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews yesterday, then proposes one small tweak and one focus for today.</p><p class="runs">Runs: inside my Claude Code</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Site Commenter</span><span class="when">On demand</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Visits websites and leaves comments.</p><p class="runs">Runs: when I start it</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Email Scanners</span><span class="when">Daily</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Checks my email for updates on what I&rsquo;m focusing on, and summarizes what&rsquo;s new.</p><p class="runs">Runs: daily</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">AI Daily News</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Picks the top AI stories, checks every source link, and publishes a plain-English digest.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Job Search</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Finds job postings that fit, checks each one is still open, applies for me, and tracks the replies.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Project Tracker</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Updates my project board from my notes and logs new messages from my website.</p><p class="runs">Runs: every morning</p></div></details></div>',
+        'contact': '<h2>What should the lab try next?</h2><p>Paid AI builds, talks, or an idea worth testing. All welcome.</p><form class="cform" id="cform" action="https://formspree.io/f/YOUR_FORM_ID" method="POST"><fieldset class="chips"><legend>This is about</legend><label><input type="radio" name="topic" value="Paid project" data-ph="What are you trying to build or fix, and by when?" data-btn="Start a project"><span>Paid project</span></label><label><input type="radio" name="topic" value="Talk or podcast" data-ph="The event, the audience, the date, and the topic you have in mind." data-btn="Invite the lab"><span>Talk or podcast</span></label><label><input type="radio" name="topic" value="Experiment idea" data-ph="One thing AI should be 1% better at, or the test you want to see run." data-btn="Pitch the idea"><span>Experiment idea</span></label><label><input type="radio" name="topic" value="Just saying hi" data-ph="What brought you here?" data-btn="Say hi"><span>Just saying hi</span></label></fieldset><label><span>Name <em>(optional)</em></span><input name="name" autocomplete="name" maxlength="100"></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label><label>Message<textarea name="message" required maxlength="4000" placeholder="One thing AI should be 1% better at, or the test you want to see run."></textarea></label><div class="hp" aria-hidden="true"><label>Website<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button class="pbtn" type="submit">Send to the lab</button><p class="cnote">Read by a human. No mailing list.</p><p class="cerr" role="alert"></p></form>',
         'open-source': '<h2>Open Source</h2><p>Code from the lab, open for anyone to use and build on.</p><a class="pbtn" href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a> <a class="pbtn" href="https://github.com/jeffreyaifudenna">All projects on GitHub</a>'
       };
       var panel = document.getElementById('panel'), inner = document.getElementById('panelIn'), links = document.querySelectorAll('nav a[data-sec]'), cur = null;
@@ -1423,6 +1448,17 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         setH(true);
         if (d.open) { var ag = d.parentNode, top = d.offsetTop - ag.offsetTop; if (top < ag.scrollTop || top + d.offsetHeight > ag.scrollTop + ag.clientHeight) ag.scrollTo({ top: Math.min(top, top + d.offsetHeight - ag.clientHeight), behavior: reduceMo ? 'auto' : 'smooth' }); }
       }, true);
+      // Contact: sends through Formspree without leaving the page; the box then shows a thank-you
+      function sent() { inner.innerHTML = '<div class="csent"><span class="tick" aria-hidden="true">&#10003;</span><h2>Sent to the lab</h2><p>Thanks. A human reads every note.</p></div>'; setH(true); }
+      inner.addEventListener('change', function (e) { var r = e.target; if (r.name !== 'topic') return; var f = r.form; f.message.placeholder = r.dataset.ph; f.querySelector('button[type=submit]').textContent = r.dataset.btn; });
+      inner.addEventListener('submit', function (e) {
+        var f = e.target; if (f.id !== 'cform') return; e.preventDefault();
+        var btn = f.querySelector('button[type=submit]'), err = f.querySelector('.cerr'), label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = ''; setH(true);
+        fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+          .then(function (r) { if (!r.ok) throw 0; sent(); })
+          .catch(function () { btn.disabled = false; btn.textContent = label; err.textContent = 'That didn’t send. Please try again in a moment.'; setH(true); });
+      });
       window.addEventListener('resize', function () { if (cur) { fitBp(); setH(true); } });
       window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning') k = 'videos'; if (S[k] && k !== cur) show(k, true); });
       var h = location.hash.slice(1); if (h === 'learning') h = 'videos'; if (S[h]) show(h, false);
