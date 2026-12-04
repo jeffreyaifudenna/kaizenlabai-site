@@ -14,7 +14,7 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 
 ## For agents
 
-- [Bot radar API](https://www.kaizenlabai.com/api/bot-radar): live AI-bot traffic to this site (per-bot requests, visitors, verification, pages read, 10-day daily series, 90-day unnamed-bot user agents). Aggregate only, no IP addresses. $0.01 USDC per call via x402 v2 (HTTP 402, Base). Free sample: https://www.kaizenlabai.com/api/bot-radar?sample=1. Free summary: https://www.kaizenlabai.com/api/bots
+- [Bot radar API](https://www.kaizenlabai.com/api/bot-radar): live AI-bot traffic to this site (per-bot requests, visitors, verification, pages read, 10-day daily series, 90-day unnamed-bot user agents). Aggregate only, no IP addresses. $0.01 USDC per call via x402 v2 (HTTP 402, Base). Free sample: https://www.kaizenlabai.com/api/bot-radar?sample=1. Free summary: https://www.kaizenlabai.com/api/bots. Terms: an x402 experiment; day counts kept 10 days, bot user agents 90 days, no IP addresses; data as is; payments are final.
 
 ## Remote tools (home page)
 

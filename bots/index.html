@@ -40,12 +40,6 @@
   .tag { display:inline-block; margin-left:.4rem; padding:0 .4rem; border-radius:6px; font-size:.72rem; letter-spacing:.04em; vertical-align:1px; }
   .tag.ok { color:#9fd18b; border:1px solid #3f5a33; } .tag.warn { color:#e8a37a; border:1px solid #6a3f28; }
   .tools { margin-top:1rem; color:#a8996f; font-size:.9rem; }
-  .agents { margin-top:2rem; width:min(420px, 100%); border:1px solid #3a3222; border-radius:14px; padding:1.1rem 1.3rem; text-align:left; }
-  .agents p { color:#a8996f; font-size:.9rem; margin-bottom:.6rem; }
-  .agents .row { display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-top:1px solid #1d1b16; color:#e9dcc0; font-size:.95rem; }
-  .agents .row b { color:#e5b84c; font-weight:400; }
-  .agents .terms { margin:.7rem 0 0; font-size:.78rem; line-height:1.45; }
-  .agents code { display:block; margin-top:.7rem; padding:.6rem .8rem; border-radius:8px; background:#0f0f0f; color:#e5b84c; font-size:.85rem; overflow-wrap:anywhere; }
   .src { margin-top:2rem; color:#a8996f; font-size:.9rem; max-width:560px; line-height:1.5; }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -68,15 +62,6 @@
   </div>
   <p class="empty" id="status">Loading counts&hellip;</p>
   <p class="tools" id="tools" hidden></p>
-  <section class="agents" aria-labelledby="forAgents">
-    <h2 id="forAgents">For agents</h2>
-    <p>This data as an API. Live, aggregate, no IP addresses.</p>
-    <div class="row"><span>Sample</span><b>Free</b></div>
-    <div class="row"><span>Full radar, per call</span><b>$0.01 USDC</b></div>
-    <div class="row"><span>Pay with</span><b>x402 on Base</b></div>
-    <code>GET /api/bot-radar<br>GET /api/bot-radar?sample=1</code>
-    <p class="terms">An x402 experiment. Same sources as this page: bot names, counts and pages read; day counts kept 10 days, bot user agents 90 days, no IP addresses. Data as is; payments are final.</p>
-  </section>
   <p class="src" id="src">Source: our own server log of page requests whose browser name (user agent) says it is a bot, such as GPTBot or Googlebot. Bots that pretend to be a normal browser are not counted. Requests: every page or file a bot asked for. Visitors: an estimate of different bots, from a one-way scramble of address and browser name (no addresses are kept). Verified: for Googlebot, Bingbot, GPTBot, OAI-SearchBot and ChatGPT-User we check the visit came from the addresses Google, Microsoft and OpenAI publish; a visit that uses the name from anywhere else is marked unverified. Developer tools such as curl are counted apart, not as bots.</p>
   <script>
     (function () {
