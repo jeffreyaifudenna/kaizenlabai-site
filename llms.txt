@@ -12,6 +12,10 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 - [Open Source](https://www.kaizenlabai.com/open-source/): code from the lab, open for anyone to use (GitHub: https://github.com/jeffreyaifudenna; this website's code: https://github.com/jeffreyaifudenna/kaizenlabai-site)
 - [Bots](https://www.kaizenlabai.com/bots/): live counts of self-identified bots (AI, search, social) that visited this site, from our own request log
 
+## For agents
+
+- [Bot radar API](https://www.kaizenlabai.com/api/bot-radar): live AI-bot traffic to this site (per-bot requests, visitors, verification, pages read, 10-day daily series, 90-day unnamed-bot user agents). Aggregate only, no IP addresses. $0.01 USDC per call via x402 v2 (HTTP 402, Base). Free sample: https://www.kaizenlabai.com/api/bot-radar?sample=1. Free summary: https://www.kaizenlabai.com/api/bots
+
 ## Remote tools (home page)
 
 - Kaizen: a short game. Name something to get better at, review your process, add one improvement, pick the smallest action you can do now, and download a summary card. Nothing typed is stored or sent.
