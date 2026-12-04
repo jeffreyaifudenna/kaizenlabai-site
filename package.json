@@ -1,5 +1,8 @@
 {
   "name": "kaizenlabai-site",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@coinbase/x402": "2.1.0"
+  }
 }

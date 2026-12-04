@@ -35,6 +35,12 @@ async function cdpJwt(keyId, secret, path) {
   return head + '.' + body + '.' + b64url(new Uint8Array(sig));
 }
 
+// Prefer Coinbase's own signer (@coinbase/x402); fall back to the built-in one if the package is missing.
+async function cdpAuth(keyId, secret, path) {
+  try { const m = await import('@coinbase/x402'); return await m.createAuthHeader(keyId, secret, 'POST', CDP_HOST, path); }
+  catch (e) { console.log('x402 sdk signer unavailable, using built-in', String(e).slice(0, 120)); return 'Bearer ' + await cdpJwt(keyId, secret, path); }
+}
+
 // Lets agent directories (x402 Bazaar) describe the endpoint.
 const BAZAAR = {
   info: { input: { type: 'http', method: 'GET' }, output: { type: 'json', example: {
@@ -155,7 +161,7 @@ export default async function handler(request) {
   const call = async (path) => {
     const r = await fetch(facilitator + path, { method: 'POST',
       headers: { 'Content-Type': 'application/json',
-        ...(cdp ? { Authorization: 'Bearer ' + await cdpJwt(keyId, keySecret, CDP_PATH + path),
+        ...(cdp ? { Authorization: await cdpAuth(keyId, keySecret, CDP_PATH + path),
           'Correlation-Context': 'sdk_language=typescript,source=x402,source_version=2.1.0' } : {}) },
       body: JSON.stringify({ x402Version: 2, paymentPayload, paymentRequirements: requirements }) });
     const text = await r.text();
