@@ -152,9 +152,15 @@ export default async function handler(request) {
   let paymentPayload;
   try { paymentPayload = unb64(sig); } catch (e) { return json({ error: 'PAYMENT-SIGNATURE is not valid base64 JSON' }, 400, { 'Cache-Control': 'no-store' }); }
 
-  const call = async (path) => fetch(facilitator + path, { method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(cdp ? { Authorization: 'Bearer ' + await cdpJwt(keyId, keySecret, CDP_PATH + path) } : {}) },
-    body: JSON.stringify({ x402Version: 2, paymentPayload, paymentRequirements: requirements }) }).then(r => r.json());
+  const call = async (path) => {
+    const r = await fetch(facilitator + path, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'kaizenlabai-bot-radar/1.0',
+        ...(cdp ? { Authorization: 'Bearer ' + await cdpJwt(keyId, keySecret, CDP_PATH + path),
+          'Correlation-Context': 'sdk_language=typescript,source=x402,source_version=2.1.0' } : {}) },
+      body: JSON.stringify({ x402Version: 2, paymentPayload, paymentRequirements: requirements }) });
+    const text = await r.text();
+    try { return JSON.parse(text); } catch (e) { throw new Error('facilitator ' + path + ' HTTP ' + r.status + ': ' + text.slice(0, 200)); }
+  };
   try {
     const v = await call('/verify');
     if (!v.isValid) return required(v.invalidReason || 'payment invalid');
