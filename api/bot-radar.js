@@ -154,7 +154,7 @@ export default async function handler(request) {
 
   const call = async (path) => {
     const r = await fetch(facilitator + path, { method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'User-Agent': 'kaizenlabai-bot-radar/1.0',
+      headers: { 'Content-Type': 'application/json',
         ...(cdp ? { Authorization: 'Bearer ' + await cdpJwt(keyId, keySecret, CDP_PATH + path),
           'Correlation-Context': 'sdk_language=typescript,source=x402,source_version=2.1.0' } : {}) },
       body: JSON.stringify({ x402Version: 2, paymentPayload, paymentRequirements: requirements }) });
