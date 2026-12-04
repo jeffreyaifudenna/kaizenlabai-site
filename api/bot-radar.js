@@ -159,7 +159,7 @@ export default async function handler(request) {
           'Correlation-Context': 'sdk_language=typescript,source=x402,source_version=2.1.0' } : {}) },
       body: JSON.stringify({ x402Version: 2, paymentPayload, paymentRequirements: requirements }) });
     const text = await r.text();
-    try { return JSON.parse(text); } catch (e) { throw new Error('facilitator ' + path + ' HTTP ' + r.status + ': ' + text.slice(0, 200)); }
+    try { return JSON.parse(text); } catch (e) { throw new Error('facilitator ' + path + ' HTTP ' + r.status + ': ' + text.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 400)); }
   };
   try {
     const v = await call('/verify');
