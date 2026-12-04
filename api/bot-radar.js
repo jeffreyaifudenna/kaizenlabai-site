@@ -83,7 +83,11 @@ export default async function handler(request) {
   if (!redisConfig()) return json({ error: 'not configured' }, 503);
   const url = new URL(request.url);
   try {
-    if (url.searchParams.has('sample')) return json(await sample(), 200, { 'Cache-Control': 'public, s-maxage=300' });
+    if (url.searchParams.has('sample')) {
+      // one cache entry only: any other query string redirects, so the free sample can't be used to drain the Redis quota
+      if (url.search !== '?sample=1') return new Response(null, { status: 308, headers: { Location: url.pathname + '?sample=1' } });
+      return json(await sample(), 200, { 'Cache-Control': 'public, s-maxage=300' });
+    }
   } catch (e) { return json({ error: 'unavailable' }, 503); }
 
   const payTo = process.env.X402_PAY_TO, network = process.env.X402_NETWORK || 'eip155:84532';
