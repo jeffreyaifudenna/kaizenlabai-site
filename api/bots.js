@@ -6,8 +6,8 @@
 //   daily:   [{ day, requests, visitors }] oldest first, last 7 days
 //   pages7:  [{ path, count }] which pages and files bots asked for, last 7 days
 //   verifiable: bot names whose operators publish their addresses
-//   unnamed7: [{ ua, count, label }] user agents behind "Other bots" (label "likely bot") and visits that tripped
-//             the bot check but look like a person's browser (label "possibly a person", not in the counts), last 7 days
+//   unnamed7: [{ ua, count, label }] user agents behind "Other bots" (label "likely bot"), last 7 days. User agents that
+//             look like a person's browser are still logged for review (bots:uh) but no longer published here.
 //   unnamed30: same as unnamed7, over the last 30 days (user-agent lists are kept 90 days) }
 // visitors is an estimate (HyperLogLog), counted from the day it was added; verified/unverified only for verifiable bots.
 import { redisConfig, redisPipeline, day, VERIFY } from '../lib/bots.js';
@@ -69,14 +69,12 @@ export default async function handler() {
     res.slice(52, 59).forEach(r => addInto(uh, toMap(r.result)));
     const unnamed7 = [
       ...Object.entries(ub).map(([ua, count]) => ({ ua, count, label: 'likely bot' })),
-      ...Object.entries(uh).map(([ua, count]) => ({ ua, count, label: 'possibly a person' })),
     ].sort((a, b) => b.count - a.count).slice(0, 100);
     const ub30 = {}, uh30 = {};
     res30.slice(0, 30).forEach(r => addInto(ub30, toMap(r.result)));
     res30.slice(30, 60).forEach(r => addInto(uh30, toMap(r.result)));
     const unnamed30 = [
       ...Object.entries(ub30).map(([ua, count]) => ({ ua, count, label: 'likely bot' })),
-      ...Object.entries(uh30).map(([ua, count]) => ({ ua, count, label: 'possibly a person' })),
     ].sort((a, b) => b.count - a.count).slice(0, 100);
     // different visitors per bot (union of the 7 daily estimates)
     if (last7.bots.length) {

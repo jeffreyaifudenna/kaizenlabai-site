@@ -4,7 +4,9 @@
 //   ?sample=1                   -> free: top 3 bots of the last 7 days, so agents can see the shape before paying.
 // Aggregate only. No IP addresses are stored or returned; user agents a person's browser might send are left out.
 // Settings (Vercel env): X402_PAY_TO (receiving wallet, required), X402_NETWORK (default Base Sepolia test network),
-// X402_FACILITATOR (default the public test facilitator).
+// X402_FACILITATOR (default the public test facilitator). With CDP_API_KEY_ID + CDP_API_KEY_SECRET (an Ed25519 key from
+// portal.cdp.coinbase.com) set, payments go through Coinbase's facilitator, which also lists the endpoint in the
+// x402 Bazaar (agent directory) after its first paid call.
 import { redisConfig, redisPipeline, day, VERIFY } from '../lib/bots.js';
 
 export const config = { runtime: 'edge' };
@@ -13,6 +15,36 @@ const PRICE = '10000'; // atomic USDC units (6 decimals) = $0.01
 const USDC = {
   'eip155:84532': { asset: '0x036CbD53842c5426634e7929541eC2318f3dCF7e', name: 'USDC' },     // Base Sepolia (test)
   'eip155:8453': { asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', name: 'USD Coin' },  // Base
+};
+
+const CDP_HOST = 'api.cdp.coinbase.com', CDP_PATH = '/platform/v2/x402';
+const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64urlStr = str => b64url(new TextEncoder().encode(str));
+
+// Coinbase CDP auth: a 2-minute EdDSA JWT bound to one method + host + path (same claims as @coinbase/cdp-sdk generateJwt).
+async function cdpJwt(keyId, secret, path) {
+  const raw = Uint8Array.from(atob(secret), c => c.charCodeAt(0)); // 64 bytes: 32 seed + 32 public key
+  if (raw.length !== 64) throw new Error('CDP_API_KEY_SECRET must be an Ed25519 key');
+  const key = await crypto.subtle.importKey('jwk', { kty: 'OKP', crv: 'Ed25519', d: b64url(raw.slice(0, 32)), x: b64url(raw.slice(32)) },
+    { name: 'Ed25519' }, false, ['sign']);
+  const now = Math.floor(Date.now() / 1000);
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  const head = b64urlStr(JSON.stringify({ alg: 'EdDSA', kid: keyId, typ: 'JWT', nonce }));
+  const body = b64urlStr(JSON.stringify({ sub: keyId, iss: 'cdp', uris: ['POST ' + CDP_HOST + path], iat: now, nbf: now, exp: now + 120 }));
+  const sig = await crypto.subtle.sign({ name: 'Ed25519' }, key, new TextEncoder().encode(head + '.' + body));
+  return head + '.' + body + '.' + b64url(new Uint8Array(sig));
+}
+
+// Lets agent directories (x402 Bazaar) describe the endpoint.
+const BAZAAR = {
+  info: { input: { type: 'http', method: 'GET' }, output: { type: 'json', example: {
+    since: '2026-11-26', last10: { requests: 190, bots: [{ name: 'OAI-SearchBot', count: 14, visitors: 4, verified: 14, unverified: 0 }] },
+    daily: [{ day: '2026-12-03', requests: 30, visitors: 15, bots: [{ name: 'Googlebot', count: 3 }] }],
+    pages10: [{ path: '/robots.txt', count: 60 }], allTime: { requests: 208 }, unnamedBots90: [{ ua: 'ExampleBot/1.0', count: 9 }] } } },
+  schema: { $schema: 'https://json-schema.org/draft/2020-12/schema', type: 'object', required: ['input'], properties: {
+    input: { type: 'object', required: ['type', 'method'], additionalProperties: false, properties: {
+      type: { type: 'string', const: 'http' }, method: { type: 'string', enum: ['GET'] } } },
+    output: { type: 'object', required: ['type'], properties: { type: { type: 'string' }, example: { type: 'object' } } } } },
 };
 
 const json = (body, status, extra = {}) => new Response(JSON.stringify(body), {
@@ -101,7 +133,8 @@ export default async function handler(request) {
   } catch (e) { return json({ error: 'unavailable' }, 503); }
 
   const payTo = process.env.X402_PAY_TO, network = process.env.X402_NETWORK || 'eip155:84532';
-  const facilitator = (process.env.X402_FACILITATOR || 'https://x402.org/facilitator').replace(/\/$/, '');
+  const keyId = process.env.CDP_API_KEY_ID, keySecret = process.env.CDP_API_KEY_SECRET, cdp = !!(keyId && keySecret);
+  const facilitator = cdp ? 'https://' + CDP_HOST + CDP_PATH : (process.env.X402_FACILITATOR || 'https://x402.org/facilitator').replace(/\/$/, '');
   if (!payTo || !USDC[network]) return json({ error: 'payments not configured' }, 503);
 
   const requirements = { scheme: 'exact', network, amount: PRICE, asset: USDC[network].asset, payTo, maxTimeoutSeconds: 60,
@@ -109,7 +142,8 @@ export default async function handler(request) {
   const required = error => {
     const body = { x402Version: 2, error, accepts: [requirements], resource: { url: url.origin + url.pathname,
       description: 'Live AI-bot traffic to kaizenlabai.com: per-bot requests, visitors, verification, pages read, 10-day daily series, 90-day unnamed-bot user agents. Aggregate only.',
-      mimeType: 'application/json', serviceName: 'KaizenLabAI Bot Radar' } };
+      mimeType: 'application/json', serviceName: 'KaizenLabAI Bot Radar', tags: ['ai-crawlers', 'bots', 'web-analytics', 'user-agents'] },
+      extensions: { bazaar: BAZAAR } };
     return json(body, 402, { 'PAYMENT-REQUIRED': b64(body), 'Cache-Control': 'no-store' });
   };
 
@@ -118,7 +152,8 @@ export default async function handler(request) {
   let paymentPayload;
   try { paymentPayload = unb64(sig); } catch (e) { return json({ error: 'PAYMENT-SIGNATURE is not valid base64 JSON' }, 400, { 'Cache-Control': 'no-store' }); }
 
-  const call = (path) => fetch(facilitator + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const call = async (path) => fetch(facilitator + path, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(cdp ? { Authorization: 'Bearer ' + await cdpJwt(keyId, keySecret, CDP_PATH + path) } : {}) },
     body: JSON.stringify({ x402Version: 2, paymentPayload, paymentRequirements: requirements }) }).then(r => r.json());
   try {
     const v = await call('/verify');
