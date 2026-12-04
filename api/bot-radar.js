@@ -180,7 +180,8 @@ export default async function handler(request) {
     }
     return json(data, 200, { 'PAYMENT-RESPONSE': b64(s), 'Cache-Control': 'no-store' });
   } catch (e) {
-    console.log('x402 error', String(e)); // a settle may already be on chain; check the wallet if this appears
+    console.log('x402 error', String(e));
+    if (cdp) try { const pr = await fetch('https://' + CDP_HOST + CDP_PATH + '/supported'); console.log('x402 probe /supported', pr.status, (await pr.text()).slice(0, 120)); } catch (e2) { console.log('x402 probe fail', String(e2)); } // TEMP probe // a settle may already be on chain; check the wallet if this appears
     return json({ error: 'unavailable' }, 503, { 'Cache-Control': 'no-store' });
   }
 }
