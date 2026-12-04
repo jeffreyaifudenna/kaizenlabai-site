@@ -5,11 +5,11 @@
 //   bots:all / bots:d:<day>        requests per bot name (+ _total)
 //   bots:u:<day>:<name|_total>     estimated different visitors (HyperLogLog of a one-way hash; no addresses kept)
 //   bots:v:d:<day> / bots:x:d:<day> verified / unverified requests, for bots whose operators publish addresses
-//   bots:p:d:<day>                 which of our pages and files bots asked for
+//   bots:p:d:<day>                 which of our pages and files bots asked for (anything else under one "other" row)
 //   tools:d:<day>                  developer tools and scripts (curl etc.), kept out of the bot counts
 //   bots:ua:d:<day>                user agents of "Other bots" (sorted set, member = user agent, score = requests; top UA_KEEP kept; kept 90 days)
 //   bots:uh:d:<day>                same, for visits that tripped the catch-all but look like a person's browser (not counted as bots)
-import { botName, isTool, maybePerson, verify, visitorHash, redisConfig, redisPipeline, day, UA_KEEP, UA_MAX } from './lib/bots.js';
+import { botName, isTool, maybePerson, verify, visitorHash, redisConfig, redisPipeline, day, sitePath, UA_KEEP, UA_MAX } from './lib/bots.js';
 
 export const config = {
   // Pages and the files bots read; skip images, icons, scripts and the API itself.
@@ -34,7 +34,7 @@ async function count(request, name, tool, person) {
   }
   const [hash, ok] = await Promise.all([visitorHash(ip, ua), verify(name, ip).catch(() => null)]);
   const dayKey = 'bots:d:' + d, uName = 'bots:u:' + d + ':' + name, uAll = 'bots:u:' + d + ':_total', pKey = 'bots:p:d:' + d;
-  let path = '/'; try { path = new URL(request.url).pathname; } catch (e) {}
+  let path = '/'; try { path = sitePath(new URL(request.url).pathname); } catch (e) {}
   const cmds = [
     ['SET', 'bots:since', d, 'NX'],
     ['HINCRBY', 'bots:all', name, 1],

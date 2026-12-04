@@ -7,7 +7,7 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 ## Sections
 
 - [Videos](https://www.kaizenlabai.com/videos/): educational AI videos from our YouTube channel. First video: "21 Layers from the Edge of the Universe". New series: "Zen the Pet Rock Tries to Go to Space" (https://www.youtube.com/playlist?list=PLEYwBomKgABs).
-- [Agents](https://www.kaizenlabai.com/agents/): AI agents and automations running in the lab: Today Report, Health Checks, Kaizen, Site Commenter, Email Scanners, AI Daily News, Job Search, Project Tracker
+- [Agents](https://www.kaizenlabai.com/agents/): AI agents and automations running in the lab: Today Report, Daily Check-in, Kaizen, Site Feedback, Email Scanners, AI Daily News, Opportunity Finder, Project Tracker
 - [Open Source](https://www.kaizenlabai.com/open-source/): code from the lab, open for anyone to use (GitHub: https://github.com/jeffreyaifudenna; this website's code: https://github.com/jeffreyaifudenna/kaizenlabai-site)
 - [Bots](https://www.kaizenlabai.com/bots/): live counts of bots that visited this site
 

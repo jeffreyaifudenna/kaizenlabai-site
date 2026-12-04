@@ -10,7 +10,7 @@
 //             look like a person's browser are still logged for review (bots:uh) but no longer published here.
 //   unnamed30: same as unnamed7, over the last 30 days (user-agent lists are kept 90 days) }
 // visitors is an estimate (HyperLogLog), counted from the day it was added; verified/unverified only for verifiable bots.
-import { redisConfig, redisPipeline, day, VERIFY } from '../lib/bots.js';
+import { redisConfig, redisPipeline, day, VERIFY, sitePath } from '../lib/bots.js';
 
 export const config = { runtime: 'edge' };
 
@@ -63,7 +63,10 @@ export default async function handler() {
     const daily = days.map((d, i) => ({ day: d, requests: toMap(res[2 + i].result)._total || 0, visitors: Number(res[31 + i].result) || 0 })).reverse();
     const pg = {}; res.slice(38, 45).forEach(r => addInto(pg, toMap(r.result)));
     // "site|path" fields are other sites' pages left over from Nov 28-29, when all sites briefly shared these keys
-    const pages7 = Object.entries(pg).filter(([path]) => !path.includes('|')).map(([path, count]) => ({ path, count })).sort((a, b) => b.count - a.count);
+    // older entries may hold made-up paths: fold them into the "other" row; cap the list
+    const pgs = {};
+    Object.entries(pg).filter(([path]) => !path.includes('|')).forEach(([path, n]) => { const k = path.charAt(0) === '/' ? sitePath(path) : path; pgs[k] = (pgs[k] || 0) + (Number(n) || 0); });
+    const pages7 = Object.entries(pgs).map(([path, count]) => ({ path, count })).sort((a, b) => b.count - a.count).slice(0, 30);
     const ub = {}, uh = {};
     res.slice(45, 52).forEach(r => addInto(ub, toMap(r.result)));
     res.slice(52, 59).forEach(r => addInto(uh, toMap(r.result)));
