@@ -139,7 +139,7 @@ export default async function handler(request) {
   } catch (e) { return json({ error: 'unavailable' }, 503); }
 
   const payTo = process.env.X402_PAY_TO, network = process.env.X402_NETWORK || 'eip155:84532';
-  const keyId = process.env.CDP_API_KEY_ID, keySecret = process.env.CDP_API_KEY_SECRET, cdp = !!(keyId && keySecret);
+  const keyId = process.env.CDP_API_KEY_ID, keySecret = process.env.CDP_API_KEY_SECRET, cdp = !!(keyId && keySecret) && !process.env.X402_FACILITATOR; // an explicit facilitator wins over CDP
   const facilitator = cdp ? 'https://' + CDP_HOST + CDP_PATH : (process.env.X402_FACILITATOR || 'https://x402.org/facilitator').replace(/\/$/, '');
   if (!payTo || !USDC[network]) return json({ error: 'payments not configured' }, 503);
 
