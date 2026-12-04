@@ -39,6 +39,15 @@ async function sample() {
     full: 'GET /api/bot-radar without ?sample, $0.01 USDC via x402' };
 }
 
+// Paid answers are cached in Redis for 60s, so many calls (or parallel calls with one signature) cost 1 command, not ~180.
+async function cachedRadar() {
+  const hit = await redisPipeline([['GET', 'radar:cache']]);
+  if (hit[0].result) return JSON.parse(hit[0].result);
+  const data = await radar();
+  await redisPipeline([['SET', 'radar:cache', JSON.stringify(data), 'EX', 60]]);
+  return data;
+}
+
 async function radar() {
   const days = lastDays(10), days90 = lastDays(90); // day counts are kept 10 days, bot user-agent lists 90
   const res = await redisPipeline([
@@ -71,7 +80,8 @@ async function radar() {
     daily: days.map((d, k) => ({ day: d, requests: perDay[k]._total || 0, visitors: visitors[k] || 0, bots: ranked(perDay[k]) })).reverse(),
     pages10: Object.entries(pg).filter(([p]) => !p.includes('|')).map(([path, count]) => ({ path, count })).sort((a, b) => b.count - a.count),
     allTime: { requests: toMap(res[1].result)._total || 0, bots: ranked(toMap(res[1].result)) },
-    unnamedBots90: Object.entries(ua).map(([ua, count]) => ({ ua, count })).sort((a, b) => b.count - a.count),
+    // email addresses some hobby crawlers put in their user agent are removed
+    unnamedBots90: Object.entries(ua).map(([ua, count]) => ({ ua: ua.replace(/(mailto:)?[^\s;()<>]+@[^\s;()<>]+\.[a-z]{2,}/gi, '[email removed]'), count })).sort((a, b) => b.count - a.count),
     verifiable: Object.keys(VERIFY),
     notes: 'Self-identified bots only (by User-Agent). visitors are HyperLogLog estimates. No IP addresses are stored.',
   };
@@ -106,18 +116,24 @@ export default async function handler(request) {
   const sig = request.headers.get('payment-signature');
   if (!sig) return required('PAYMENT-SIGNATURE header is required');
   let paymentPayload;
-  try { paymentPayload = unb64(sig); } catch (e) { return required('PAYMENT-SIGNATURE is not valid base64 JSON'); }
+  try { paymentPayload = unb64(sig); } catch (e) { return json({ error: 'PAYMENT-SIGNATURE is not valid base64 JSON' }, 400, { 'Cache-Control': 'no-store' }); }
 
   const call = (path) => fetch(facilitator + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ x402Version: 2, paymentPayload, paymentRequirements: requirements }) }).then(r => r.json());
   try {
     const v = await call('/verify');
     if (!v.isValid) return required(v.invalidReason || 'payment invalid');
-    const data = await radar();                 // build the answer first, then take the money
+    const data = await cachedRadar();                 // build the answer first, then take the money
     const s = await call('/settle');
-    if (!s.success) return required(s.errorReason || 'settlement failed');
+    if (!s.success) {
+      console.log('x402 settle failed', s.errorReason, s.transaction || '');
+      const r = required(s.errorReason || 'settlement failed');
+      r.headers.set('PAYMENT-RESPONSE', b64(s));
+      return r;
+    }
     return json(data, 200, { 'PAYMENT-RESPONSE': b64(s), 'Cache-Control': 'no-store' });
   } catch (e) {
+    console.log('x402 error', String(e)); // a settle may already be on chain; check the wallet if this appears
     return json({ error: 'unavailable' }, 503, { 'Cache-Control': 'no-store' });
   }
 }
