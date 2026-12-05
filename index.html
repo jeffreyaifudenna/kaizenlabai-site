@@ -483,7 +483,7 @@
 AI experiments. A little better every day.
 
 Sections<dl class="dsec"><dt>Videos</dt><dd>Educational AI videos on YouTube<br>Video: <a href="https://www.youtube.com/watch?v=diDHi31MHFA">21 Layers from the Edge of the Universe</a><br>New series: <a href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">Zen the Pet Rock Tries to Go to Space</a></dd><dt>Agents</dt><dd><a href="/agents/">AI agents and automations running in the lab</a></dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
-Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class="tout" id="tout">Type a command below. Esc or "exit" to leave.
+Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class="tout" id="tout" role="log" aria-live="polite">Type a command below. Esc or "exit" to leave.
 </div><form id="tf" autocomplete="off"><label for="tin">kaizen@lab:~$</label><input id="tin" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></form></div></div>
   </section>
 
@@ -630,7 +630,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       function $(id) { return document.getElementById(id); }
 
       // ---- canvases: #cv holds drawings, #fx holds kintsugi cracks
-      function fit() { [cv, fxc].forEach(function (c) { c.width = W() * dpr; c.height = H() * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }); redraw(); drawCracks(true); }
+      function fit() { [cv, fxc].forEach(function (c) { c.style.width = W() + 'px'; c.style.height = H() + 'px'; c.width = W() * dpr; c.height = H() * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }); redraw(); drawCracks(true); }
 
       // ---- feedback
       function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove('show'); }, 1800); }
@@ -782,7 +782,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           var o = (t.left - b.left + t.width / 2) + 'px ' + (t.top - b.top + t.height / 2) + 'px';
           rm.animate([{ transformOrigin: o, transform: 'scale(.12)', opacity: 0 }, { transformOrigin: o, transform: 'scale(.12)', opacity: 0, offset: .45 }, { transformOrigin: o, transform: 'none', opacity: 1 }], { duration: 720, easing: 'cubic-bezier(.22,1,.36,1)' });
         }
-        setTimeout(function () { var k = rm.querySelector('.k'); if (k) k.focus({ preventScroll: true }); }, 60);
+        setTimeout(function () { var k = (lastKey && rm.contains(lastKey)) ? lastKey : rm.querySelector('.k'); if (k) k.focus({ preventScroll: true }); }, 60);
       }
       function openRemote() {
         if (isOpen()) return;
@@ -811,11 +811,24 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         mini.focus({ preventScroll: true }); blink();
       }
       function backToRemote() {
-        if (isOpen()) { var k = rm.querySelector('.k'); if (k) k.focus({ preventScroll: true }); return; }
+        if (isOpen()) { var k = (lastKey && rm.contains(lastKey)) ? lastKey : rm.querySelector('.k'); if (k) k.focus({ preventScroll: true }); return; }
         var src = mini.classList.contains('show') ? mini.querySelector('img') : logoImg;
         if (rmPos) expand(src, rmPos.x, rmPos.y); else openRemote();
       }
       window.kzBackToRemote = backToRemote;
+      // remember which remote key opened a tool, so closing it puts focus back there
+      var lastKey = null; rm.addEventListener('click', function (e) { var k = e.target.closest('.k'); if (k) lastKey = k; });
+      // keyboard: Tab and Shift+Tab stay inside the window you are in (the remote or a tool window) instead of falling behind it
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var w = document.activeElement && document.activeElement.closest && document.activeElement.closest('#rm.open, .kwin.show');
+        if (!w) return;
+        var f = Array.prototype.filter.call(w.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])'), function (x) { return !x.disabled && x.offsetParent !== null && x.getAttribute('aria-hidden') !== 'true'; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
       function closeRemote() { if (isOpen()) rmPos = { x: rm.offsetLeft, y: rm.offsetTop }; hideRemote(); mini.classList.remove('show'); body.classList.remove('rmopen'); }
       logoBtn.addEventListener('click', openRemote); KZJS.set(logoBtn, openRemote);
       $('rmMin').addEventListener('click', minimize);
@@ -977,13 +990,20 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         $('kzPathImp').hidden = !kz.imp;
         $('kzActImp').textContent = kz.imp ? 'Next time I\u2019ll ' + kz.imp + (kz.why ? ' so that ' + kz.why : '') : '';
         var box = $('kzActSugg'); box.textContent = '';
-        kzIdeas(kz.imp + ' ' + kz.why + ' ' + kz.goal).forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; box.appendChild(b); });
+        kzIdeas(kz.imp + ' ' + kz.why + ' ' + kz.goal, kz.goal).forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; box.appendChild(b); });
       }
       // suggestions tailored to what they wrote (simple keyword match, all on this device); a time like 11:30 gives an alarm 15 minutes before it
-      function kzIdeas(txt) {
-        var t = txt.toLowerCase(), out = [], m = t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/);
+      // only a real clock time counts ("at 7", "6:30", "9 pm"), never a number like "10 minutes"; the goal is checked first
+      function kzTime(t) {
+        var m = t.match(/\bat\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b|\b(\d{1,2}):(\d{2})\s*(am|pm)?\b|\b(\d{1,2})\s*(am|pm)\b/);
+        if (!m) return null;
+        return m[1] ? [m[1], m[2], m[3]] : m[4] ? [m[4], m[5], m[6]] : [m[7], null, m[8]];
+      }
+      function kzIdeas(txt, goal) {
+        var t = txt.toLowerCase(), out = [], m = kzTime(String(goal || '').toLowerCase()) || kzTime(t);
         function add(a) { a.forEach(function (x) { if (out.length < 4 && out.indexOf(x) < 0) out.push(x); }); }
-        if (m && (m[2] || m[3] || /\bat\s+\d/.test(t))) {
+        if (m) {
+          m = [null, m[0], m[1], m[2]];
           var h = +m[1], mi = +(m[2] || 0) - 15; if (mi < 0) { mi += 60; h = h === 1 ? 12 : h - 1; }
           if (h >= 1 && h <= 24) add(['Set an alarm for ' + h + ':' + (mi < 10 ? '0' : '') + mi + (m[3] ? ' ' + m[3] : '')]);
         }
@@ -1005,7 +1025,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       $('kzActSugg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; $('kzA1').value = b.textContent; });
       $('kzDone').addEventListener('click', function () {
         var d = $('kzDone');
-        if (!$('kzA1').value.trim()) { $('kzA1').focus(); $('kzA1').classList.remove('shake'); void $('kzA1').offsetWidth; say('Write or pick an action first'); return; }
+        if (!$('kzA1').value.trim()) { $('kzA1').focus(); say('Write or pick an action first'); return; }
         kz.done = !kz.done; d.classList.toggle('on', kz.done); d.setAttribute('aria-pressed', String(kz.done));
         if (kz.done) {
           d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop');
@@ -1092,7 +1112,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       function print(html) { var o = document.createElement('div'); o.innerHTML = html + '\n'; tout.appendChild(o); devBody.scrollTop = devBody.scrollHeight; }
       function leaveDev() { body.classList.remove('devmode'); KW.close($('dev')); }
       var CMD = {
-        help: function () { return '<b>help</b>      list commands\n<b>about</b>     what KaizenLabAI is\n<b>sections</b>  the three sections\n<b>ping</b>      round trip to our server, in ms\n<b>uptime</b>    how long the site has been live\n<b>bots</b>      bots that visited (live counts)\n<b>draw</b> &middot; <b>kintsugi</b> &middot; <b>zen</b> &middot; <b>xray</b> &middot; <b>radar</b> &middot; <b>kaizen</b>   same as the remote keys\n<b>clear</b>     clear this window\n<b>exit</b>      close the terminal'; },
+        help: function () { return '<b>help</b>      list commands\n<b>about</b>     what KaizenLabAI is\n<b>sections</b>  list the sections\n<b>ping</b>      round trip to our server, in ms\n<b>uptime</b>    how long the site has been live\n<b>bots</b>      bots that visited (live counts)\n<b>draw</b> &middot; <b>kintsugi</b> &middot; <b>zen</b> &middot; <b>xray</b> &middot; <b>radar</b> &middot; <b>kaizen</b>   same as the remote keys\n<b>clear</b>     clear this window\n<b>exit</b>      close the terminal'; },
         about: function () { return 'An AI lab applying kaizen, continuous improvement, to building with AI.\nA little better every day.'; },
         sections: function () { return 'videos  agents  open-source  bots  contact'; },
         ping: function () {
@@ -1132,7 +1152,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       $('tf').addEventListener('submit', function (e) {
         e.preventDefault(); var v = tin.value.trim().toLowerCase(); tin.value = ''; if (!v) return;
         print('<b>$</b> ' + esc(v));
-        var f = CMD[v.split(' ')[0]], out = f ? f() : 'command not found: ' + esc(v) + '  (try "help")';
+        var k = v.split(' ')[0], f = Object.prototype.hasOwnProperty.call(CMD, k) && typeof CMD[k] === 'function' ? CMD[k] : null, out = f ? f() : 'command not found: ' + esc(v) + '  (try "help")';
         if (out) print(out);
       });
 
@@ -1264,7 +1284,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       var COL = { AI: '#e5b84c', Search: '#9fd18b', Social: '#d9a0e0', Other: '#a8a08a' };
       function group(nm) { for (var g in GROUPS) if (GROUPS[g].indexOf(nm) !== -1) return g; return 'Other'; }
       function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
-      function fit() { var r = c.getBoundingClientRect(); if (!r.width) return; var dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; c.width = W * dpr; c.height = W * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      function fit() { var cw = c.clientWidth; if (!cw) return; var dpr = Math.min(devicePixelRatio || 1, 2); W = cw; c.width = W * dpr; c.height = W * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       function load() {
         if (loaded) return; loaded = true;
         note.textContent = 'Listening for bots\u2026';
@@ -1283,7 +1303,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         raf = 0; if (!rOn) return;
         var dt = last ? now - last : 16; last = now; if (!reduce) angle = (angle + dt * .0016) % (Math.PI * 2);
         if (!W) fit();
-        if (!W) { raf = requestAnimationFrame(draw); return; } // minimized: nothing to draw
+        if (!W) return; // minimized: stop; the size watcher below restarts it when the radar shows again
         var cx = W / 2, cy = W / 2, R = W / 2 - 14; ctx.clearRect(0, 0, W, W);
         ctx.strokeStyle = '#2a2416'; ctx.lineWidth = 1;
         for (var i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(cx, cy, R * i / 4, 0, 7); ctx.stroke(); }
@@ -1315,8 +1335,9 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         onClose: function () { radar(false); },
         onResize: function () { W = 0; }
       });
-      if (window.ResizeObserver) new ResizeObserver(function () { W = 0; }).observe(c);
-      addEventListener('resize', function () { if (rOn) W = 0; });
+      function wake() { W = 0; if (rOn && !raf) { last = 0; raf = requestAnimationFrame(draw); } }
+      if (window.ResizeObserver) new ResizeObserver(wake).observe(c);
+      addEventListener('resize', function () { if (rOn) wake(); });
       return { xray: xray, radar: radar };
     })();
   </script>
@@ -1360,6 +1381,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         'How we count: our own request log. A visit counts when its browser name says it is a bot. Visitors is an estimate made from a one-way scramble, so no addresses are kept. Googlebot, Bingbot, GPTBot, OAI-SearchBot and ChatGPT-User are checked against the addresses Google, Microsoft and OpenAI publish. Bots that pretend to be a normal browser are not counted.</p></div>' +
         '<div class="bp-btns"><a class="pbtn" href="/bots/">Full page</a> <button type="button" class="pbtn" data-radar>Bot radar</button></div>';
       window.kzBotsHtml = h;
+      document.dispatchEvent(new Event('kz:bots')); // the panel may already be open (e.g. a /#bots link)
     });
   </script>
   <script>
@@ -1368,7 +1390,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       var S = {
         'videos': '<div class="vgrid"><a class="thumb" data-yt="videoseries" data-list="PLEYwBomKgABs" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs" aria-label="Watch the new series: Zen the Pet Rock Tries to Go to Space"><img src="/videos/zen-pet-rock.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a><a class="thumb" data-yt="diDHi31MHFA" href="https://www.youtube.com/watch?v=diDHi31MHFA" aria-label="Watch our first video: 21 Layers from the Edge of the Universe"><img src="https://i.ytimg.com/vi/diDHi31MHFA/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/diDHi31MHFA/hqdefault.jpg\'" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a></div><a class="pbtn" href="https://www.youtube.com/@KaizenLabAI?sub_confirmation=1">Subscribe on YouTube</a>',
         'agents': '<h2>Agents</h2><p>AI agents and automations running in the lab.</p><div class="bp ag"><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Today Report</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>My daily dashboard: today&rsquo;s focus, to-dos and project status, refreshed each morning.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Daily Check-in</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Looks at how I&rsquo;m doing each morning and sets a simple green, yellow or red plan for the day.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Kaizen</span><span class="when">In Claude Code</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews yesterday, then proposes one small tweak and one focus for today.</p><p class="runs">Runs: inside my Claude Code</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Site Feedback</span><span class="when">On demand</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews websites and drafts feedback. I read every note before anything is posted.</p><p class="runs">Runs: when I start it</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Email Scanners</span><span class="when">Daily</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Checks my email for updates on what I&rsquo;m focusing on, and summarizes what&rsquo;s new.</p><p class="runs">Runs: daily</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">AI Daily News</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Picks the top AI stories, checks every source link, and publishes a plain-English digest.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Opportunity Finder</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Finds openings and projects that fit, checks they&rsquo;re still open, and keeps track of replies.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Project Tracker</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Updates my project board from my notes and logs new messages from my website.</p><p class="runs">Runs: every morning</p></div></details></div>',
-        'contact': '<h2>What should the lab try next?</h2><p>Paid AI builds, talks, or an idea worth testing. All welcome.</p><form class="cform" id="cform" action="/api/contact" method="POST"><fieldset class="chips"><legend>This is about</legend><label><input type="radio" name="topic" value="Paid project" data-ph="What are you trying to build or fix, and by when?" data-btn="Start a project"><span>Paid project</span></label><label><input type="radio" name="topic" value="Talk or podcast" data-ph="The event, the audience, the date, and the topic you have in mind." data-btn="Invite the lab"><span>Talk or podcast</span></label><label><input type="radio" name="topic" value="Experiment idea" data-ph="One thing AI should be 1% better at, or the test you want to see run." data-btn="Pitch the idea"><span>Experiment idea</span></label><label><input type="radio" name="topic" value="Just saying hi" data-ph="What brought you here?" data-btn="Say hi"><span>Just saying hi</span></label></fieldset><label><span>Name <em>(optional)</em></span><input name="name" autocomplete="name" maxlength="100"></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label><label>Message<textarea name="message" required maxlength="4000" placeholder="One thing AI should be 1% better at, or the test you want to see run."></textarea></label><div class="hp" aria-hidden="true"><label>Website<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button class="pbtn" type="submit">Send to the lab</button><p class="cnote">Read by a human. No mailing list.</p><p class="cerr" role="alert"></p></form>',
+        'contact': '<h2>What should the lab try next?</h2><p>Paid AI builds, talks, or an idea worth testing. All welcome.</p><form class="cform" id="cform" action="/api/contact" method="POST"><fieldset class="chips"><legend>This is about</legend><label><input type="radio" name="topic" value="Paid project" data-ph="What are you trying to build or fix, and by when?" data-btn="Start a project"><span>Paid project</span></label><label><input type="radio" name="topic" value="Talk or podcast" data-ph="The event, the audience, the date, and the topic you have in mind." data-btn="Invite the lab"><span>Talk or podcast</span></label><label><input type="radio" name="topic" value="Experiment idea" data-ph="One thing AI should be 1% better at, or the test you want to see run." data-btn="Pitch the idea"><span>Experiment idea</span></label><label><input type="radio" name="topic" value="Just saying hi" data-ph="What brought you here?" data-btn="Say hi"><span>Just saying hi</span></label></fieldset><label><span>Name <em>(optional)</em></span><input name="name" autocomplete="name" maxlength="100"></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200" pattern="[^@\\s]+@[^@\\s]+\\.[^@\\s]+" title="An email like name@example.com"></label><label>Message<textarea name="message" required maxlength="4000" placeholder="One thing AI should be 1% better at, or the test you want to see run."></textarea></label><div class="hp" aria-hidden="true"><label>Website<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button class="pbtn" type="submit">Send to the lab</button><p class="cnote">Read by a human. No mailing list.</p><p class="cerr" role="alert"></p></form>',
         'open-source': '<h2>Open Source</h2><p>Code from the lab, open for anyone to use and build on.</p><a class="pbtn" href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a> <a class="pbtn" href="https://github.com/jeffreyaifudenna">All projects on GitHub</a>'
       };
       var panel = document.getElementById('panel'), inner = document.getElementById('panelIn'), links = document.querySelectorAll('nav a[data-sec]'), cur = null;
@@ -1444,7 +1466,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         st.replaceChildren(f);
         Array.prototype.forEach.call(inner.querySelectorAll('.thumb.on'), function (x) { x.classList.remove('on'); }); t.classList.add('on');
         panel.classList.add('playing'); setH(true);
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        panel.scrollIntoView({ behavior: reduceMo ? 'auto' : 'smooth', block: 'nearest' });
       });
       inner.addEventListener('toggle', function (e) {
         var d = e.target; if (!d.matches || !d.matches('.ag details')) return;
@@ -1460,12 +1482,17 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var btn = f.querySelector('button[type=submit]'), err = f.querySelector('.cerr'), label = btn.textContent;
         btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = ''; setH(true);
         fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
-          .then(function (r) { if (!r.ok) throw 0; sent(); })
-          .catch(function () { btn.disabled = false; btn.textContent = label; err.textContent = 'That didn’t send. Please try again in a moment.'; setH(true); });
+          .then(function (r) { if (!r.ok) throw r.status; sent(); })
+          .catch(function (st) {
+            btn.disabled = false; btn.textContent = label;
+            err.textContent = st === 400 ? 'Please check your email address and message.' : st === 429 ? 'That’s a lot of notes for one hour. Please try again later.' : 'That didn’t send. Please try again in a moment.';
+            setH(true);
+          });
       });
       window.addEventListener('resize', function () { if (cur) { fitBp(); setH(true); } });
-      window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning') k = 'videos'; if (S[k] && k !== cur) show(k, true); });
-      var h = location.hash.slice(1); if (h === 'learning') h = 'videos'; if (S[h]) show(h, false);
+      window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning') k = 'videos'; if ((S[k] || k === 'bots') && k !== cur) show(k, true); });
+      document.addEventListener('kz:bots', function () { if (cur === 'bots') { inner.innerHTML = window.kzBotsHtml; fitBp(); setH(true); } });
+      var h = location.hash.slice(1); if (h === 'learning') h = 'videos'; if (S[h] || h === 'bots') show(h, false);
     })();
   </script></body>
 </html>

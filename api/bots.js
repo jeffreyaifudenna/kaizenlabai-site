@@ -70,14 +70,17 @@ export default async function handler() {
     const ub = {}, uh = {};
     res.slice(45, 52).forEach(r => addInto(ub, toMap(r.result)));
     res.slice(52, 59).forEach(r => addInto(uh, toMap(r.result)));
+    // anyone can send any user agent, so only publish ones that look like a bot's name tag:
+    // nothing with an email address or a long token-like run, and no more than 200 characters
+    const publishable = ([ua]) => ua.length <= 200 && !ua.includes('@') && !/[A-Za-z0-9_-]{32,}/.test(ua);
     const unnamed7 = [
-      ...Object.entries(ub).map(([ua, count]) => ({ ua, count, label: 'likely bot' })),
+      ...Object.entries(ub).filter(publishable).map(([ua, count]) => ({ ua, count, label: 'likely bot' })),
     ].sort((a, b) => b.count - a.count).slice(0, 100);
     const ub30 = {}, uh30 = {};
     res30.slice(0, 30).forEach(r => addInto(ub30, toMap(r.result)));
     res30.slice(30, 60).forEach(r => addInto(uh30, toMap(r.result)));
     const unnamed30 = [
-      ...Object.entries(ub30).map(([ua, count]) => ({ ua, count, label: 'likely bot' })),
+      ...Object.entries(ub30).filter(publishable).map(([ua, count]) => ({ ua, count, label: 'likely bot' })),
     ].sort((a, b) => b.count - a.count).slice(0, 100);
     // different visitors per bot (union of the 7 daily estimates)
     if (last7.bots.length) {

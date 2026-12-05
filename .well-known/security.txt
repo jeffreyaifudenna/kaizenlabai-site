@@ -1,0 +1,4 @@
+Contact: mailto:hello@kaizenlabai.com
+Expires: 2027-12-05T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.kaizenlabai.com/.well-known/security.txt
