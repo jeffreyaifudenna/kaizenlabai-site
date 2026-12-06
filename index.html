@@ -55,6 +55,10 @@
   .logo-btn:hover .logo, .logo-btn:focus-visible .logo { filter:drop-shadow(0 0 18px rgba(229,184,76,.35)); transform:scale(1.03); }
   .logo-btn:focus-visible { outline:2px solid var(--gold); outline-offset:6px; }
   .logo-btn:active .logo { transform:scale(.97); }
+  .logo-btn { display:flex; flex-direction:column; align-items:center; }
+  .logo-cap { display:block; margin-top:6px; font:400 clamp(.85rem, 1.1vw, 1rem) Cinzel, Georgia, serif; letter-spacing:.2em; text-transform:uppercase; color:#c9a85a; transition:color .25s ease; }
+  .logo-btn:hover .logo-cap, .logo-btn:focus-visible .logo-cap { color:var(--gold); }
+  body.rmopen .logo-cap, body.zen .logo-cap { visibility:hidden; }
   :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
   /* A section is open: the hero compacts so the panel still fits on one screen */
   body.secopen .hero .tag { display:none; }
@@ -400,35 +404,33 @@
   .kz-sum dd { color:#f2ead8; font-size:1.08rem; line-height:1.45; margin-top:2px; overflow-wrap:anywhere; }
   @media (max-width:560px) { .kz-cols { grid-template-columns:1fr; } .kz-sent { grid-template-columns:1fr; gap:6px; } .kz-tile { min-height:104px; font-size:1rem; } }
   /* Bot radar */
-  /* Open the lab: beatbox pads, background beats and strummable strings. All sound is made live in the browser. */
-  #labWin .kw-body { padding:16px 18px 18px; text-align:left; background:radial-gradient(120% 80% at 50% 0%, #15120a 0%, #060605 60%); }
-  .lab-lbl { font:600 .78rem ui-monospace, Consolas, monospace; letter-spacing:.16em; text-transform:uppercase; color:#a8996f; margin:14px 0 8px; }
-  .lab-lbl:first-child { margin-top:0; }
+  /* Open the lab: the Instrument demo (beatbox pads, background beats, gold guitar strings). All sound is made live in the browser. */
+  #labWin .kw-body { padding:16px; text-align:left; background:#0d0d0d; }
+  .lab-lbl { color:#999; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin:4px 2px 10px; }
+  .lab-lbl.gap { margin-top:22px; }
   .lab-pads { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
-  .lab-pad { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:92px; border-radius:16px; border:1px solid #6b5118; background:radial-gradient(circle at 40% 30%, #2a2112, #0b0906 75%); color:#f6dc95; font:700 1.3rem ui-sans-serif, system-ui, sans-serif; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform .08s, background .08s; }
-  .lab-pad small { font-weight:400; font-size:.85rem; color:#a8996f; }
-  .lab-pad kbd { font:.75rem ui-monospace, Consolas, monospace; color:#6b6150; }
-  .lab-pad.hit { background:radial-gradient(circle at 40% 30%, #f6dc95, #c9962f 75%); color:#1a1205; transform:scale(.97); }
-  .lab-pad.hit small, .lab-pad.hit kbd { color:#3a2a0a; }
-  @media (hover:hover) { .lab-pad:hover { border-color:var(--gold); } }
-  .lab-row { display:flex; flex-wrap:wrap; gap:8px; }
-  .lab-chip { flex:1 1 0; min-width:0; min-height:44px; padding:0 10px; border-radius:999px; border:1px solid #4a4232; background:#0b0906; color:var(--tan); font:inherit; font-size:1rem; cursor:pointer; white-space:nowrap; }
-  .lab-chip[aria-pressed="true"] { background:var(--gold); border-color:var(--gold); color:#050505; font-weight:600; }
-  @media (hover:hover) { .lab-chip:hover { border-color:var(--gold); } }
-  .lab-tempo { display:flex; align-items:center; gap:12px; margin-top:12px; color:var(--tan); font-size:.95rem; }
-  .lab-tempo input { flex:1; accent-color:var(--gold); min-height:32px; }
-  .lab-tempo b { font:600 1rem ui-monospace, Consolas, monospace; color:#f6dc95; min-width:3ch; text-align:right; }
-  .lab-steps { display:grid; grid-template-columns:repeat(16, 1fr); gap:4px; margin-top:8px; }
-  .lab-steps i { height:5px; border-radius:3px; background:#1d1a12; }
-  .lab-steps i:nth-child(4n+1) { background:#3a3122; }
+  .lab-pad { aspect-ratio:1; border-radius:22px; border:1.5px solid rgba(229,184,76,.45); background:linear-gradient(160deg,#1d1a12,#0c0b08); color:#fff; font:inherit; font-size:clamp(1rem, 4.5vw, 1.35rem); font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; user-select:none; -webkit-user-select:none; touch-action:manipulation; transition:transform .08s, background .15s; }
+  .lab-pad small { color:var(--tan); font-weight:400; font-size:.75em; }
+  .lab-pad kbd { color:#666; font:inherit; font-size:.65em; font-weight:400; }
+  .lab-pad.hit { background:var(--gold); color:#050505; transform:scale(.95); }
+  .lab-pad.hit small, .lab-pad.hit kbd { color:#050505; }
+  .lab-beats { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 8px; }
+  .lab-beats .lab-lbl { flex-basis:100%; margin-bottom:2px; }
+  .lab-beats button { flex:1 1 110px; min-height:52px; border-radius:999px; border:1.5px solid #3a3a3a; background:#141414; color:#ddd; font:inherit; font-size:1.05rem; font-weight:600; cursor:pointer; }
+  .lab-beats button.on { border-color:var(--gold); color:var(--gold); }
+  .lab-tempo { display:flex; align-items:center; gap:12px; color:#aaa; font-size:.95rem; margin:6px 2px 4px; }
+  .lab-tempo input { flex:1; accent-color:var(--gold); height:30px; }
+  .lab-steps { display:grid; grid-template-columns:repeat(16, 1fr); gap:3px; margin:8px 2px 0; }
+  .lab-steps i { height:6px; border-radius:3px; background:#222; }
   .lab-steps i.now { background:var(--gold); }
-  .lab-neck { height:clamp(130px, 22vh, 190px); border:1px solid #3a3122; border-radius:14px; background:#080705; touch-action:none; cursor:pointer; overflow:hidden; }
-  .lab-neck svg { display:block; width:100%; height:100%; }
-  .lab-fret { stroke:#2a2418; stroke-width:2; }
-  .lab-str { fill:none; stroke:#8a6a22; }
-  .lab-str.ring { stroke:#f6dc95; }
-  .lab-hint { margin-top:10px; font-size:.9rem; color:#a8996f; text-align:center; }
-  @media (max-width:520px) { #labWin .kw-body { padding:12px; } .lab-pads { gap:6px; } .lab-pad { min-height:76px; font-size:1.1rem; } .lab-chip { font-size:.92rem; padding:0 6px; } }
+  .lab-neck { position:relative; border-radius:18px; background:#0a0a0a; border:1px solid #2a2a2a; touch-action:none; user-select:none; -webkit-user-select:none; cursor:pointer; overflow:hidden; }
+  .lab-neck svg { display:block; width:100%; height:auto; aspect-ratio:600 / 260; max-height:32vh; }
+  .lab-chords { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .lab-chords button { min-width:64px; min-height:48px; border-radius:14px; border:1.5px solid #3a3a3a; background:#141414; color:#ddd; font:inherit; font-size:1.05rem; font-weight:700; cursor:pointer; }
+  .lab-chords button.on { border-color:var(--gold); color:var(--gold); }
+  @media (hover:hover) { .lab-beats button:hover, .lab-chords button:hover { border-color:rgba(229,184,76,.6); } .lab-pad:hover { border-color:var(--gold); } }
+  .lab-hint { color:#777; font-size:.85rem; margin-top:8px; }
+  @media (max-width:520px) { .lab-pads { grid-template-columns:1fr 1fr; } .lab-pad { aspect-ratio:auto; min-height:96px; } .lab-chords { gap:6px; } .lab-chords button { min-width:0; flex:1 1 0; padding:0 2px; font-size:.95rem; } }
   #radar .kw-body { display:flex; flex-direction:column; align-items:center; gap:10px; padding:12px 16px 16px; }
   #radar canvas { display:block; width:min(100%, 52vh); height:auto; aspect-ratio:1 / 1; }
   #radar.max canvas { width:min(100%, calc(100dvh - 200px)); }
@@ -481,7 +483,7 @@
 
   <main class="hero">
     <div class="lockup">
-    <button class="logo-btn" id="logoBtn" type="button" aria-haspopup="dialog" aria-controls="rm" aria-label="KaizenLabAI: open the lab remote"><img class="logo" src="logo.webp" alt="" draggable="false"></button>
+    <button class="logo-btn" id="logoBtn" type="button" aria-haspopup="dialog" aria-controls="rm" aria-label="Open the lab" title="Open the lab"><img class="logo" src="logo.webp" alt="" draggable="false"><span class="logo-cap" aria-hidden="true">Open the lab</span></button>
     <div class="fade">
       <h1>Kaizen<span>LabAI</span></h1>
       <p class="tag">AI experiments. A little better every day.</p>
@@ -1452,7 +1454,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       }
       function setH(open) { panel.style.height = open ? (inner.offsetHeight + 18) + 'px' : '0px'; }
       var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'cubic-bezier(.22,1,.36,1)', MS = 480;
-      var hero = [document.querySelector('.logo-btn .logo'), document.querySelector('.hero h1'), document.querySelector('.hero nav')], tag = document.querySelector('.hero .tag');
+      var hero = [document.querySelector('.logo-btn .logo'), document.querySelector('.hero h1'), document.querySelector('.hero nav'), document.querySelector('.logo-cap')], tag = document.querySelector('.hero .tag');
       function rects() { return hero.map(function (el) { return el.getBoundingClientRect(); }); }
       function show(id, scroll) {
         document.dispatchEvent(new Event('kz:sec'));
@@ -1553,15 +1555,15 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         '<p class="lab-lbl">Beatbox pads</p><div class="lab-pads">' +
         [['boom', 'Boom', 'kick', 1], ['pa', 'Pa', 'snare', 2], ['tss', 'Tss', 'hi-hat', 3], ['clap', 'Clap', 'clap', 4]]
           .map(function (p) { return '<button type="button" class="lab-pad" data-s="' + p[0] + '" aria-label="' + p[1] + ', ' + p[2] + ', key ' + p[3] + '">' + p[1] + '<small>' + p[2] + '</small><kbd>' + p[3] + '</kbd></button>'; }).join('') +
-        '</div><p class="lab-lbl">Background beat</p><div class="lab-row" id="labBeats">' +
+        '</div><div class="lab-beats" id="labBeats"><p class="lab-lbl gap">Background beat</p>' +
         [['off', 'Off'], ['boombap', 'Boom bap'], ['lofi', 'Lo-fi'], ['trap', 'Trap']]
-          .map(function (b, i) { return '<button type="button" class="lab-chip" data-b="' + b[0] + '" aria-pressed="' + (i === 0) + '">' + b[1] + '</button>'; }).join('') +
+          .map(function (b, i) { return '<button type="button" data-b="' + b[0] + '"' + (i ? '' : ' class="on"') + ' aria-pressed="' + (i === 0) + '">' + b[1] + '</button>'; }).join('') +
         '</div><label class="lab-tempo"><span>Tempo</span><input type="range" id="labBpm" min="60" max="150" value="90"><b id="labBpmV">90</b></label>' +
         '<div class="lab-steps" id="labSteps" aria-hidden="true"></div>' +
-        '<p class="lab-lbl">Strings</p><div class="lab-neck" id="labNeck" role="group" aria-label="Six strings. Drag across to strum, or tap one."><svg id="labSv" viewBox="0 0 600 260" preserveAspectRatio="none"></svg></div>' +
-        '<div class="lab-row" id="labChords" style="margin-top:10px">' +
-        ['Open', 'G', 'C', 'D', 'Em', 'Am'].map(function (c, i) { return '<button type="button" class="lab-chip" data-c="' + (i ? c : 'open') + '" aria-pressed="' + (i === 0) + '">' + c + '</button>'; }).join('') +
-        '</div><p class="lab-hint">Drag across the strings to strum. Pick a chord to play along with the beat.</p>';
+        '<p class="lab-lbl gap">Guitar strings</p><div class="lab-neck" id="labNeck" role="group" aria-label="Six guitar strings. Drag across to strum, or tap one."><svg id="labSv" viewBox="0 0 600 260" preserveAspectRatio="none"></svg></div>' +
+        '<div class="lab-chords" id="labChords">' +
+        ['Open', 'G', 'C', 'D', 'Em', 'Am'].map(function (c, i) { return '<button type="button" data-c="' + (i ? c : 'open') + '"' + (i ? '' : ' class="on"') + ' aria-pressed="' + (i === 0) + '">' + c + '</button>'; }).join('') +
+        '</div><p class="lab-hint">Drag across the strings to strum, or tap one string. Pick a chord first to play along with the beat.</p>';
       function $(id) { return document.getElementById(id); }
 
       /* ---- audio ---- */
@@ -1641,7 +1643,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           next += sd; step = (step + 1) % 16;
         }
       }
-      function press(group, btn) { group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); }); }
+      function press(group, btn) { group.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === btn); x.setAttribute('aria-pressed', String(x === btn)); }); }
       var beats = $('labBeats');
       function beat(name) {
         var b = beats.querySelector('[data-b="' + name + '"]'); press(beats, b); cur = name; clearInterval(timer); timer = null; light(-1);
@@ -1672,8 +1674,8 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       // index 0 is the top string (high E)
       var sv = $('labSv'), W = 600, H = 260, ys = [0, 1, 2, 3, 4, 5].map(function (i) { return 30 + i * 40; }), wob = [0, 0, 0, 0, 0, 0], ph = [0, 0, 0, 0, 0, 0], raf = 0;
       var still = matchMedia('(prefers-reduced-motion: reduce)');
-      sv.innerHTML = [150, 300, 450].map(function (x) { return '<line class="lab-fret" x1="' + x + '" x2="' + x + '" y1="12" y2="' + (H - 12) + '"/>'; }).join('') +
-        ys.map(function (y, i) { return '<path class="lab-str" style="stroke-width:' + (2 + i * 0.6) + '"/>'; }).join('');
+      sv.innerHTML = ys.map(function (y, i) { return '<path class="lab-str" fill="none" stroke="#e5b84c" stroke-linecap="round" stroke-width="' + (1.2 + i * 0.45) + '"/>'; }).join('') +
+        [150, 300, 450].map(function (x) { return '<line x1="' + x + '" x2="' + x + '" y1="12" y2="' + (H - 12) + '" stroke="#222" stroke-width="2"/>'; }).join('');
       var paths = sv.querySelectorAll('.lab-str');
       function draw() {
         raf = 0; var live = false;
@@ -1681,7 +1683,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           ph[i] += 0.9; wob[i] *= 0.94; if (wob[i] > 0.05) live = true;
           var a = still.matches ? 0 : wob[i] * Math.sin(ph[i]);
           paths[i].setAttribute('d', 'M8 ' + ys[i] + ' Q ' + W / 2 + ' ' + (ys[i] + a * 2) + ' ' + (W - 8) + ' ' + ys[i]);
-          paths[i].classList.toggle('ring', wob[i] > 1);
+          paths[i].setAttribute('stroke-opacity', 0.55 + Math.min(0.45, wob[i] / 12));
         }
         if (live) raf = requestAnimationFrame(draw);
       }
