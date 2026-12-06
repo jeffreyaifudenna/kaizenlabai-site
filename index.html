@@ -251,7 +251,9 @@
   .mini:focus-visible { outline:2px solid var(--gold); outline-offset:6px; }
   @media (hover:hover) { .mini:hover img { filter:drop-shadow(0 0 18px rgba(229,184,76,.35)); transform:scale(1.03); } }
   .mini.drag { cursor:grabbing; }
-  .mini.on img { filter:drop-shadow(0 0 14px rgba(229,184,76,.55)); }
+  .mini.on img { filter:brightness(1.2); } /* a drop-shadow here would show the logo's black square */
+  /* phone, while Draw or Kintsugi is on: the remote waits as a small round icon in the top right corner */
+  .mini.tucked { padding:8px; border-radius:50%; background:#0d0d0b; box-shadow:0 0 0 1.5px var(--gold), 0 6px 16px rgba(0,0,0,.8); }
   
   /* Draw: three pens */
   body.drawing { user-select:none; -webkit-user-select:none; touch-action:none; }
@@ -266,7 +268,13 @@
   .pill button.on { border-color:var(--gold); color:var(--gold); }
   .pill button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
   .pill .sep { width:1px; align-self:stretch; margin:6px 2px; background:#333; }
-  @media (max-width:600px) { .pill .sep { flex-basis:100%; width:auto; height:0; margin:0; background:none; } .pill button { padding:0 12px; font-size:.9rem; } }
+  @media (max-width:600px) {
+    .pill { flex-wrap:nowrap; justify-content:flex-start; width:auto; left:8px; right:8px; transform:none; max-width:none; overflow-x:auto; overscroll-behavior:contain; scrollbar-width:none; touch-action:pan-x; border-radius:999px; }
+    .pill::-webkit-scrollbar { display:none; }
+    .pill .sep { flex:none; margin:8px 2px; }
+    .pill button { flex:none; padding:0 14px; font-size:.92rem; white-space:nowrap; }
+    .pill #done { order:-1; position:sticky; left:0; z-index:1; background:var(--gold); border-color:var(--gold); color:#050505; font-weight:600; box-shadow:6px 0 8px #0d0d0d; }
+  }
 
   /* Zen mode */
   body.zen .fade { opacity:0; pointer-events:none; }
@@ -546,9 +554,11 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
     // Floating windows: drag by the title bar, minimize to a bar at the bottom, expand to fill the screen, close.
     window.KW = (function () {
       var z = 50, all = [];
+      // the visible part of the screen: on phones an open keyboard covers the bottom of it
+      function vis() { var v = window.visualViewport; return v ? { t: v.offsetTop, h: v.height } : { t: 0, h: innerHeight }; }
       function put(el, x, y) {
-        var w = el.offsetWidth, h = el.offsetHeight;
-        el.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px'; el.style.top = Math.max(8, Math.min(innerHeight - h - 8, y)) + 'px';
+        var w = el.offsetWidth, h = el.offsetHeight, v = vis();
+        el.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px'; el.style.top = Math.max(v.t + 8, Math.min(v.t + v.h - h - 8, y)) + 'px';
       }
       // the free space beside the lab remote when it is open on a wide screen
       function room() {
@@ -632,6 +642,17 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         dock();
       }
       addEventListener('resize', reflow);
+      // phone keyboard opens or closes: open windows shrink to the visible part of the screen and stay in it
+      if (window.visualViewport) {
+        var fitVis = function () {
+          var v = vis(), kb = innerHeight - v.h > 80;
+          all.forEach(function (el) {
+            el.style.maxHeight = kb ? (v.h - 16) + 'px' : '';
+            if (el.classList.contains('show') && !el.classList.contains('min') && !el.classList.contains('max')) put(el, el.offsetLeft, el.offsetTop);
+          });
+        };
+        visualViewport.addEventListener('resize', fitVis); visualViewport.addEventListener('scroll', fitVis);
+      }
       return { make: make, open: open, close: close, put: put, room: room, reflow: reflow };
     })();
   </script>
@@ -767,6 +788,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         keyOn('draw', m === 'drawing'); keyOn('kintsugi', m === 'cracking'); mini.classList.toggle('on', !!m);
         if (m === 'drawing') { setPen(pen); say('Pick a pen, then draw anywhere'); }
         if (m === 'cracking') say('Tap anywhere to crack the page with gold');
+        if (!m && mini.classList.contains('tucked')) backToRemote(); // phone: Done brings the remote back
       }
       function onPage(e) { return !e.target.closest('.rm, .mini, .pill, .kwin, #xrExit'); }
       document.addEventListener('pointerdown', function (e) {
@@ -793,6 +815,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         if (rm._shrink) { var sh = rm._shrink; rm._shrink = null; sh.cancel(); } // reopened mid-minimize
         if (!isOpen()) opener = document.activeElement;
         var a = srcImg.getBoundingClientRect();
+        if (mini.classList.contains('tucked')) { mini.classList.remove('tucked'); mini.style.width = ''; miniMoved = false; }
         mini.classList.remove('show'); rm.classList.add('open'); rm.setAttribute('aria-hidden', 'false'); body.classList.add('rmopen'); place(rm, x, y);
         if (!reduce && rm.animate) {
           var t = slot.getBoundingClientRect(), b = rm.getBoundingClientRect(), g = new Image();
@@ -894,9 +917,16 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       // ---- the keys
       function startZen() { setMode(null); setTimeout(function () { body.classList.add('zen'); }, 50); }
       function startDev() { setMode(null); body.classList.remove('zen'); body.classList.add('devmode'); KW.open($('dev')); setTimeout(function () { $('tin').focus({ preventScroll: true }); }, 50); }
+      // on a phone the remote covers most of the screen, so a page tool (Draw, Kintsugi) shrinks it to the logo icon
+      function tuck() {
+        if (innerWidth >= 700 || !isOpen() || !(body.classList.contains('drawing') || body.classList.contains('cracking'))) return;
+        rmPos = { x: rm.offsetLeft, y: rm.offsetTop }; hideRemote();
+        mini.classList.add('show', 'tucked'); mini.style.width = '64px'; miniMoved = true; place(mini, innerWidth - 64 - 10, 76);
+        if (!reduce && mini.animate) mini.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out' });
+      }
       function act(a) {
-        if (a === 'kintsugi') setMode(body.classList.contains('cracking') ? null : 'cracking');
-        else if (a === 'draw') setMode(body.classList.contains('drawing') ? null : 'drawing');
+        if (a === 'kintsugi') { setMode(body.classList.contains('cracking') ? null : 'cracking'); tuck(); }
+        else if (a === 'draw') { setMode(body.classList.contains('drawing') ? null : 'drawing'); tuck(); }
         else if (a === 'kaizen') { if (!body.classList.contains('xray')) closeRemote(); openKaizen(); }
         else if (a === 'zen') { closeRemote(); KZ.xray(false); startZen(); }
         else if (a === 'xray') { if (body.classList.contains('xray')) KZ.xray(false); else { setMode(null); KZ.xray(true); } }
@@ -947,7 +977,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       // (review, one improvement, smallest action, iterate) and a summary. Nothing is stored or sent.
       var kzWin = $('kzWin'), KZS = ['kzAsk', 'kzAns', 'kzRev', 'kzImp', 'kzAct', 'kzIt', 'kzEnd'], kz;
       KW.make(kzWin, {
-        place: function (rm) { var w = rm.phone ? innerWidth - 16 : Math.min(600, rm.w); kzWin.style.width = w + 'px'; KW.put(kzWin, rm.l + (rm.w - w) / 2, (innerHeight - kzWin.offsetHeight) / 2); },
+        place: function (rm) { var w = rm.phone ? innerWidth - 16 : Math.min(600, rm.w); kzWin.style.width = w + 'px'; KW.put(kzWin, rm.l + (rm.w - w) / 2, rm.phone ? 8 : (innerHeight - kzWin.offsetHeight) / 2); },
         onClose: function () { closeKaizen(); logoBtn.focus({ preventScroll: true }); }
       });
       function kzShow(id) {
