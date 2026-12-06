@@ -55,10 +55,6 @@
   .logo-btn:hover .logo, .logo-btn:focus-visible .logo { filter:drop-shadow(0 0 18px rgba(229,184,76,.35)); transform:scale(1.03); }
   .logo-btn:focus-visible { outline:2px solid var(--gold); outline-offset:6px; }
   .logo-btn:active .logo { transform:scale(.97); }
-  .logo-btn { display:flex; flex-direction:column; align-items:center; }
-  .logo-cap { display:block; margin-top:6px; font:400 clamp(.85rem, 1.1vw, 1rem) Cinzel, Georgia, serif; letter-spacing:.2em; text-transform:uppercase; color:#c9a85a; transition:color .25s ease; }
-  .logo-btn:hover .logo-cap, .logo-btn:focus-visible .logo-cap { color:var(--gold); }
-  body.rmopen .logo-cap, body.zen .logo-cap { visibility:hidden; }
   :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
   /* A section is open: the hero compacts so the panel still fits on one screen */
   body.secopen .hero .tag { display:none; }
@@ -459,7 +455,7 @@
 
   <main class="hero">
     <div class="lockup">
-    <button class="logo-btn" id="logoBtn" type="button" aria-haspopup="dialog" aria-controls="rm" aria-label="Zenkai: open the lab remote" title="Zenkai"><img class="logo" src="logo.webp" alt="" draggable="false"><span class="logo-cap" aria-hidden="true">Zenkai</span></button>
+    <button class="logo-btn" id="logoBtn" type="button" aria-haspopup="dialog" aria-controls="rm" aria-label="KaizenLabAI: open the lab remote"><img class="logo" src="logo.webp" alt="" draggable="false"></button>
     <div class="fade">
       <h1>Kaizen<span>LabAI</span></h1>
       <p class="tag">AI experiments. A little better every day.</p>
@@ -1430,7 +1426,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       }
       function setH(open) { panel.style.height = open ? (inner.offsetHeight + 18) + 'px' : '0px'; }
       var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'cubic-bezier(.22,1,.36,1)', MS = 480;
-      var hero = [document.querySelector('.logo-btn .logo'), document.querySelector('.hero h1'), document.querySelector('.hero nav'), document.querySelector('.logo-cap')], tag = document.querySelector('.hero .tag');
+      var hero = [document.querySelector('.logo-btn .logo'), document.querySelector('.hero h1'), document.querySelector('.hero nav')], tag = document.querySelector('.hero .tag');
       function rects() { return hero.map(function (el) { return el.getBoundingClientRect(); }); }
       function show(id, scroll) {
         document.dispatchEvent(new Event('kz:sec'));
