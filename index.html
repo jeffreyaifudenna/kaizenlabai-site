@@ -418,21 +418,27 @@
   #radar .rnote a { color:var(--tan); }
   /* Train: a dot learns a maze by trial and error; the visitor draws the walls */
   #trainWin .kw-body { display:flex; flex-direction:column; align-items:center; gap:10px; padding:12px 16px 16px; overflow-y:auto; }
-  #trainC { display:block; width:min(100%, 46vh); height:auto; aspect-ratio:1 / 1; border:1px solid #2a2416; border-radius:8px; cursor:pointer; touch-action:none; }
-  #trainWin.max #trainC { width:min(100%, calc(100dvh - 300px)); }
-  #trainG { display:block; width:min(100%, 46vh); height:40px; }
-  #trainWin.max #trainG { width:min(100%, calc(100dvh - 300px)); }
+  #trainC { display:block; width:min(100%, 44vh); height:auto; aspect-ratio:1 / 1; border:1px solid #2a2416; border-radius:8px; cursor:pointer; touch-action:none; }
+  #trainWin.max #trainC { width:min(100%, calc(100dvh - 360px)); }
+  #trainG { display:block; width:min(100%, 44vh); height:40px; }
+  #trainWin.max #trainG { width:min(100%, calc(100dvh - 360px)); }
   #trainWin .tnote { width:100%; min-height:3em; margin:0; color:#d9c08a; font-size:1.15rem; line-height:1.5; text-align:center; font-variant-numeric:tabular-nums; }
   #trainWin .tnote b { color:#f6dc95; font-weight:400; }
   .tr-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:100%; }
   .tr-b { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 18px; border-radius:999px; border:1px solid #6b5118; background:none; color:#f2ead8; font:600 1.05rem ui-sans-serif, system-ui, sans-serif; cursor:pointer; }
+  .tr-b i { width:16px; height:16px; box-sizing:border-box; flex:none; }
+  .tr-b i.tw { background:#5a4c33; border-radius:2px; } .tr-b i.th { border:1.5px solid #8a6a22; border-radius:50%; background:#000; }
+  .tr-b i.tm { background:repeating-linear-gradient(180deg, #8a6a22 0 2px, transparent 2px 5px); height:12px; }
+  .tr-b[aria-pressed="true"] { border-color:var(--gold); background:rgba(229,184,76,.14); color:#f6dc95; }
+  .tr-b.go { background:var(--gold); border-color:var(--gold); color:#050505; font-weight:700; min-width:96px; }
   .tr-b:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
   @media (hover:hover) { .tr-b:hover { border-color:var(--gold); } }
   @media (max-width:460px) { .tr-b { flex:1 1 30%; padding:0 6px; font-size:1rem; white-space:nowrap; } }
+  @media (max-height:700px) and (orientation:portrait) { #trainC, #trainG { width:min(100%, 37vh); } .tr-b { min-height:44px; } #trainWin .tnote { font-size:1.05rem; } }
   @media (max-height:480px) and (orientation:landscape) {
     #trainWin .kw-body { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:6px 16px; padding:10px 14px; }
-    #trainC { grid-row:1 / span 3; width:calc(100dvh - 98px); } #trainG { width:100%; }
-    #trainWin .tnote { font-size:1rem; } .tr-b { flex:1 1 40%; padding:0 10px; min-height:44px; }
+    #trainC { grid-row:1 / span 4; width:calc(100dvh - 98px); } #trainG { width:100%; }
+    #trainWin .tnote { font-size:1rem; min-height:0; } .tr-b { flex:1 1 30%; padding:0 4px; min-height:44px; min-width:0; font-size:.95rem; white-space:nowrap; gap:5px; }
   }
   /* X-ray: a blueprint scan. Outlines every part; tap one to see its real HTML, CSS and JavaScript */
   body.xray > *:not(#xr-layer):not(.toast):not(#xrExit):not(.kwin):not(.rm):not(.mini) { filter:grayscale(1) brightness(.32) contrast(1.1); transition:filter .6s; }
@@ -567,7 +573,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   </div></section>
   <section id="radar" class="kwin" role="dialog" aria-label="Bot radar"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">BOT RADAR</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="radarX" aria-label="Close bot radar">&times;</button></div><div class="kw-body"><canvas id="radarC" role="img" aria-label="Radar of bots that visited in the last 7 days"></canvas><p class="rnote" id="radarNote"></p></div></section>
   <section id="labWin" class="kwin" role="dialog" aria-label="Zenkai pocket sampler"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">ZENKAI</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="labX" aria-label="Close Zenkai">&times;</button></div><div class="kw-body" id="lab"><iframe id="labFrame" title="Zenkai pocket sampler" allow="microphone; autoplay" src="about:blank"></iframe></div></section>
-  <section id="trainWin" class="kwin" role="dialog" aria-label="Train: a dot learns a maze"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TRAIN</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="trainX" aria-label="Close Train">&times;</button></div><div class="kw-body"><canvas id="trainC" role="img" aria-label="A maze. A dot learns the way from the top left to the gold ring at the bottom right. Tap squares to add or remove walls."></canvas><canvas id="trainG" role="img" aria-label="Steps per run, falling as the dot learns"></canvas><p class="tnote" id="trainNote" role="status" aria-live="off"></p><div class="tr-row"><button type="button" class="tr-b" id="trNew">New maze</button><button type="button" class="tr-b" id="trClear">Clear walls</button><button type="button" class="tr-b" id="trForget">Start over</button></div></div></section>
+  <section id="trainWin" class="kwin" role="dialog" aria-label="Train: a dot learns a maze"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TRAIN</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="trainX" aria-label="Close Train">&times;</button></div><div class="kw-body"><canvas id="trainC" role="img" aria-label="A maze. A dot learns the way from the top left to the gold ring at the bottom right. Pick Wall, Mud or Hole, then tap squares to build the maze."></canvas><canvas id="trainG" role="img" aria-label="Steps per run, falling as the dot learns"></canvas><p class="tnote" id="trainNote" role="status" aria-live="off"></p><div class="tr-row" role="group" aria-label="Obstacle to place"><button type="button" class="tr-b" data-tool="1" aria-pressed="true"><i class="tw" aria-hidden="true"></i>Wall</button><button type="button" class="tr-b" data-tool="2" aria-pressed="false"><i class="tm" aria-hidden="true"></i>Mud</button><button type="button" class="tr-b" data-tool="3" aria-pressed="false"><i class="th" aria-hidden="true"></i>Hole</button></div><div class="tr-row"><button type="button" class="tr-b go" id="trGo">Start</button><button type="button" class="tr-b" id="trNew">New maze</button><button type="button" class="tr-b" id="trClear">Clear</button></div></div></section>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
@@ -1592,18 +1598,24 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   </script>
   <script>
     // Train (remote key + Terminal command): a dot learns a maze by trial and error (Q-learning, a kind of reinforcement
-    // learning). The visitor draws the walls. Every run is really computed here in the browser, then played back; nothing is scripted.
+    // learning). The visitor builds the maze from three obstacles: Wall (blocks), Mud (slow: 3 steps) and Hole (ends the run).
+    // Every run is really computed here in the browser, then played back; nothing is scripted.
     window.KZTrain = (function () {
       var win = document.getElementById('trainWin'), c = document.getElementById('trainC'), ctx = c.getContext('2d'),
-          gc = document.getElementById('trainG'), gx = gc.getContext('2d'), note = document.getElementById('trainNote');
-      var N = 9, S = 0, GOAL = N * N - 1, CAP = 300, GAMMA = .95, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
-      var walls = new Uint8Array(N * N), Q = new Float32Array(N * N * 4), eps = .3, made = false;
-      var on = false, raf = 0, W = 0, state = 'run', runs = 0, hist = [], best = 0, same = 0, shortest = 0, since = 0;
-      var path = null, t0 = 0, dur = 0, paint = -1; // paint: the wall state a finger drag is painting, or -1
+          gc = document.getElementById('trainG'), gx = gc.getContext('2d'), note = document.getElementById('trainNote'), goBtn = document.getElementById('trGo');
+      var N = 9, S = 0, GOAL = N * N - 1, CAP = 300, GAMMA = .95, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], WALL = 1, MUD = 2, HOLE = 3, MUDCOST = 3;
+      var cells = new Uint8Array(N * N), Q = new Float32Array(N * N * 4), known = new Uint8Array(N * N * 4), seen = [], eps = .3, made = false, tool = WALL;
+      var on = false, raf = 0, W = 0, state = 'idle', playing = false, runs = 0, since = 0, hist = [], last = 0, best = 0, same = 0, shortest = 0;
+      var path = null, cum = null, fell = false, t0 = 0, dur = 0, pf = 0, paint = -1; // paint: what a finger drag is painting, or -1
       function num(n) { return n.toLocaleString('en-US'); }
-      function nb(s, a) { var x = s % N + DX[a], y = (s / N | 0) + DY[a]; if (x < 0 || y < 0 || x >= N || y >= N) return -1; var t = y * N + x; return walls[t] ? -1 : t; }
-      // fewest steps from start to goal (breadth-first search), or -1 when the walls block every way through
-      function bfs() { var d = new Int16Array(N * N).fill(-1), q = [S], i, a, t; d[S] = 0; for (i = 0; i < q.length; i++) for (a = 0; a < 4; a++) { t = nb(q[i], a); if (t >= 0 && d[t] < 0) { d[t] = d[q[i]] + 1; q.push(t); } } return d[GOAL]; }
+      function nb(s, a) { var x = s % N + DX[a], y = (s / N | 0) + DY[a]; if (x < 0 || y < 0 || x >= N || y >= N) return -1; var t = y * N + x; return cells[t] === WALL ? -1 : t; }
+      function cost(t) { return cells[t] === MUD ? MUDCOST : 1; }
+      // fewest steps from start to goal (mud counts 3, holes are off limits), or -1 when there is no way through
+      function fastest() {
+        var d = new Int16Array(N * N).fill(-1), again = true, s, a, t, v; d[S] = 0;
+        while (again) { again = false; for (s = 0; s < N * N; s++) { if (d[s] < 0) continue; for (a = 0; a < 4; a++) { t = nb(s, a); if (t < 0 || cells[t] === HOLE) continue; v = d[s] + cost(t); if (d[t] < 0 || v < d[t]) { d[t] = v; again = true; } } } }
+        return d[GOAL];
+      }
       function V(s) { var m = -1e9, a; for (a = 0; a < 4; a++) if (nb(s, a) >= 0 && Q[s * 4 + a] > m) m = Q[s * 4 + a]; return m === -1e9 ? 0 : m; }
       // choose a move: usually the one that has worked best so far, sometimes (eps) a random one, to try something new
       function pick(s) {
@@ -1613,32 +1625,46 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         v.forEach(function (a) { var q = Q[s * 4 + a]; if (q > m + 1e-9) { m = q; b = [a]; } else if (Math.abs(q - m) <= 1e-9) b.push(a); });
         return b[Math.random() * b.length | 0];
       }
-      // one whole run: after every move, score it (reaching the goal is worth 1, every other step costs a little)
+      function score(s, a) { var t = nb(s, a), k; if (t < 0) return; k = cost(t); Q[s * 4 + a] = cells[t] === HOLE ? -1 : t === GOAL ? 1 : -.02 * k + Math.pow(GAMMA, k) * V(t); }
+      // one whole run: after every move, score it. The goal is worth 1, a hole -1, and every step costs a little (mud costs three).
       function episode() {
-        var s = S, p = [S], a, t;
-        while (s !== GOAL && p.length <= CAP) { a = pick(s); t = nb(s, a); Q[s * 4 + a] = t === GOAL ? 1 : -.02 + GAMMA * V(t); s = t; p.push(s); }
+        var s = S, a, t, k, n = 0; path = [S]; cum = [0]; fell = false;
+        while (s !== GOAL && n < CAP) {
+          a = pick(s); t = nb(s, a); k = cost(t); n += k; path.push(t); cum.push(n);
+          score(s, a); if (!known[s * 4 + a]) { known[s * 4 + a] = 1; seen.push(s * 4 + a); }
+          if (cells[t] === HOLE) { fell = true; break; }
+          s = t;
+        }
+        // between runs it thinks back over moves it has already tried, so a lesson learned near the goal reaches the start sooner
+        for (k = 0; k < 200 && seen.length; k++) { a = seen[Math.random() * seen.length | 0]; score(a >> 2, a & 3); }
         eps = eps < .03 ? 0 : eps * .88;
-        return p;
       }
-      function forget() { Q.fill(0); eps = .3; runs = 0; since = 0; hist = []; best = 0; same = 0; }
-      function gen() { do { for (var i = 0; i < N * N; i++) walls[i] = Math.random() < .3 ? 1 : 0; walls[S] = walls[GOAL] = 0; } while (bfs() < 16); made = true; }
+      function forget() { Q.fill(0); known.fill(0); seen = []; eps = .3; runs = 0; since = 0; hist = []; last = 0; best = 0; same = 0; path = null; }
+      function gen() {
+        do { for (var i = 0, r; i < N * N; i++) { r = Math.random(); cells[i] = r < .24 ? WALL : r < .31 ? MUD : r < .35 ? HOLE : 0; } cells[S] = cells[GOAL] = 0; } while (fastest() < 16);
+        made = true;
+      }
       function say(stepsNow) {
-        if (state === 'blocked') note.innerHTML = 'No way through.<br>Tap a wall to open a path.';
-        else if (state === 'done') note.innerHTML = (best === shortest ? 'Shortest path found: <b>' + best + '</b> steps, after <b>' + num(runs - since) + '</b> runs.' : 'Settled on <b>' + hist[hist.length - 1] + '</b> steps after <b>' + num(runs - since) + '</b> runs. The shortest is ' + shortest + '.') + '<br>Move a wall and it learns again.';
-        else note.innerHTML = 'Run <b>' + num(runs) + '</b> &middot; <b>' + stepsNow + '</b> steps' + (best ? ' &middot; best <b>' + best + '</b>' : '') + '<br>Tap squares to add or remove walls.';
+        goBtn.textContent = state === 'run' ? 'Pause' : 'Start';
+        if (shortest < 0) note.innerHTML = 'No way through.<br>Remove an obstacle to open a path.';
+        else if (state === 'done') note.innerHTML = (last === shortest ? 'Fastest route found: <b>' + last + '</b> steps, after <b>' + num(runs - since) + '</b> runs.' : 'Settled on <b>' + last + '</b> steps after <b>' + num(runs - since) + '</b> runs. The fastest is ' + shortest + '.') + '<br>Change the maze and it learns again.';
+        else if (state === 'pause') note.innerHTML = 'Paused on run <b>' + num(runs) + '</b>.<br>Press Start to keep learning.';
+        else if (state === 'run') note.innerHTML = 'Run <b>' + num(runs) + '</b> &middot; <b>' + stepsNow + '</b> steps' + (best ? ' &middot; best <b>' + best + '</b>' : '') + '<br>Tap squares to change the maze as it learns.';
+        else note.innerHTML = 'Build your maze, then press Start.<br>Mud is slow. A hole ends the run.';
       }
       function next() {
-        shortest = bfs();
-        if (shortest < 0) { state = 'blocked'; path = null; say(); return; }
-        state = 'run'; path = episode(); runs++; t0 = 0;
-        dur = Math.max(450, Math.min(1700, (path.length - 1) * 45));
+        shortest = fastest();
+        if (shortest < 0) { state = 'idle'; path = null; say(); return; }
+        state = 'run'; episode(); runs++; t0 = 0; pf = 0;
+        dur = Math.max(450, Math.min(1700, cum[cum.length - 1] * 45));
       }
       function finish() {
-        var len = path.length - 1, ok = path[len] === GOAL;
-        if (hist.length && hist[hist.length - 1] === len && !eps && ok) same++; else same = 0;
-        hist.push(len); if (hist.length > 120) hist.shift();
-        if (ok && (!best || len < best)) best = len;
-        if (same >= 2) { state = 'done'; say(); } else next();
+        var len = cum[cum.length - 1], ok = path[path.length - 1] === GOAL;
+        if (ok && !eps && last === len) same++; else same = 0;
+        if (!fell) { hist.push(len); if (hist.length > 120) hist.shift(); } // a run that ends in a hole has no finish time to chart
+        if (ok) { last = len; if (!best || len < best) best = len; }
+        // finished when it takes the fastest route with no random moves left, or keeps repeating one route, or has had 60 runs
+        if (ok && ((!eps && len === shortest) || same >= 2 || runs - since >= 60)) { state = 'done'; say(); } else next();
       }
       function fit() {
         var cw = c.clientWidth; if (!cw) return; var dpr = Math.min(devicePixelRatio || 1, 2); W = cw;
@@ -1647,27 +1673,27 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       }
       function mid(s, cs) { return [(s % N + .5) * cs, ((s / N | 0) + .5) * cs]; }
       function draw(f) {
-        var cs = W / N, i, x, y, v, p, q, k, n;
-        ctx.clearRect(0, 0, W, W);
+        var cs = W / N, i, j, x, y, v, p, q, k, n;
+        ctx.clearRect(0, 0, W, W); ctx.lineCap = ctx.lineJoin = 'round';
         for (i = 0; i < N * N; i++) {
           x = (i % N) * cs; y = (i / N | 0) * cs;
-          if (walls[i]) { ctx.fillStyle = '#3a3122'; ctx.fillRect(x + 1.5, y + 1.5, cs - 3, cs - 3); }
-          else { v = i === GOAL ? 1 : V(i); if (v > 0) { ctx.fillStyle = 'rgba(229,184,76,' + (v * v * .3).toFixed(3) + ')'; ctx.fillRect(x + 1.5, y + 1.5, cs - 3, cs - 3); } } // gold = what it has learned leads to the goal
+          if (cells[i] === WALL) { ctx.fillStyle = '#3a3122'; ctx.fillRect(x + 1.5, y + 1.5, cs - 3, cs - 3); continue; }
+          v = i === GOAL ? 1 : V(i); if (v > 0 && cells[i] !== HOLE) { ctx.fillStyle = 'rgba(229,184,76,' + (v * v * .3).toFixed(3) + ')'; ctx.fillRect(x + 1.5, y + 1.5, cs - 3, cs - 3); } // gold = what it has learned leads to the goal
+          if (cells[i] === MUD) { ctx.strokeStyle = '#8a6a22'; ctx.lineWidth = Math.max(1.5, cs * .05); ctx.beginPath(); for (j = 0; j < 3; j++) { ctx.moveTo(x + cs * .24, y + cs * (.32 + j * .18)); ctx.lineTo(x + cs * .76, y + cs * (.32 + j * .18)); } ctx.stroke(); }
+          else if (cells[i] === HOLE) { ctx.fillStyle = '#000'; ctx.strokeStyle = '#8a6a22'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x + cs / 2, y + cs / 2, cs * .34, 0, 7); ctx.fill(); ctx.stroke(); }
         }
         ctx.strokeStyle = '#1c180f'; ctx.lineWidth = 1; ctx.beginPath();
         for (i = 1; i < N; i++) { ctx.moveTo(i * cs, 0); ctx.lineTo(i * cs, W); ctx.moveTo(0, i * cs); ctx.lineTo(W, i * cs); } ctx.stroke();
-        p = mid(S, cs); ctx.strokeStyle = '#a8996f'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p[0], p[1], cs * .16, 0, 7); ctx.stroke();
         p = mid(GOAL, cs); ctx.strokeStyle = '#e5b84c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p[0], p[1], cs * .28, 0, 7); ctx.stroke();
-        if (!path) return;
-        ctx.lineCap = ctx.lineJoin = 'round';
-        if (state === 'done') { // the route it settled on
+        p = mid(S, cs);
+        if (path && state === 'done') { // the route it settled on
           ctx.strokeStyle = '#e5b84c'; ctx.lineWidth = 3; ctx.beginPath();
-          path.forEach(function (s, j) { p = mid(s, cs); if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+          path.forEach(function (s, j) { q = mid(s, cs); if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.stroke();
           p = mid(GOAL, cs);
-        } else {
-          n = path.length - 1; k = Math.min(n, Math.floor(f)); // a short fading trail behind the dot
+        } else if (path) {
+          n = path.length - 1; k = 0; while (k < n && cum[k + 1] <= f) k++; // a short fading trail behind the dot
           for (i = Math.max(1, k - 9); i <= k; i++) { p = mid(path[i - 1], cs); q = mid(path[i], cs); ctx.strokeStyle = 'rgba(229,184,76,' + (.07 + .05 * (i - k + 9)).toFixed(2) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
-          p = mid(path[k], cs); if (k < n) { q = mid(path[k + 1], cs); v = f - k; p = [p[0] + (q[0] - p[0]) * v, p[1] + (q[1] - p[1]) * v]; }
+          p = mid(path[k], cs); if (k < n) { q = mid(path[k + 1], cs); v = (f - cum[k]) / (cum[k + 1] - cum[k]); p = [p[0] + (q[0] - p[0]) * v, p[1] + (q[1] - p[1]) * v]; }
         }
         ctx.fillStyle = '#f6dc95'; ctx.beginPath(); ctx.arc(p[0], p[1], cs * .2, 0, 7); ctx.fill();
       }
@@ -1684,26 +1710,35 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         raf = 0; if (!on) return;
         if (!W) fit();
         if (!W) return; // minimized: stop; the size watcher restarts it
-        var f = 0;
-        if (state === 'run' && path) {
-          if (!t0) t0 = now;
-          f = (now - t0) / dur * (path.length - 1);
-          if (f >= path.length - 1) { finish(); f = 0; } else say(Math.floor(f));
+        if (state === 'run') {
+          var total = cum[cum.length - 1];
+          if (!t0) t0 = now - pf / total * dur;
+          pf = (now - t0) / dur * total;
+          if (pf >= total) { finish(); pf = 0; } else say(Math.floor(pf));
         }
-        draw(f); chart();
+        draw(pf); chart();
         if (state === 'run') raf = requestAnimationFrame(tick);
       }
       function kick() { if (on && !raf) raf = requestAnimationFrame(tick); }
-      // the maze changed: keep what it knows, send it back to the start, and let it explore a little again
-      function changed() { same = 0; best = 0; since = runs; if (eps < .2) eps = .2; next(); kick(); }
+      function stop() { playing = false; state = 'idle'; path = null; pf = 0; shortest = fastest(); say(); kick(); }
+      // the maze changed: keep what it knows, send the dot back to the start, and let it explore a little again
+      function changed() { same = 0; best = 0; last = 0; since = runs; if (eps < .2) eps = .2; if (playing) { next(); kick(); } else stop(); }
       function cell(e) { var r = c.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N); return x < 0 || y < 0 || x >= N || y >= N ? -1 : y * N + x; }
-      function wall(s) { if (s < 0 || s === S || s === GOAL || walls[s] === paint) return; walls[s] = paint; changed(); }
-      c.addEventListener('pointerdown', function (e) { var s = cell(e); if (s < 0 || s === S || s === GOAL) return; paint = walls[s] ? 0 : 1; try { c.setPointerCapture(e.pointerId); } catch (x) {} wall(s); });
-      c.addEventListener('pointermove', function (e) { if (paint >= 0) wall(cell(e)); });
+      function put(s) { if (s < 0 || s === S || s === GOAL || cells[s] === paint) return; cells[s] = paint; changed(); }
+      c.addEventListener('pointerdown', function (e) { var s = cell(e); if (s < 0 || s === S || s === GOAL) return; paint = cells[s] === tool ? 0 : tool; try { c.setPointerCapture(e.pointerId); } catch (x) {} put(s); });
+      c.addEventListener('pointermove', function (e) { if (paint >= 0) put(cell(e)); });
       ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { paint = -1; }); });
-      document.getElementById('trNew').addEventListener('click', function () { gen(); forget(); next(); kick(); });
-      document.getElementById('trClear').addEventListener('click', function () { walls.fill(0); changed(); });
-      document.getElementById('trForget').addEventListener('click', function () { forget(); next(); kick(); });
+      function setTool(t) { tool = t; Array.prototype.forEach.call(win.querySelectorAll('[data-tool]'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.tool === t)); }); }
+      win.addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (b) setTool(+b.dataset.tool); });
+      goBtn.addEventListener('click', function () {
+        if (state === 'run') { playing = false; state = 'pause'; say(); return; }
+        if (state === 'done') forget();
+        playing = true;
+        if (state === 'pause') { state = 'run'; t0 = 0; } else next();
+        say(0); kick();
+      });
+      document.getElementById('trNew').addEventListener('click', function () { gen(); forget(); stop(); });
+      document.getElementById('trClear').addEventListener('click', function () { cells.fill(0); forget(); stop(); });
       KW.make(win, {
         place: function (rm) { var w = rm.phone ? innerWidth - 16 : Math.min(innerHeight <= 480 && innerWidth > innerHeight ? 640 : 500, rm.w); win.style.width = w + 'px'; KW.put(win, rm.r - w, rm.phone ? innerHeight : (innerHeight - win.offsetHeight) / 2); },
         onClose: function () { close(); },
@@ -1711,13 +1746,13 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       });
       function open() {
         if (on) { KW.open(win); return; }
-        on = true; W = 0; if (!made) gen();
-        if (state !== 'done') { if (!path) next(); else t0 = 0; }
-        say(0); KW.open(win); kick();
-        setTimeout(function () { document.getElementById('trainX').focus({ preventScroll: true }); }, 50);
+        on = true; W = 0; if (!made) { gen(); shortest = fastest(); }
+        if (state === 'run') t0 = 0;
+        say(Math.floor(pf)); KW.open(win); kick();
+        setTimeout(function () { goBtn.focus({ preventScroll: true }); }, 50);
       }
-      function close() { if (!on) return; on = false; KW.close(win); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-      function reset() { close(); made = false; path = null; state = 'run'; forget(); }
+      function close() { if (!on) return; on = false; KW.close(win); if (raf) { cancelAnimationFrame(raf); raf = 0; } if (state === 'run') { playing = false; state = 'pause'; } }
+      function reset() { close(); made = false; playing = false; state = 'idle'; pf = 0; forget(); setTool(WALL); }
       function wake() { W = 0; kick(); }
       if (window.ResizeObserver) new ResizeObserver(wake).observe(c);
       addEventListener('resize', wake);
