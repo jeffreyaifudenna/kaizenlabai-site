@@ -11,7 +11,7 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 - [Open Source](https://www.kaizenlabai.com/open-source/): code from the lab, open for anyone to use (GitHub: https://github.com/jeffreyaifudenna; this website's code: https://github.com/jeffreyaifudenna/kaizenlabai-site)
 - [Bots](https://www.kaizenlabai.com/bots/): live counts of bots that visited this site
 
-On the page, the logo opens a lab remote: Kaizen (a get-better-every-day game), Draw, Kintsugi, Zen, X-ray (the code behind the page), Bot radar, Terminal, Zenkai (a pocket sampler) and Train (a tiny neural network that learns in your browser).
+On the page, the logo opens a lab remote: Kaizen (a get-better-every-day game), Draw, Kintsugi, Zen, X-ray (the code behind the page), Bot radar, Terminal, Zenkai (a pocket sampler) and Train (a dot that learns a maze you draw, by trial and error).
 
 - YouTube: https://www.youtube.com/@KaizenLabAI
 - LLM summary: https://www.kaizenlabai.com/llms.txt

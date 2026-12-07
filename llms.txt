@@ -20,7 +20,7 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 - Zen: a calm view of the page
 - X-ray: shows the HTML and CSS behind each part of the page, in plain English
 - Bot radar: the visits from the Bots page, drawn as a radar
-- Train: place gold and white dots and watch a tiny neural network learn, live in your browser, to tell them apart
+- Train: draw a maze and watch a dot learn its way through by trial and error (reinforcement learning, run live in your browser), faster every run
 - Terminal: the site as plain text, with commands (help, about, ping, uptime, bots)
 
 ## Status
