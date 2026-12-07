@@ -232,7 +232,8 @@
   @media (max-width:460px) { .rm { padding:14px 12px 16px; } .k { font-size:1.1rem; } .k i { width:74px; height:74px; font-size:1.85rem; } .k i.mono { font-size:1.4rem; } }
   /* short screens (phone landscape, small phones with browser bars): compact remote that always fits; scrolls if it still can't */
   .rm { max-height:calc(100dvh - 16px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
-  @media (max-height:640px) { .rm { padding:12px 14px 14px; } .rm-btn { width:44px; height:44px; } .screen { margin:8px 0 10px; padding:6px 12px; font-size:1.05rem; line-height:1.5; } .keys { gap:10px 6px; } .k { font-size:1rem; gap:4px; } .k i { width:60px; height:60px; font-size:1.55rem; } .k i.mono { font-size:1.2rem; } .rm-reset { min-height:46px; margin-top:12px; font-size:1.05rem; } }
+  @media (min-height:701px) and (max-height:760px) and (min-width:461px) { .keys { gap:12px 6px; } .k i { width:78px; height:78px; } .screen { margin:10px 0 12px; } .rm-reset { margin-top:14px; } }
+  @media (max-height:700px) { .rm { padding:12px 14px 14px; } .rm-btn { width:44px; height:44px; } .screen { margin:8px 0 10px; padding:6px 12px; font-size:1.05rem; line-height:1.5; } .keys { gap:10px 6px; } .k { font-size:1rem; gap:4px; } .k i { width:60px; height:60px; font-size:1.55rem; } .k i.mono { font-size:1.2rem; } .rm-reset { min-height:46px; margin-top:12px; font-size:1.05rem; } }
   @media (max-height:480px) and (orientation:landscape) { .rm { width:min(640px, calc(100vw - 16px)); touch-action:pan-y; } .screen { margin:6px 0 8px; padding:4px 12px; font-size:.9rem; line-height:1.35; } .screen .since { margin:-2px 0 0; } .keys { gap:8px 4px; } .k { flex-basis:calc(11.11% - 4px); font-size:.82rem; } .k i { width:52px; height:52px; font-size:1.35rem; } .k i.mono { font-size:1.05rem; } .rm-reset { min-height:44px; margin-top:10px; } }
   .k:focus-visible { outline:none; }
   .k:focus-visible i { outline:2px solid var(--gold); outline-offset:6px; }
@@ -419,26 +420,26 @@
   /* Train: a dot learns a maze by trial and error; the visitor draws the walls */
   #trainWin .kw-body { display:flex; flex-direction:column; align-items:center; gap:10px; padding:12px 16px 16px; overflow-y:auto; }
   #trainC { display:block; width:min(100%, 44vh); height:auto; aspect-ratio:1 / 1; border:1px solid #2a2416; border-radius:8px; cursor:pointer; touch-action:none; }
-  #trainWin.max #trainC { width:min(100%, calc(100dvh - 360px)); }
+  #trainWin.max #trainC { width:min(100%, max(240px, calc(100dvh - 360px))); }
   #trainG { display:block; width:min(100%, 44vh); height:40px; }
-  #trainWin.max #trainG { width:min(100%, calc(100dvh - 360px)); }
-  #trainWin .tnote { width:100%; min-height:3em; margin:0; color:#d9c08a; font-size:1.15rem; line-height:1.5; text-align:center; font-variant-numeric:tabular-nums; }
+  #trainWin.max #trainG { width:min(100%, max(240px, calc(100dvh - 360px))); }
+  #trainWin .tnote { flex:none; width:100%; min-height:3em; margin:0; color:#d9c08a; font-size:1.15rem; line-height:1.5; text-align:center; font-variant-numeric:tabular-nums; }
   #trainWin .tnote b { color:#f6dc95; font-weight:400; }
-  .tr-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:100%; }
-  .tr-b { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 18px; border-radius:999px; border:1px solid #6b5118; background:none; color:#f2ead8; font:600 1.05rem ui-sans-serif, system-ui, sans-serif; cursor:pointer; }
+  .tr-row { flex:none; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; width:100%; }
+  .tr-b { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 18px; border-radius:999px; border:1px solid #8a6a22; background:none; color:#f2ead8; font:600 1.05rem ui-sans-serif, system-ui, sans-serif; cursor:pointer; }
   .tr-b i { width:16px; height:16px; box-sizing:border-box; flex:none; }
-  .tr-b i.tw { background:#5a4c33; border-radius:2px; } .tr-b i.th { border:1.5px solid #8a6a22; border-radius:50%; background:#000; }
-  .tr-b i.tm { background:repeating-linear-gradient(180deg, #8a6a22 0 2px, transparent 2px 5px); height:12px; }
+  .tr-b i.tw { background:#75633f; border-radius:2px; } .tr-b i.th { border:1.5px solid #b08a34; border-radius:50%; background:#000; }
+  .tr-b i.tm { background:repeating-linear-gradient(180deg, #b08a34 0 2px, transparent 2px 5px); height:12px; }
   .tr-b[aria-pressed="true"] { border-color:var(--gold); background:rgba(229,184,76,.14); color:#f6dc95; }
   .tr-b.go { background:var(--gold); border-color:var(--gold); color:#050505; font-weight:700; min-width:96px; }
   .tr-b:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
   @media (hover:hover) { .tr-b:hover { border-color:var(--gold); } }
-  @media (max-width:460px) { .tr-b { flex:1 1 30%; padding:0 6px; font-size:1rem; white-space:nowrap; } }
-  @media (max-height:700px) and (orientation:portrait) { #trainC, #trainG { width:min(100%, 37vh); } .tr-b { min-height:44px; } #trainWin .tnote { font-size:1.05rem; } }
-  @media (max-height:480px) and (orientation:landscape) {
+  @media (max-width:460px) { .tr-row { display:grid; grid-template-columns:repeat(3, 1fr); } .tr-b { padding:0 4px; font-size:1rem; white-space:nowrap; min-width:0; } #trainWin .tnote { min-height:4.5em; } }
+  @media (max-height:700px) and (orientation:portrait) { #trainWin .kw-body { gap:8px; padding:10px 16px 12px; } #trainC, #trainG { width:min(100%, calc(100dvh - 334px)); } #trainG { height:32px; } .tr-b { min-height:44px; } #trainWin .tnote { font-size:1.05rem; } }
+  @media (max-height:560px) and (orientation:landscape) {
     #trainWin .kw-body { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:6px 16px; padding:10px 14px; }
-    #trainC { grid-row:1 / span 4; width:calc(100dvh - 98px); } #trainG { width:100%; }
-    #trainWin .tnote { font-size:1rem; min-height:0; } .tr-b { flex:1 1 30%; padding:0 4px; min-height:44px; min-width:0; font-size:.95rem; white-space:nowrap; gap:5px; }
+    #trainC, #trainWin.max #trainC { grid-row:1 / span 4; width:calc(100dvh - 98px); } #trainG, #trainWin.max #trainG { width:100%; }
+    #trainWin .tnote { font-size:1rem; min-height:0; } .tr-row { display:grid; grid-template-columns:repeat(3, 1fr); } .tr-b { padding:0 4px; min-height:44px; min-width:0; font-size:.95rem; white-space:nowrap; gap:5px; }
   }
   /* X-ray: a blueprint scan. Outlines every part; tap one to see its real HTML, CSS and JavaScript */
   body.xray > *:not(#xr-layer):not(.toast):not(#xrExit):not(.kwin):not(.rm):not(.mini) { filter:grayscale(1) brightness(.32) contrast(1.1); transition:filter .6s; }
@@ -1603,10 +1604,10 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
     window.KZTrain = (function () {
       var win = document.getElementById('trainWin'), c = document.getElementById('trainC'), ctx = c.getContext('2d'),
           gc = document.getElementById('trainG'), gx = gc.getContext('2d'), note = document.getElementById('trainNote'), goBtn = document.getElementById('trGo');
-      var N = 9, S = 0, GOAL = N * N - 1, CAP = 300, GAMMA = .95, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], WALL = 1, MUD = 2, HOLE = 3, MUDCOST = 3;
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 9, S = 0, GOAL = N * N - 1, CAP = 300, MAXRUNS = 60, GAMMA = .95, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], WALL = 1, MUD = 2, HOLE = 3, MUDCOST = 3;
       var cells = new Uint8Array(N * N), Q = new Float32Array(N * N * 4), known = new Uint8Array(N * N * 4), seen = [], eps = .3, made = false, tool = WALL;
       var on = false, raf = 0, W = 0, state = 'idle', playing = false, runs = 0, since = 0, hist = [], last = 0, best = 0, same = 0, shortest = 0;
-      var path = null, cum = null, fell = false, t0 = 0, dur = 0, pf = 0, paint = -1; // paint: what a finger drag is painting, or -1
+      var path = null, cum = null, fell = false, t0 = 0, dur = 0, pf = 0, lastNow = 0, how = '', said = '', paint = -1, px = 0, py = 0; // paint: what a finger drag is painting, or -1
       function num(n) { return n.toLocaleString('en-US'); }
       function nb(s, a) { var x = s % N + DX[a], y = (s / N | 0) + DY[a]; if (x < 0 || y < 0 || x >= N || y >= N) return -1; var t = y * N + x; return cells[t] === WALL ? -1 : t; }
       function cost(t) { return cells[t] === MUD ? MUDCOST : 1; }
@@ -1639,32 +1640,35 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         for (k = 0; k < 200 && seen.length; k++) { a = seen[Math.random() * seen.length | 0]; score(a >> 2, a & 3); }
         eps = eps < .03 ? 0 : eps * .88;
       }
-      function forget() { Q.fill(0); known.fill(0); seen = []; eps = .3; runs = 0; since = 0; hist = []; last = 0; best = 0; same = 0; path = null; }
+      function forget() { how = ''; Q.fill(0); known.fill(0); seen = []; eps = .3; runs = 0; since = 0; hist = []; last = 0; best = 0; same = 0; path = null; }
       function gen() {
         do { for (var i = 0, r; i < N * N; i++) { r = Math.random(); cells[i] = r < .24 ? WALL : r < .31 ? MUD : r < .35 ? HOLE : 0; } cells[S] = cells[GOAL] = 0; } while (fastest() < 16);
         made = true;
       }
       function say(stepsNow) {
-        goBtn.textContent = state === 'run' ? 'Pause' : 'Start';
-        if (shortest < 0) note.innerHTML = 'No way through.<br>Remove an obstacle to open a path.';
-        else if (state === 'done') note.innerHTML = (last === shortest ? 'Fastest route found: <b>' + last + '</b> steps, after <b>' + num(runs - since) + '</b> runs.' : 'Settled on <b>' + last + '</b> steps after <b>' + num(runs - since) + '</b> runs. The fastest is ' + shortest + '.') + '<br>Change the maze and it learns again.';
-        else if (state === 'pause') note.innerHTML = 'Paused on run <b>' + num(runs) + '</b>.<br>Press Start to keep learning.';
-        else if (state === 'run') note.innerHTML = 'Run <b>' + num(runs) + '</b> &middot; <b>' + stepsNow + '</b> steps' + (best ? ' &middot; best <b>' + best + '</b>' : '') + '<br>Tap squares to change the maze as it learns.';
-        else note.innerHTML = 'Build your maze, then press Start.<br>Mud is slow. A hole ends the run.';
+        var run = num(runs - since), go = state === 'run' ? 'Pause' : 'Start', h;
+        if (shortest < 0) h = 'No way through.<br>Remove an obstacle to open a path.';
+        else if (state === 'done') h = (how === 'fast' ? 'Fastest route found: <b>' + last + '</b> steps, after <b>' + run + '</b> runs.' : how === 'same' ? 'Settled on <b>' + last + '</b> steps after <b>' + run + '</b> runs. The fastest is ' + shortest + '.' : best ? 'Stopped after <b>' + run + '</b> runs. Its best was <b>' + best + '</b> steps; the fastest is ' + shortest + '.' : 'No route learned in <b>' + run + '</b> runs. This maze is too hard for it.') + '<br>Change the maze and it learns again.';
+        else if (state === 'pause') h = 'Paused on run <b>' + run + '</b>.<br>Press Start to keep learning.';
+        else if (state === 'run') h = 'Run <b>' + run + '</b> &middot; <b>' + stepsNow + '</b> steps' + (best ? ' &middot; best <b>' + best + '</b>' : '') + '<br>Tap squares to change the maze as it learns.';
+        else h = 'Build your maze, then press Start.<br>Mud is slow. A hole ends the run.';
+        if (goBtn.textContent !== go) goBtn.textContent = go;
+        if (h !== said) { said = h; note.setAttribute('aria-live', state === 'run' ? 'off' : 'polite'); note.innerHTML = h; } // only outcomes are announced, not every step
       }
       function next() {
         shortest = fastest();
         if (shortest < 0) { state = 'idle'; path = null; say(); return; }
         state = 'run'; episode(); runs++; t0 = 0; pf = 0;
-        dur = Math.max(450, Math.min(1700, cum[cum.length - 1] * 45));
+        dur = reduce ? 700 : Math.max(450, Math.min(1700, cum[cum.length - 1] * 45)); // reduced motion: no moving dot, one still picture per run
       }
       function finish() {
         var len = cum[cum.length - 1], ok = path[path.length - 1] === GOAL;
         if (ok && !eps && last === len) same++; else same = 0;
         if (!fell) { hist.push(len); if (hist.length > 120) hist.shift(); } // a run that ends in a hole has no finish time to chart
         if (ok) { last = len; if (!best || len < best) best = len; }
-        // finished when it takes the fastest route with no random moves left, or keeps repeating one route, or has had 60 runs
-        if (ok && ((!eps && len === shortest) || same >= 2 || runs - since >= 60)) { state = 'done'; say(); } else next();
+        // finished when it takes the fastest route with no random moves left, or keeps repeating one route, or has had MAXRUNS runs
+        how = ok && !eps && len === shortest ? 'fast' : ok && same >= 2 ? 'same' : runs - since >= MAXRUNS ? 'stop' : '';
+        if (how) { if (how === 'stop') path = null; state = 'done'; say(); } else next();
       }
       function fit() {
         var cw = c.clientWidth; if (!cw) return; var dpr = Math.min(devicePixelRatio || 1, 2); W = cw;
@@ -1677,10 +1681,10 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         ctx.clearRect(0, 0, W, W); ctx.lineCap = ctx.lineJoin = 'round';
         for (i = 0; i < N * N; i++) {
           x = (i % N) * cs; y = (i / N | 0) * cs;
-          if (cells[i] === WALL) { ctx.fillStyle = '#3a3122'; ctx.fillRect(x + 1.5, y + 1.5, cs - 3, cs - 3); continue; }
+          if (cells[i] === WALL) { ctx.fillStyle = '#75633f'; ctx.fillRect(x + 1.5, y + 1.5, cs - 3, cs - 3); continue; }
           v = i === GOAL ? 1 : V(i); if (v > 0 && cells[i] !== HOLE) { ctx.fillStyle = 'rgba(229,184,76,' + (v * v * .3).toFixed(3) + ')'; ctx.fillRect(x + 1.5, y + 1.5, cs - 3, cs - 3); } // gold = what it has learned leads to the goal
-          if (cells[i] === MUD) { ctx.strokeStyle = '#8a6a22'; ctx.lineWidth = Math.max(1.5, cs * .05); ctx.beginPath(); for (j = 0; j < 3; j++) { ctx.moveTo(x + cs * .24, y + cs * (.32 + j * .18)); ctx.lineTo(x + cs * .76, y + cs * (.32 + j * .18)); } ctx.stroke(); }
-          else if (cells[i] === HOLE) { ctx.fillStyle = '#000'; ctx.strokeStyle = '#8a6a22'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x + cs / 2, y + cs / 2, cs * .34, 0, 7); ctx.fill(); ctx.stroke(); }
+          if (cells[i] === MUD) { ctx.strokeStyle = '#b08a34'; ctx.lineWidth = Math.max(1.5, cs * .05); ctx.beginPath(); for (j = 0; j < 3; j++) { ctx.moveTo(x + cs * .24, y + cs * (.32 + j * .18)); ctx.lineTo(x + cs * .76, y + cs * (.32 + j * .18)); } ctx.stroke(); }
+          else if (cells[i] === HOLE) { ctx.fillStyle = '#000'; ctx.strokeStyle = '#b08a34'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x + cs / 2, y + cs / 2, cs * .34, 0, 7); ctx.fill(); ctx.stroke(); }
         }
         ctx.strokeStyle = '#1c180f'; ctx.lineWidth = 1; ctx.beginPath();
         for (i = 1; i < N; i++) { ctx.moveTo(i * cs, 0); ctx.lineTo(i * cs, W); ctx.moveTo(0, i * cs); ctx.lineTo(W, i * cs); } ctx.stroke();
@@ -1708,41 +1712,55 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       }
       function tick(now) {
         raf = 0; if (!on) return;
-        if (!W) fit();
+        if (!W) { fit(); t0 = 0; }
         if (!W) return; // minimized: stop; the size watcher restarts it
         if (state === 'run') {
           var total = cum[cum.length - 1];
-          if (!t0) t0 = now - pf / total * dur;
-          pf = (now - t0) / dur * total;
-          if (pf >= total) { finish(); pf = 0; } else say(Math.floor(pf));
+          if (!t0 || now - lastNow > 400) t0 = now - pf / total * dur; // after a pause, a minimize or a stalled tab, carry on from where the dot was
+          lastNow = now; pf = (now - t0) / dur * total;
+          if (pf >= total) { finish(); pf = 0; } else say(reduce ? total : Math.floor(pf));
         }
-        draw(pf); chart();
+        draw(reduce && state === 'run' ? cum[cum.length - 1] : pf); chart();
         if (state === 'run') raf = requestAnimationFrame(tick);
       }
       function kick() { if (on && !raf) raf = requestAnimationFrame(tick); }
       function stop() { playing = false; state = 'idle'; path = null; pf = 0; shortest = fastest(); say(); kick(); }
       // the maze changed: keep what it knows, send the dot back to the start, and let it explore a little again
-      function changed() { same = 0; best = 0; last = 0; since = runs; if (eps < .2) eps = .2; if (playing) { next(); kick(); } else stop(); }
+      function changed() { if (state === 'run') runs--; same = 0; best = 0; last = 0; since = runs; if (eps < .2) eps = .2; if (playing) { next(); kick(); } else stop(); } // the run it interrupts does not count
       function cell(e) { var r = c.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N); return x < 0 || y < 0 || x >= N || y >= N ? -1 : y * N + x; }
       function put(s) { if (s < 0 || s === S || s === GOAL || cells[s] === paint) return; cells[s] = paint; changed(); }
-      c.addEventListener('pointerdown', function (e) { var s = cell(e); if (s < 0 || s === S || s === GOAL) return; paint = cells[s] === tool ? 0 : tool; try { c.setPointerCapture(e.pointerId); } catch (x) {} put(s); });
-      c.addEventListener('pointermove', function (e) { if (paint >= 0) put(cell(e)); });
-      ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { paint = -1; }); });
+      c.addEventListener('pointerdown', function (e) {
+        if (!on || e.button) return; // main button, finger or pen only
+        var s = cell(e); if (s < 0 || s === S || s === GOAL) return;
+        paint = cells[s] === tool ? 0 : tool; px = e.clientX; py = e.clientY; try { c.setPointerCapture(e.pointerId); } catch (x) {} put(s);
+      });
+      c.addEventListener('pointermove', function (e) {
+        if (paint < 0) return;
+        if (e.pointerType === 'mouse' && !(e.buttons & 1)) { paint = -1; return; }
+        // a fast drag skips squares between two events, so fill in the line between them
+        var r = c.getBoundingClientRect(), n = Math.max(1, Math.ceil(Math.hypot(e.clientX - px, e.clientY - py) / (r.width / N / 2))), i;
+        for (i = 1; i <= n && paint >= 0; i++) put(cell({ clientX: px + (e.clientX - px) * i / n, clientY: py + (e.clientY - py) * i / n }));
+        px = e.clientX; py = e.clientY;
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { c.addEventListener(n, function () { paint = -1; }); });
       function setTool(t) { tool = t; Array.prototype.forEach.call(win.querySelectorAll('[data-tool]'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.tool === t)); }); }
       win.addEventListener('click', function (e) { var b = e.target.closest('[data-tool]'); if (b) setTool(+b.dataset.tool); });
       goBtn.addEventListener('click', function () {
+        if (!on) return;
         if (state === 'run') { playing = false; state = 'pause'; say(); return; }
         if (state === 'done') forget();
         playing = true;
         if (state === 'pause') { state = 'run'; t0 = 0; } else next();
         say(0); kick();
       });
-      document.getElementById('trNew').addEventListener('click', function () { gen(); forget(); stop(); });
-      document.getElementById('trClear').addEventListener('click', function () { cells.fill(0); forget(); stop(); });
+      document.getElementById('trNew').addEventListener('click', function () { if (!on) return; gen(); forget(); stop(); });
+      document.getElementById('trClear').addEventListener('click', function () { if (!on) return; cells.fill(0); forget(); stop(); });
+      function width(rm) { return rm.phone ? innerWidth - 16 : Math.min(innerHeight <= 560 && innerWidth > innerHeight ? 640 : 500, rm.w); }
       KW.make(win, {
-        place: function (rm) { var w = rm.phone ? innerWidth - 16 : Math.min(innerHeight <= 480 && innerWidth > innerHeight ? 640 : 500, rm.w); win.style.width = w + 'px'; KW.put(win, rm.r - w, rm.phone ? innerHeight : (innerHeight - win.offsetHeight) / 2); },
-        onClose: function () { close(); },
-        onResize: function () { W = 0; kick(); }
+        place: function (rm) { var w = width(rm); win.style.width = w + 'px'; KW.put(win, rm.r - w, rm.phone ? innerHeight : (innerHeight - win.offsetHeight) / 2); },
+        onClose: function () { close(); var l = document.getElementById('logoBtn'); if (l) l.focus({ preventScroll: true }); },
+        // restored from minimized or full size: the screen may have been rotated meanwhile, so fit the width again
+        onResize: function () { if (on && !win.classList.contains('min') && !win.classList.contains('max')) { win.style.width = width(KW.room()) + 'px'; KW.put(win, win.offsetLeft, win.offsetTop); } W = 0; kick(); }
       });
       function open() {
         if (on) { KW.open(win); return; }
@@ -1752,7 +1770,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         setTimeout(function () { goBtn.focus({ preventScroll: true }); }, 50);
       }
       function close() { if (!on) return; on = false; KW.close(win); if (raf) { cancelAnimationFrame(raf); raf = 0; } if (state === 'run') { playing = false; state = 'pause'; } }
-      function reset() { close(); made = false; playing = false; state = 'idle'; pf = 0; forget(); setTool(WALL); }
+      function reset() { close(); made = false; playing = false; state = 'idle'; pf = 0; forget(); setTool(WALL); goBtn.textContent = 'Start'; }
       function wake() { W = 0; kick(); }
       if (window.ResizeObserver) new ResizeObserver(wake).observe(c);
       addEventListener('resize', wake);
