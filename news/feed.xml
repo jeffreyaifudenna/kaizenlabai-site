@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Microsoft president says AI is &#x27;slipping beyond our control,&#x27; calls for safety regulation</title>
+      <link>https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html</link>
+      <guid isPermaLink="false">2026-12-08:Microsoft president says AI is &#x27;slipping beyond our control,&#x27; calls for safety regulation</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Microsoft president Brad Smith wants Congress to pass an AI safety law in the first half of 2027. His proposals include letting the government block the release of dangerous models and having cloud providers check who their customers are.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If cloud customer checks became law, they could reach developers who rent computing power, not just the labs that train the biggest models. &#8212; CNBC</description>
+    </item>
+    <item>
+      <title>The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work</title>
+      <link>https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/</link>
+      <guid isPermaLink="false">2026-12-08:The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>The New York Times filed a lawsuit accusing Elon Musk&#x27;s SpaceXAI of training its Grok chatbot on the paper&#x27;s copyrighted work. The Times has already sued OpenAI, Microsoft and Perplexity. SpaceXAI had not yet addressed the suit when the story was published.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Where training data comes from remains a legal risk for AI companies, and the outcome of cases like this could affect what models cost and what they can say about the news. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Roblox brings its AI game creation tool Build to the US</title>
+      <link>https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/</link>
+      <guid isPermaLink="false">2026-12-08:Roblox brings its AI game creation tool Build to the US</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Roblox is starting to roll out Build in the US, a mobile tool that turns text prompts into basic games without programming. The company says more than 1.3 million players have already used it to make over 300,000 games in five other countries.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It puts prompt-based creation in front of a huge gaming audience. The harder problem may be helping good games stand out when anyone can make one. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Join Google and Kaggle&#x27;s new AI Evaluation Intensive</title>
+      <link>https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/</link>
+      <guid isPermaLink="false">2026-12-08:Join Google and Kaggle&#x27;s new AI Evaluation Intensive</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Google and Kaggle are running a free five-day course on testing AI agents, from January 25 to 29, 2027. Each day includes a whitepaper, podcast, coding lab, case study and livestream. Registration is open now.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Many builders still judge an agent by trying it a few times. Repeatable tests make it easier to tell whether a change helped or quietly broke something. &#8212; Google</description>
+    </item>
+    <item>
+      <title>Workflow SDK adds durable rate limits</title>
+      <link>https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits</link>
+      <guid isPermaLink="false">2026-12-08:Workflow SDK adds durable rate limits</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Vercel&#x27;s Workflow SDK has a new experimental function that limits how often workflows call an API or model provider. The limit is shared across all runs in a project and environment, and waiting runs use no compute. It needs version 5.8.0 or later.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Agents running in parallel can easily hit a model provider&#x27;s limits. A shared built-in limit could save you from building and maintaining your own queue. &#8212; Vercel</description>
+    </item>
     <item>
       <title>OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations [Reported]</title>
       <link>https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/</link>
@@ -206,46 +246,6 @@
       <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
       <category>Research</category>
       <description>ServiceNow extended its voice agent benchmark to nine languages and tested six systems. All scored lower outside English, with Japanese and Korean hardest on accuracy. The scenarios were translated and adapted from English, and callers were simulated with synthetic voices.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you ship a voice agent in more than one language, test each one, because English results may overstate quality. &#8212; Hugging Face (ServiceNow)</description>
-    </item>
-    <item>
-      <title>AWS is making Anthropic Claude available on-premises for the first time [Reported]</title>
-      <link>https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/</link>
-      <guid isPermaLink="false">2026-12-02:AWS is making Anthropic Claude available on-premises for the first time</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>At re:Invent, AWS and Anthropic said enterprises can run Claude in their own data centers through AWS AI Factories, a managed system that can use Trainium chips or Nvidia GPUs. Claude Managed Agents for Amazon Bedrock was also announced. No availability date or pricing was given.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Regulated companies that wanted Claude but could not send data to a cloud now have a path, per the article. Watch for pricing and availability. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>OpenAI rolls out Dots agent to ChatGPT Plus [Reported]</title>
-      <link>https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/</link>
-      <guid isPermaLink="false">2026-12-02:OpenAI rolls out Dots agent to ChatGPT Plus</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>OpenAI&#x27;s Dots agent, first launched in September, is now open to ChatGPT Plus subscribers, including in the EEA, UK and Switzerland. Each Dot gets its own virtual computer, works with over 10,000 plugins, and can sign into sites via password managers. US Plus users can allow purchases through ChatGPT&#x27;s Wallet.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Agents that act on your behalf, with their own computer and payment access, are moving into the cheaper consumer tier. That raises the bar for what people expect assistants to do. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Instagram cracks down on undisclosed realistic AI-generated content [Reported]</title>
-      <link>https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/</link>
-      <guid isPermaLink="false">2026-12-02:Instagram cracks down on undisclosed realistic AI-generated content</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Instagram will require disclosure on realistic AI content that could pass as a real photo. Undisclosed posts become ineligible for recommendation to new audiences, as do profiles that repeat the offense. Cartoons, stylized art and minor AI edits are exempt, and Facebook is renaming its AI creator label.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Anyone publishing AI-made images on Meta platforms now risks losing reach unless they label them. It is a concrete enforcement rule, not just a labeling suggestion. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</title>
-      <link>https://huggingface.co/blog/allenai/molmoweb2</link>
-      <guid isPermaLink="false">2026-12-02:Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Research</category>
-      <description>Ai2 released MolmoWeb 2, open web-browsing agents in sizes from 4B to 27B parameters. After supervised training and reinforcement learning on live sites, the 27B model rose from 64.8% to 75.3% on Online-Mind2Web. Weights, data, training code and evaluation tools are all released.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Fully open weights and training recipes let builders run and study browser agents without a closed API. The reported gains come from Ai2&#x27;s own benchmarks. &#8212; Hugging Face Blog (Ai2)</description>
-    </item>
-    <item>
-      <title>Sequoia, Index, and Bessemer back Ora&#x27;s $75M bet to make the web ready for AI agents [Reported]</title>
-      <link>https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/</link>
-      <guid isPermaLink="false">2026-12-02:Sequoia, Index, and Bessemer back Ora&#x27;s $75M bet to make the web ready for AI agents</guid>
-      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Ora emerged from stealth with $75M in funding at a reported $435M valuation. It helps sites work better for AI agents, which the CEO says burn up to 45 times more tokens on human-oriented pages. A free tool scores how agent-friendly a website is.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Site owners may soon need to optimize for agent visitors, not just people. The token-cost figure is the CEO&#x27;s own internal research, so treat it cautiously. &#8212; TechCrunch</description>
     </item>
   </channel>
 </rss>

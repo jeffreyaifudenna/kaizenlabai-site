@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "days": [
+    {
+      "date": "2026-12-08",
+      "stories": [
+        {
+          "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+          "source": "CNBC",
+          "published": "2026-12-08",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+          "summary": "Microsoft president Brad Smith wants Congress to pass an AI safety law in the first half of 2027. His proposals include letting the government block the release of dangerous models and having cloud providers check who their customers are.",
+          "why": "If cloud customer checks became law, they could reach developers who rent computing power, not just the labs that train the biggest models."
+        },
+        {
+          "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
+          "source": "TechCrunch",
+          "published": "2026-12-08",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+          "summary": "The New York Times filed a lawsuit accusing Elon Musk's SpaceXAI of training its Grok chatbot on the paper's copyrighted work. The Times has already sued OpenAI, Microsoft and Perplexity. SpaceXAI had not yet addressed the suit when the story was published.",
+          "why": "Where training data comes from remains a legal risk for AI companies, and the outcome of cases like this could affect what models cost and what they can say about the news."
+        },
+        {
+          "title": "Roblox brings its AI game creation tool Build to the US",
+          "source": "TechCrunch",
+          "published": "2026-12-08",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/",
+          "summary": "Roblox is starting to roll out Build in the US, a mobile tool that turns text prompts into basic games without programming. The company says more than 1.3 million players have already used it to make over 300,000 games in five other countries.",
+          "why": "It puts prompt-based creation in front of a huge gaming audience. The harder problem may be helping good games stand out when anyone can make one."
+        },
+        {
+          "title": "Join Google and Kaggle's new AI Evaluation Intensive",
+          "source": "Google",
+          "published": "2026-12-07",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+          "summary": "Google and Kaggle are running a free five-day course on testing AI agents, from January 25 to 29, 2027. Each day includes a whitepaper, podcast, coding lab, case study and livestream. Registration is open now.",
+          "why": "Many builders still judge an agent by trying it a few times. Repeatable tests make it easier to tell whether a change helped or quietly broke something."
+        },
+        {
+          "title": "Workflow SDK adds durable rate limits",
+          "source": "Vercel",
+          "published": "2026-12-08",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits",
+          "summary": "Vercel's Workflow SDK has a new experimental function that limits how often workflows call an API or model provider. The limit is shared across all runs in a project and environment, and waiting runs use no compute. It needs version 5.8.0 or later.",
+          "why": "Agents running in parallel can easily hit a model provider's limits. A shared built-in limit could save you from building and maintaining your own queue."
+        }
+      ]
+    },
     {
       "date": "2026-12-07",
       "stories": [
