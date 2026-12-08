@@ -221,22 +221,24 @@
   .rm-t { flex:1; text-align:center; font:700 1.2rem var(--rmt); letter-spacing:.22em; background:linear-gradient(180deg,#fbe7b0,#c9962f); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .led { width:8px; height:8px; margin-right:6px; border-radius:50%; background:#3a2f14; transition:background .15s, box-shadow .15s; }
   .led.on { background:var(--gold); box-shadow:0 0 8px var(--gold); }
-  .screen { margin:12px 0 16px; background:linear-gradient(180deg,#0d0a05,#050403); border:1px solid #4a3a18; box-shadow:inset 0 2px 8px rgba(0,0,0,.8); border-radius:14px; padding:10px 14px; font:1.24rem/1.75 var(--rmf); letter-spacing:.04em; color:#d9c08a; font-variant-numeric:tabular-nums; }
+  #statsWin { --rmf:Marcellus, Georgia, serif; }
+  #statsWin .kw-body { padding:14px 16px 18px; }
+  .screen { margin:0; background:linear-gradient(180deg,#0d0a05,#050403); border:1px solid #4a3a18; box-shadow:inset 0 2px 8px rgba(0,0,0,.8); border-radius:14px; padding:10px 14px; font:1.24rem/1.75 var(--rmf); letter-spacing:.04em; color:#d9c08a; font-variant-numeric:tabular-nums; }
   .screen .r { display:flex; justify-content:space-between; }
   .screen .since { margin:-4px 0 2px; font-size:.78em; line-height:1.4; color:#a8996f; text-align:right; }
   .screen b { color:#f6dc95; font-weight:400; }
   .meter { height:6px; border-radius:3px; background:#1d1a12; margin-top:3px; overflow:hidden; }
   .meter i { display:block; height:100%; width:0; background:linear-gradient(90deg,#8a6a22,#f6dc95); }
-  .keys { display:flex; flex-wrap:wrap; justify-content:center; gap:20px 6px; }
+  .keys { display:flex; flex-wrap:wrap; justify-content:center; gap:20px 6px; margin-top:18px; }
   .k { flex:0 0 calc(25% - 5px); display:flex; flex-direction:column; align-items:center; gap:6px; background:none; border:0; color:#f2ead8; font:400 1.25rem var(--rmf); letter-spacing:.03em; cursor:pointer; padding:0; white-space:nowrap; }
   .k i { width:86px; height:86px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:2.15rem; color:#f6dc95; background:radial-gradient(circle at 40% 30%, #2a2112, #0b0906 70%); border:0; box-shadow:0 0 0 2px #0b0906, 0 0 0 3.5px #b8892c, 0 6px 14px rgba(0,0,0,.7); text-shadow:0 1px 0 #000; transition:box-shadow .15s; }
   .k i.mono { font-size:1.6rem; }
   @media (max-width:460px) { .rm { padding:14px 12px 16px; } .k { font-size:1.1rem; } .k i { width:74px; height:74px; font-size:1.85rem; } .k i.mono { font-size:1.4rem; } }
   /* short screens (phone landscape, small phones with browser bars): compact remote that always fits; scrolls if it still can't */
   .rm { max-height:calc(100dvh - 16px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
-  @media (min-height:701px) and (max-height:760px) and (min-width:461px) { .keys { gap:12px 6px; } .k i { width:78px; height:78px; } .screen { margin:10px 0 12px; } .rm-reset { margin-top:14px; } }
-  @media (max-height:700px) { .rm { padding:12px 14px 14px; } .rm-btn { width:44px; height:44px; } .screen { margin:8px 0 10px; padding:6px 12px; font-size:1.05rem; line-height:1.5; } .keys { gap:10px 6px; } .k { font-size:1rem; gap:4px; } .k i { width:60px; height:60px; font-size:1.55rem; } .k i.mono { font-size:1.2rem; } .rm-reset { min-height:46px; margin-top:12px; font-size:1.05rem; } }
-  @media (max-height:480px) and (orientation:landscape) { .rm { width:min(640px, calc(100vw - 16px)); touch-action:pan-y; } .screen { margin:6px 0 8px; padding:4px 12px; font-size:.9rem; line-height:1.35; } .screen .since { margin:-2px 0 0; } .keys { gap:8px 4px; } .k { flex-basis:calc(11.11% - 4px); font-size:.82rem; } .k i { width:52px; height:52px; font-size:1.35rem; } .k i.mono { font-size:1.05rem; } .rm-reset { min-height:44px; margin-top:10px; } }
+  @media (min-height:701px) and (max-height:760px) and (min-width:461px) { .keys { gap:12px 6px; } .k i { width:78px; height:78px; } .rm-reset { margin-top:14px; } }
+  @media (max-height:700px) { .rm { padding:12px 14px 14px; } .rm-btn { width:44px; height:44px; } .keys { gap:10px 6px; margin-top:12px; } .k { font-size:1rem; gap:4px; } .k i { width:60px; height:60px; font-size:1.55rem; } .k i.mono { font-size:1.2rem; } .rm-reset { min-height:46px; margin-top:12px; font-size:1.05rem; } }
+  @media (max-height:480px) and (orientation:landscape) { .rm { width:min(640px, calc(100vw - 16px)); touch-action:pan-y; } .keys { gap:8px 4px; margin-top:8px; } .k { flex-basis:calc(10% - 4px); font-size:.82rem; } .k i { width:52px; height:52px; font-size:1.35rem; } .k i.mono { font-size:1.05rem; } .rm-reset { min-height:44px; margin-top:10px; } }
   .k:focus-visible { outline:none; }
   .k:focus-visible i { outline:2px solid var(--gold); outline-offset:6px; }
   @media (hover:hover) { .k:hover i { box-shadow:0 0 0 2px #0b0906, 0 0 0 3.5px #f6dc95, 0 0 18px rgba(229,184,76,.35), 0 6px 14px rgba(0,0,0,.7); } }
@@ -511,12 +513,6 @@
 
   <div class="rm" id="rm" role="dialog" aria-label="Lab remote" aria-hidden="true">
     <div class="rm-top"><button type="button" class="rm-btn" id="rmMin" aria-label="Minimize the remote" title="Minimize">&ndash;</button><img class="slot" id="slot" src="logo.webp" alt="" draggable="false"><span class="rm-t">KAIZENLABAI</span><span class="led" id="led" aria-hidden="true"></span></div>
-    <div class="screen" role="group" aria-label="Lab stats">
-      <div class="r" id="rowBots" hidden><span>BOTS 7D</span><b id="stBots"></b></div>
-      <div class="r"><span>UPTIME</span><b id="stUp"></b></div><div class="since">live since Nov 22, 2026 (UTC)</div>
-      <div class="r"><span>LAB TIME</span><b id="stClock">--:--:--</b></div>
-      <div class="r"><span>TODAY</span><b id="stPct">0%</b></div><div class="meter"><i id="stBar"></i></div>
-    </div>
     <div class="keys">
       <button type="button" class="k" data-a="kintsugi" aria-pressed="false"><i>&#37329;</i>Kintsugi</button>
       <button type="button" class="k" data-a="draw" aria-pressed="false"><i>&#9998;</i>Draw</button>
@@ -527,6 +523,7 @@
       <button type="button" class="k" data-a="dev"><i class="mono">&gt;_</i>Terminal</button>
       <button type="button" class="k" data-a="lab"><i>&#20840;</i>Zenkai</button>
       <button type="button" class="k" data-a="train"><i>&#23398;</i>Train</button>
+      <button type="button" class="k" data-a="stats"><i>&#35336;</i>Stats</button>
     </div>
     <button type="button" class="rm-reset" id="rmReset" aria-label="Reset the page to how it was when it opened">Reset</button>
   </div>
@@ -578,6 +575,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   <section id="radar" class="kwin" role="dialog" aria-label="Bot radar"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">BOT RADAR</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="radarX" aria-label="Close bot radar">&times;</button></div><div class="kw-body"><canvas id="radarC" role="img" aria-label="Radar of bots that visited in the last 7 days"></canvas><p class="rnote" id="radarNote"></p></div></section>
   <section id="labWin" class="kwin" role="dialog" aria-label="Zenkai pocket sampler"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">ZENKAI</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="labX" aria-label="Close Zenkai">&times;</button></div><div class="kw-body" id="lab"><iframe id="labFrame" title="Zenkai pocket sampler" allow="microphone; autoplay" src="about:blank"></iframe></div></section>
   <section id="trainWin" class="kwin" role="dialog" aria-label="Train: a dot learns a maze"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TRAIN</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="trainX" aria-label="Close Train">&times;</button></div><div class="kw-body"><canvas id="trainC" role="img" aria-label="A maze. A dot learns the way from the top left to the gold ring at the bottom right. Pick Wall, Mud or Hole, then tap squares to build the maze."></canvas><canvas id="trainG" role="img" aria-label="Steps per run, falling as the dot learns"></canvas><p class="tnote" id="trainNote" role="status" aria-live="off"></p><div class="tr-row" role="group" aria-label="Obstacle to place"><button type="button" class="tr-b" data-tool="1" aria-pressed="true"><i class="tw" aria-hidden="true"></i>Wall</button><button type="button" class="tr-b" data-tool="2" aria-pressed="false"><i class="tm" aria-hidden="true"></i>Mud</button><button type="button" class="tr-b" data-tool="3" aria-pressed="false"><i class="th" aria-hidden="true"></i>Hole</button></div><div class="tr-row"><button type="button" class="tr-b go" id="trGo">Start</button><button type="button" class="tr-b" id="trNew">New maze</button><button type="button" class="tr-b" id="trClear">Clear</button></div></div></section>
+  <section id="statsWin" class="kwin" role="dialog" aria-label="Lab stats"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">STATS</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="statsX" aria-label="Close stats">&times;</button></div><div class="kw-body"><div class="screen" role="group" aria-label="Lab stats"><div class="r" id="rowBots" hidden><span>BOTS 7D</span><b id="stBots"></b></div><div class="r"><span>UPTIME</span><b id="stUp"></b></div><div class="since">live since Nov 22, 2026 (UTC)</div><div class="r"><span>LAB TIME</span><b id="stClock">--:--:--</b></div><div class="r"><span>TODAY</span><b id="stPct">0%</b></div><div class="meter"><i id="stBar"></i></div></div></div></section>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
@@ -933,7 +931,14 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       });
 
 
-      // stats screen: real numbers only. Bots row stays hidden until the counter is live.
+      // Stats window (remote key): real numbers only. Bots row stays hidden until the counter is live.
+      var statsWin = $('statsWin');
+      function statsOn() { return statsWin.classList.contains('show'); }
+      KW.make(statsWin, {
+        place: function (r) { var w = r.phone ? innerWidth - 16 : Math.min(420, r.w); statsWin.style.width = w + 'px'; KW.put(statsWin, r.r - w, r.phone ? innerHeight : (innerHeight - statsWin.offsetHeight) / 2); },
+        onClose: function () { KW.close(statsWin); logoBtn.focus({ preventScroll: true }); }
+      });
+      function openStats() { tickStats(); KW.open(statsWin); setTimeout(function () { $('statsX').focus({ preventScroll: true }); }, 50); }
       var LIVE = Date.UTC(2026, 10, 22);
       function upDays() { return Math.floor((Date.now() - LIVE) / 864e5); }
       function tickStats() {
@@ -941,7 +946,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         $('stClock').textContent = d.toTimeString().slice(0, 8); $('stPct').textContent = Math.floor(p) + '%'; $('stBar').style.width = p + '%';
         $('stUp').textContent = n + ' day' + (n === 1 ? '' : 's');
       }
-      tickStats(); setInterval(function () { if (isOpen()) tickStats(); }, 1000);
+      tickStats(); setInterval(function () { if (statsOn()) tickStats(); }, 1000);
       kzBots.then(function (d) { if (d && d.last7 && d.since) { $('stBots').textContent = Number(d.last7.total).toLocaleString('en-US'); $('rowBots').hidden = false; } });
 
       // ---- the keys
@@ -963,6 +968,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         else if (a === 'radar') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZ.radar(true); }
         else if (a === 'dev') { if (!body.classList.contains('xray')) closeRemote(); startDev(); }
         else if (a === 'lab') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZLab.open(); }
+        else if (a === 'stats') { if (!body.classList.contains('xray')) closeRemote(); openStats(); }
         else if (a === 'train') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZTrain.open(); }
       }
       rm.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) { blink(); act(b.dataset.a); } });
@@ -989,6 +995,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         if (window.KZ) { KZ.xray(false); KZ.radar(false); }
         if (window.KZLab) KZLab.close();
         if (window.KZTrain) KZTrain.reset();
+        if (statsOn()) KW.close(statsWin);
         if (window.kzCloseSection) kzCloseSection();
         window.scrollTo(0, 0); blink(); say('Reset');
       }
@@ -1197,7 +1204,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       function print(html) { var o = document.createElement('div'); o.innerHTML = html + '\n'; tout.appendChild(o); devBody.scrollTop = devBody.scrollHeight; }
       function leaveDev() { body.classList.remove('devmode'); KW.close($('dev')); }
       var CMD = {
-        help: function () { return '<b>help</b>      list commands\n<b>about</b>     what KaizenLabAI is\n<b>sections</b>  list the sections\n<b>ping</b>      round trip to our server, in ms\n<b>uptime</b>    how long the site has been live\n<b>bots</b>      bots that visited (live counts)\n<b>draw</b> &middot; <b>kintsugi</b> &middot; <b>zen</b> &middot; <b>xray</b> &middot; <b>radar</b> &middot; <b>kaizen</b> &middot; <b>train</b>   same as the remote keys\n<b>clear</b>     clear this window\n<b>exit</b>      close the terminal'; },
+        help: function () { return '<b>help</b>      list commands\n<b>about</b>     what KaizenLabAI is\n<b>sections</b>  list the sections\n<b>ping</b>      round trip to our server, in ms\n<b>uptime</b>    how long the site has been live\n<b>bots</b>      bots that visited (live counts)\n<b>draw</b> &middot; <b>kintsugi</b> &middot; <b>zen</b> &middot; <b>xray</b> &middot; <b>radar</b> &middot; <b>kaizen</b> &middot; <b>train</b> &middot; <b>stats</b>   same as the remote keys\n<b>clear</b>     clear this window\n<b>exit</b>      close the terminal'; },
         about: function () { return 'An AI lab applying kaizen, continuous improvement, to building with AI.\nA little better every day.'; },
         sections: function () { return 'zen  news  agents  open-source  bots  contact'; },
         ping: function () {
@@ -1217,6 +1224,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         radar: function () { KZ.radar(true); return 'bot radar open'; },
         kaizen: function () { leaveDev(); openKaizen(); return ''; },
         train: function () { leaveDev(); KZTrain.open(); return ''; },
+        stats: function () { leaveDev(); openStats(); return ''; },
         bots: function () {
           print('fetching live counts&hellip;');
           fetch('/api/bots').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
