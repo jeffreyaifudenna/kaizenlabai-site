@@ -37,10 +37,10 @@
       "continue": true
     },
     {
-      "src": "/learning(/.*)?",
+      "src": "/(?:learning|videos)(?:/(?!.*\\.jpg$).*)?",
       "status": 308,
       "headers": {
-        "Location": "/videos/"
+        "Location": "https://zenthepetrock.com"
       }
     },
     {
