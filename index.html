@@ -227,6 +227,11 @@
   .screen .r { display:flex; justify-content:space-between; }
   .screen .since { margin:-4px 0 2px; font-size:.78em; line-height:1.4; color:#a8996f; text-align:right; }
   .screen b { color:#f6dc95; font-weight:400; }
+  .screen hr { border:0; border-top:1px solid #2e2410; margin:8px 0; }
+  .screen .bars { display:flex; align-items:flex-end; gap:4px; height:28px; margin:2px 0 4px; }
+  .screen .bars i { flex:1; min-height:2px; border-radius:2px; background:linear-gradient(#f6dc95,#8a6a22); }
+  #statsWin .kw-body { overflow-y:auto; }
+  @media (max-height:700px) { .screen { font-size:1.05rem; line-height:1.5; } }
   .meter { height:6px; border-radius:3px; background:#1d1a12; margin-top:3px; overflow:hidden; }
   .meter i { display:block; height:100%; width:0; background:linear-gradient(90deg,#8a6a22,#f6dc95); }
   .keys { display:flex; flex-wrap:wrap; justify-content:center; gap:20px 6px; margin-top:18px; }
@@ -575,7 +580,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   <section id="radar" class="kwin" role="dialog" aria-label="Bot radar"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">BOT RADAR</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="radarX" aria-label="Close bot radar">&times;</button></div><div class="kw-body"><canvas id="radarC" role="img" aria-label="Radar of bots that visited in the last 7 days"></canvas><p class="rnote" id="radarNote"></p></div></section>
   <section id="labWin" class="kwin" role="dialog" aria-label="Zenkai pocket sampler"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">ZENKAI</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="labX" aria-label="Close Zenkai">&times;</button></div><div class="kw-body" id="lab"><iframe id="labFrame" title="Zenkai pocket sampler" allow="microphone; autoplay" src="about:blank"></iframe></div></section>
   <section id="trainWin" class="kwin" role="dialog" aria-label="Train: a dot learns a maze"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TRAIN</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="trainX" aria-label="Close Train">&times;</button></div><div class="kw-body"><canvas id="trainC" role="img" aria-label="A maze. A dot learns the way from the top left to the gold ring at the bottom right. Pick Wall, Mud or Hole, then tap squares to build the maze."></canvas><canvas id="trainG" role="img" aria-label="Steps per run, falling as the dot learns"></canvas><p class="tnote" id="trainNote" role="status" aria-live="off"></p><div class="tr-row" role="group" aria-label="Obstacle to place"><button type="button" class="tr-b" data-tool="1" aria-pressed="true"><i class="tw" aria-hidden="true"></i>Wall</button><button type="button" class="tr-b" data-tool="2" aria-pressed="false"><i class="tm" aria-hidden="true"></i>Mud</button><button type="button" class="tr-b" data-tool="3" aria-pressed="false"><i class="th" aria-hidden="true"></i>Hole</button></div><div class="tr-row"><button type="button" class="tr-b go" id="trGo">Start</button><button type="button" class="tr-b" id="trNew">New maze</button><button type="button" class="tr-b" id="trClear">Clear</button></div></div></section>
-  <section id="statsWin" class="kwin" role="dialog" aria-label="Lab stats"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">STATS</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="statsX" aria-label="Close stats">&times;</button></div><div class="kw-body"><div class="screen" role="group" aria-label="Lab stats"><div class="r" id="rowBots" hidden><span>BOTS 7D</span><b id="stBots"></b></div><div class="r"><span>UPTIME</span><b id="stUp"></b></div><div class="since">live since Nov 22, 2026 (UTC)</div><div class="r"><span>LAB TIME</span><b id="stClock">--:--:--</b></div><div class="r"><span>TODAY</span><b id="stPct">0%</b></div><div class="meter"><i id="stBar"></i></div></div></div></section>
+  <section id="statsWin" class="kwin" role="dialog" aria-label="Lab stats"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">STATS</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="statsX" aria-label="Close stats">&times;</button></div><div class="kw-body"><div class="screen" role="group" aria-label="Lab stats"><div id="grpBots" hidden><div class="r"><span>BOTS 7D</span><b id="stBots"></b></div><div class="bars" id="stDays" role="img"></div><div class="r"><span>ALL TIME</span><b id="stAll"></b></div><div class="r" id="rowTop"><span>TOP BOT</span><b id="stTop"></b></div><div class="r"><span>AI BOTS 7D</span><b id="stAi"></b></div><hr></div><div class="r"><span>THIS LOAD</span><b id="stLoad">&ndash;</b></div><div class="r"><span>PAGE WEIGHT</span><b id="stKb">&ndash;</b></div><div class="r"><span>PING</span><b id="stPing">&ndash;</b></div><hr><div class="r"><span>UPTIME</span><b id="stUp"></b></div><div class="since">live since Nov 22, 2026 (UTC)</div><div class="r"><span>LAB TIME</span><b id="stClock">--:--:--</b></div><div class="r"><span>TODAY</span><b id="stPct">0%</b></div><div class="meter"><i id="stBar"></i></div></div></div></section>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
@@ -938,7 +943,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         place: function (r) { var w = r.phone ? innerWidth - 16 : Math.min(420, r.w); statsWin.style.width = w + 'px'; KW.put(statsWin, r.r - w, r.phone ? innerHeight : (innerHeight - statsWin.offsetHeight) / 2); },
         onClose: function () { KW.close(statsWin); logoBtn.focus({ preventScroll: true }); }
       });
-      function openStats() { tickStats(); KW.open(statsWin); setTimeout(function () { $('statsX').focus({ preventScroll: true }); }, 50); }
+      function openStats() { tickStats(); speed(); KW.open(statsWin); setTimeout(function () { $('statsX').focus({ preventScroll: true }); }, 50); }
       var LIVE = Date.UTC(2026, 10, 22);
       function upDays() { return Math.floor((Date.now() - LIVE) / 864e5); }
       function tickStats() {
@@ -947,7 +952,31 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         $('stUp').textContent = n + ' day' + (n === 1 ? '' : 's');
       }
       tickStats(); setInterval(function () { if (statsOn()) tickStats(); }, 1000);
-      kzBots.then(function (d) { if (d && d.last7 && d.since) { $('stBots').textContent = Number(d.last7.total).toLocaleString('en-US'); $('rowBots').hidden = false; } });
+      // bots: from the site's own counter (/api/bots). AI = assistants, AI search and AI crawlers named in lib/bots.js
+      var AI = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'Anthropic (other)', 'PerplexityBot', 'Perplexity-User', 'Google-CloudVertexBot', 'Bytespider', 'CCBot', 'cohere-ai', 'Mistral', 'DeepSeek'];
+      function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+      kzBots.then(function (d) {
+        if (!d || !d.last7 || !d.since || !d.allTime) return;
+        var bots = d.last7.bots || [], top = bots.filter(function (b) { return b.name !== 'Other bots'; })[0], ai = 0;
+        bots.forEach(function (b) { if (AI.indexOf(b.name) >= 0) ai += b.count; });
+        $('stBots').textContent = fmt(d.last7.total); $('stAll').textContent = fmt(d.allTime.total); $('stAi').textContent = fmt(ai);
+        if (top) $('stTop').textContent = top.name; else $('rowTop').hidden = true;
+        var days = d.daily || [], max = Math.max.apply(null, days.map(function (x) { return x.requests; }).concat(1)), bars = $('stDays');
+        days.forEach(function (x) { var i = document.createElement('i'); i.style.height = Math.round(x.requests / max * 100) + '%'; i.title = x.day + ': ' + x.requests; bars.appendChild(i); });
+        bars.setAttribute('aria-label', 'Bot requests per day, last 7 days: ' + days.map(function (x) { return x.requests; }).join(', '));
+        if (!days.length) bars.hidden = true;
+        $('grpBots').hidden = false;
+      });
+      // speed: measured in this visitor's own browser
+      function speed() {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav) { var t = nav.loadEventEnd || nav.domContentLoadedEventEnd; if (t) $('stLoad').textContent = (t / 1000).toFixed(2) + ' s'; }
+        var kb = nav ? nav.encodedBodySize || 0 : 0;
+        (performance.getEntriesByType ? performance.getEntriesByType('resource') : []).forEach(function (r) { kb += r.encodedBodySize || 0; });
+        if (kb) $('stKb').textContent = fmt(Math.round(kb / 1024)) + ' KB';
+        var t0 = performance.now();
+        fetch('/robots.txt?ping=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (r.ok) $('stPing').textContent = Math.round(performance.now() - t0) + ' ms'; }).catch(function () {});
+      }
 
       // ---- the keys
       function startZen() { setMode(null); setTimeout(function () { body.classList.add('zen'); }, 50); }
