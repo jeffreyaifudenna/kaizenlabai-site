@@ -94,6 +94,8 @@
   .bp .note { color:#a8996f; font-size:.9rem; line-height:1.5; margin-top:.7rem; }
   .bp-btns { margin-top:.4rem; }
   /* Agents tab: tap a row to read what that agent does; the list scrolls inside the panel if it runs long */
+  .panel .bp > h3:first-child { margin-top:.4rem; } .panel .vis { margin-top:.6rem; } .panel .bp .bp-btns { text-align:center; }
+  .ag button.lnk { background:none; border:0; padding:0; font:inherit; color:var(--gold); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .ag { display:grid; gap:8px; margin-top:1rem; padding-bottom:2px; }
   .ag details { border:1px solid #3a3222; border-radius:12px; background:#050505; transition:border-color .2s; }
   .ag details[open] { border-color:var(--gold); }
@@ -507,7 +509,6 @@
       <a href="/news/">News</a>
       <a href="/agents/" data-sec="agents" aria-controls="panel" aria-expanded="false">Agents</a>
       <a href="/open-source/" data-sec="open-source" aria-controls="panel" aria-expanded="false">Open Source</a>
-      <a href="/bots/" data-sec="bots" aria-controls="panel" aria-expanded="false">Bots</a>
       <a href="#contact" data-sec="contact" aria-controls="panel" aria-expanded="false">Contact</a>
     </nav>
     </div>
@@ -541,7 +542,7 @@
   <section class="kwin devview" id="dev" role="dialog" aria-label="Terminal"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TERMINAL</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b txt" data-kw="close" id="devX" aria-label="Exit the terminal">Exit</button></div><div class="kw-body" id="devBody"><div>KaizenLabAI
 AI experiments. A little better every day.
 
-Sections<dl class="dsec"><dt>Zen</dt><dd><a href="https://zenthepetrock.com">Zen the Pet Rock Tries to Go to Space</a>: a pet rock learns to fly, one centimeter a day</dd><dt>Agents</dt><dd><a href="/agents/">AI agents and automations running in the lab</a></dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
+Sections<dl class="dsec"><dt>Zen</dt><dd><a href="https://zenthepetrock.com">Zen the Pet Rock Tries to Go to Space</a>: a pet rock learns to fly, one centimeter a day</dd><dt>Agents</dt><dd><a href="/agents/">Automations in the lab, going out and coming in</a>: Bot Radar and 8 agents, plus the bots that visit</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
 Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class="tout" id="tout" role="log" aria-live="polite">Type a command below. Esc or "exit" to leave.
 </div><form id="tf" autocomplete="off"><label for="tin">kaizen@lab:~$</label><input id="tin" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></form></div></div>
   </section>
@@ -1466,43 +1467,21 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   </script>
   <script>
     // Public bot counter, shown in the Bots tab: filled from /api/bots. Shows nothing made up if counts are unavailable.
-    window.kzBotsHtml = '<h2>Bots</h2><p>Bot counts are not available yet.</p><a class="pbtn" href="/bots/">How we count</a>';
+    window.kzBotsHtml = '<p class="note">Bot counts are not available yet.</p><div class="bp-btns"><a class="pbtn" href="/bots/">Full bot report</a></div>';
     kzBots.then(function (d) {
       if (!d || !d.since || !d.last7) return;
       var f = function (n) { return Number(n).toLocaleString('en-US'); }, e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-      var date = function (iso, o) { return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o)); };
-      var since = date(d.since, { month: 'short', day: 'numeric', year: 'numeric' });
-      var h = '<h2>Bots</h2><div class="bp" tabindex="0" aria-label="Bot stats">';
-      // totals
-      h += '<div class="bp-tot"><div><b>' + f(d.last7.total) + '</b><span>requests, last 7 days</span></div>' +
-        '<div><b>' + (d.last7.visitors != null ? f(d.last7.visitors) : '&ndash;') + '</b><span>different visitors (estimate)</span></div>' +
-        '<div><b>' + f(d.allTime.total) + '</b><span>requests since ' + e(since) + '</span></div></div>';
-      // daily trend
-      if (d.daily && d.daily.length) {
-        var mx = Math.max.apply(null, d.daily.map(function (x) { return x.requests; }).concat([1]));
-        h += '<h3>Each day (UTC)</h3><div class="bp-trend" role="img" aria-label="Bot requests per day: ' + d.daily.map(function (x) { return date(x.day, { month: 'short', day: 'numeric' }) + ' ' + x.requests; }).join(', ') + '">' +
-          d.daily.map(function (x) { return '<div><em>' + (x.requests ? f(x.requests) : '') + '</em><i style="height:' + Math.round(x.requests / mx * 70) + 'px"></i></div>'; }).join('') +
-          '</div><div class="bp-days" aria-hidden="true">' + d.daily.map(function (x) { return '<span>' + date(x.day, { weekday: 'short' }) + '</span>'; }).join('') + '</div>';
-      }
-      // every bot
-      h += '<h3>Bots, last 7 days</h3>';
+      var since = new Date(d.since + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+      var h = '<div class="bp-tot"><div><b>' + f(d.last7.total) + '</b><span>bot requests</span></div>' +
+        '<div><b>' + f(d.last7.bots.filter(function (b) { return b.name !== 'Other bots'; }).length) + '</b><span>named bots</span></div>' +
+        '<div><b>' + f(d.allTime.total) + '</b><span>since ' + e(since) + '</span></div></div>';
       if (d.last7.bots.length) {
-        h += '<table><thead><tr><th>Bot</th><th class="n">Requests</th><th class="n">Visitors</th></tr></thead><tbody>' + d.last7.bots.map(function (b) {
+        h += '<table class="vis"><tbody>' + d.last7.bots.slice(0, 5).map(function (b) {
           var t = b.verified != null && (b.verified || b.unverified) ? (b.unverified ? '<span class="vt warn" title="Used this name from an address its operator does not publish">' + f(b.unverified) + ' unverified</span>' : '<span class="vt ok" title="Came from addresses its operator publishes">verified</span>') : '';
-          return '<tr><td>' + e(b.name) + t + '</td><td class="n">' + f(b.count) + '</td><td class="n">' + (b.visitors ? f(b.visitors) : '&ndash;') + '</td></tr>';
+          return '<tr><td>' + e(b.name) + t + '</td><td class="n">' + f(b.count) + '</td></tr>';
         }).join('') + '</tbody></table>';
-      } else h += '<p class="note">None in the last 7 days.</p>';
-      // pages they read
-      if (d.pages7 && d.pages7.length) {
-        h += '<h3>What they read, last 7 days</h3><table><tbody>' + d.pages7.map(function (x) { return '<tr><td>' + e(x.path) + '</td><td class="n">' + f(x.count) + '</td></tr>'; }).join('') + '</tbody></table>';
-      }
-      // all time
-      if (d.allTime.bots.length) {
-        h += '<h3>All time, since ' + e(since) + '</h3><table><tbody>' + d.allTime.bots.map(function (b) { return '<tr><td>' + e(b.name) + '</td><td class="n">' + f(b.count) + '</td></tr>'; }).join('') + '</tbody></table>';
-      }
-      h += '<p class="note">' + (d.tools7 ? 'Not counted as bots: ' + f(d.tools7) + ' requests from developer tools (curl and the like) in the last 7 days. ' : '') +
-        'How we count: our own request log. A visit counts when its browser name says it is a bot. Visitors is an estimate made from a one-way scramble, so no addresses are kept. Googlebot, Bingbot, GPTBot, OAI-SearchBot and ChatGPT-User are checked against the addresses Google, Microsoft and OpenAI publish. Bots that pretend to be a normal browser are not counted.</p></div>' +
-        '<div class="bp-btns"><a class="pbtn" href="/bots/">Full page</a> <button type="button" class="pbtn" data-radar>Bot radar</button></div>';
+      } else h += '<p class="note">No bots in the last 7 days.</p>';
+      h += '<div class="bp-btns"><a class="pbtn" href="/bots/">Full bot report</a></div>';
       window.kzBotsHtml = h;
       document.dispatchEvent(new Event('kz:bots')); // the panel may already be open (e.g. a /#bots link)
     });
@@ -1512,7 +1491,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
     (function () {
       var S = {
         'zen': '<div class="zenart"><a class="thumb" href="https://zenthepetrock.com" aria-label="Visit zenthepetrock.com"><img src="/videos/zen-pet-rock.jpg" alt="" loading="lazy"></a></div><h2>Zen the Pet Rock</h2><p>A pet rock learns to fly, one centimeter a day.</p><a class="pbtn" href="https://zenthepetrock.com">Visit zenthepetrock.com</a> <a class="pbtn" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">Watch on YouTube</a>',
-        'agents': '<h2>Agents</h2><p>AI agents and automations running in the lab.</p><div class="bp ag"><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Today Report</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>My daily dashboard: today&rsquo;s focus, to-dos and project status, refreshed each morning.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Daily Check-in</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Looks at how I&rsquo;m doing each morning and sets a simple green, yellow or red plan for the day.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Kaizen</span><span class="when">In Claude Code</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews yesterday, then proposes one small tweak and one focus for today.</p><p class="runs">Runs: inside my Claude Code</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Site Feedback</span><span class="when">On demand</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews websites and drafts feedback. I read every note before anything is posted.</p><p class="runs">Runs: when I start it</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Email Scanners</span><span class="when">Daily</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Checks my email for updates on what I&rsquo;m focusing on, and summarizes what&rsquo;s new.</p><p class="runs">Runs: daily</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">AI Daily News</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Picks the top AI stories, checks every source link, and publishes a plain-English digest. <a href="/news/">Read it</a>.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Opportunity Finder</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Finds openings and projects that fit, checks they&rsquo;re still open, and keeps track of replies.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Project Tracker</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Updates my project board from my notes and logs new messages from my website.</p><p class="runs">Runs: every morning</p></div></details></div>',
+        'agents': '<h2>Agents</h2><p>Automations in the lab, going out and coming in.</p><div class="bp" tabindex="0" aria-label="Agents and visiting bots"><h3>Working for the lab</h3><div class="ag"><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Bot Radar</span><span class="when">Every visit</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Counts every bot that visits this site, and checks the big ones are who they say they are. <button type="button" class="lnk" data-radar>Open the radar</button>.</p><p class="runs">Runs: on every visit</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Today Report</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>My daily dashboard: today&rsquo;s focus, to-dos and project status, refreshed each morning.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Daily Check-in</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Looks at how I&rsquo;m doing each morning and sets a simple green, yellow or red plan for the day.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Kaizen</span><span class="when">In Claude Code</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews yesterday, then proposes one small tweak and one focus for today.</p><p class="runs">Runs: inside my Claude Code</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Site Feedback</span><span class="when">On demand</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews websites and drafts feedback. I read every note before anything is posted.</p><p class="runs">Runs: when I start it</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Email Scanners</span><span class="when">Daily</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Checks my email for updates on what I&rsquo;m focusing on, and summarizes what&rsquo;s new.</p><p class="runs">Runs: daily</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">AI Daily News</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Picks the top AI stories, checks every source link, and publishes a plain-English digest. <a href="/news/">Read it</a>.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Opportunity Finder</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Finds openings and projects that fit, checks they&rsquo;re still open, and keeps track of replies.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Project Tracker</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Updates my project board from my notes and logs new messages from my website.</p><p class="runs">Runs: every morning</p></div></details></div><h3 id="visiting">Visiting the lab, last 7 days</h3><!--VISIT--></div>',
         'contact': '<h2>What should the lab try next?</h2><p>Paid AI builds, talks, or an idea worth testing. All welcome.</p><form class="cform" id="cform" action="/api/contact" method="POST"><fieldset class="chips"><legend>This is about</legend><label><input type="radio" name="topic" value="Paid project" data-ph="What are you trying to build or fix, and by when?" data-btn="Start a project"><span>Paid project</span></label><label><input type="radio" name="topic" value="Talk or podcast" data-ph="The event, the audience, the date, and the topic you have in mind." data-btn="Invite the lab"><span>Talk or podcast</span></label><label><input type="radio" name="topic" value="Experiment idea" data-ph="One thing AI should be 1% better at, or the test you want to see run." data-btn="Pitch the idea"><span>Experiment idea</span></label><label><input type="radio" name="topic" value="Just saying hi" data-ph="What brought you here?" data-btn="Say hi"><span>Just saying hi</span></label></fieldset><label><span>Name <em>(optional)</em></span><input name="name" autocomplete="name" maxlength="100"></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200" pattern="[^@\\s]+@[^@\\s]+\\.[^@\\s]+" title="An email like name@example.com"></label><label>Message<textarea name="message" required maxlength="4000" placeholder="One thing AI should be 1% better at, or the test you want to see run."></textarea></label><div class="hp" aria-hidden="true"><label>Website<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button class="pbtn" type="submit">Send to the lab</button><p class="cnote">Read by a human. No mailing list. <a href="/privacy/">Privacy</a></p><p class="cerr" role="alert"></p></form>',
         'open-source': '<h2>Open Source</h2><p>Code from the lab, open for anyone to use and build on.</p><a class="pbtn" href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a> <a class="pbtn" href="https://github.com/jeffreyaifudenna">All projects on GitHub</a>'
       };
@@ -1524,6 +1503,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var heroEl = document.querySelector('.hero'), rest = heroEl.offsetHeight - panel.offsetHeight + inner.offsetHeight + 18; // page height with the stats folded away
         bp.style.maxHeight = Math.max(innerWidth >= 720 ? 320 : 160, Math.min(innerHeight - 40 - rest, 640)) + 'px'; // on a short desktop screen the page scrolls a little instead of squeezing the stats
       }
+      function secHtml(id) { return id === 'agents' ? S.agents.replace('<!--VISIT-->', window.kzBotsHtml) : S[id]; }
       function setH(open) { panel.style.height = open ? (inner.offsetHeight + 18) + 'px' : '0px'; }
       var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'cubic-bezier(.22,1,.36,1)', MS = 480;
       var hero = [document.querySelector('.logo-btn .logo'), document.querySelector('.hero h1'), document.querySelector('.hero nav')], tag = document.querySelector('.hero .tag');
@@ -1543,7 +1523,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         }
         // jump straight to the end layout...
         document.body.classList.toggle('secopen', !!id); panel.classList.toggle('wide', id === 'videos'); panel.classList.remove('open', 'playing');
-        if (id) { cur = id; inner.innerHTML = id === 'bots' ? window.kzBotsHtml : S[id]; inner.classList.toggle('media', id === 'videos'); fitBp(); setH(true); history.replaceState(null, '', '#' + id); }
+        if (id) { cur = id; inner.innerHTML = secHtml(id); inner.classList.toggle('media', id === 'videos'); fitBp(); setH(true); history.replaceState(null, '', '#' + id); }
         else { cur = null; setH(false); history.replaceState(null, '', location.pathname); }
         var last = rects();
         document.dispatchEvent(new Event('kz:secmoved'));
@@ -1595,7 +1575,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         var d = e.target; if (!d.matches || !d.matches('.ag details')) return;
         if (d.open) Array.prototype.forEach.call(inner.querySelectorAll('.ag details[open]'), function (x) { if (x !== d) x.open = false; });
         setH(true);
-        if (d.open) { var ag = d.parentNode, top = d.offsetTop - ag.offsetTop; if (top < ag.scrollTop || top + d.offsetHeight > ag.scrollTop + ag.clientHeight) ag.scrollTo({ top: Math.min(top, top + d.offsetHeight - ag.clientHeight), behavior: reduceMo ? 'auto' : 'smooth' }); }
+        if (d.open) { var ag = d.closest('.bp'), top = d.getBoundingClientRect().top - ag.getBoundingClientRect().top + ag.scrollTop; if (top < ag.scrollTop || top + d.offsetHeight > ag.scrollTop + ag.clientHeight) ag.scrollTo({ top: Math.min(top, top + d.offsetHeight - ag.clientHeight), behavior: reduceMo ? 'auto' : 'smooth' }); }
       }, true);
       // Contact: sends through /api/contact (Resend) without leaving the page; the box then shows a thank-you
       function sent() { inner.innerHTML = '<div class="csent"><span class="tick" aria-hidden="true">&#10003;</span><h2>Sent to the lab</h2><p>Thanks. A human reads every note.</p></div>'; setH(true); }
@@ -1613,9 +1593,11 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           });
       });
       window.addEventListener('resize', function () { if (cur) { fitBp(); setH(true); } });
-      window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (k === 'learning' || k === 'videos') k = 'zen'; if ((S[k] || k === 'bots') && k !== cur) show(k, true); });
-      document.addEventListener('kz:bots', function () { if (cur === 'bots') { inner.innerHTML = window.kzBotsHtml; fitBp(); setH(true); } });
-      var h = location.hash.slice(1); if (h === 'learning' || h === 'videos') h = 'zen'; if (S[h] || h === 'bots') show(h, false);
+      var wantVisit = false;
+      function toVisit() { wantVisit = true; var v = document.getElementById('visiting'), bp = v && v.closest('.bp'); if (bp) bp.scrollTop = v.offsetTop - bp.offsetTop; }
+      window.addEventListener('hashchange', function () { var k = location.hash.slice(1), b = k === 'bots'; if (k === 'learning' || k === 'videos') k = 'zen'; if (b) k = 'agents'; if (S[k] && k !== cur) show(k, true); if (b) toVisit(); });
+      document.addEventListener('kz:bots', function () { if (cur === 'agents') { var bp = inner.querySelector('.bp'), y = bp ? bp.scrollTop : 0, o = inner.querySelector('.ag details[open] .name'); inner.innerHTML = secHtml('agents'); if (o) Array.prototype.forEach.call(inner.querySelectorAll('.ag .name'), function (n) { if (n.textContent === o.textContent) n.closest('details').open = true; }); fitBp(); setH(true); bp = inner.querySelector('.bp'); if (wantVisit) toVisit(); else if (bp) bp.scrollTop = y; } });
+      var h = location.hash.slice(1), hb = h === 'bots'; if (h === 'learning' || h === 'videos') h = 'zen'; if (hb) h = 'agents'; if (S[h]) { show(h, false); if (hb) toVisit(); }
     })();
   </script>
   <script>
