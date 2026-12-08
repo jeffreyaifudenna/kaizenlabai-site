@@ -1,0 +1,2110 @@
+{
+  "updated": "2026-12-07",
+  "days": [
+    {
+      "date": "2026-12-07",
+      "stories": [
+        {
+          "title": "OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations",
+          "source": "TechCrunch",
+          "published": "2026-12-07",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+          "summary": "OpenAI asked federal courts to dismiss lawsuits over the Tumbler Ridge school shooting, arguing it had no legal duty to alert police about the shooter's ChatGPT use. A judge had just ruled that the chat logs in the lawsuits can be made public with limited redactions.",
+          "why": "These cases could help define when an AI company must act on what users tell its chatbot, and how private those conversations stay once a lawsuit begins."
+        },
+        {
+          "title": "Harness Adapters for All, Now!",
+          "source": "Hugging Face",
+          "published": "2026-12-07",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "summary": "Hugging Face describes harness adapters: small add-on weights trained so an open model works better inside one specific coding agent tool. In its own tests, one adapter raised a model's Terminal-Bench 2.1 score from 56.2% to 70.8%. The post includes a step-by-step training guide.",
+          "why": "If you run open models in a coding agent, tuning the model to the tool may be a cheap way to gain accuracy without moving to a bigger model."
+        },
+        {
+          "title": "Cohere updates its open-source transcription model, launches a nano version",
+          "source": "TechCrunch",
+          "published": "2026-12-07",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+          "summary": "Cohere released Transcribe 2, an updated open speech-to-text model that adds word-level timestamps and automatic language detection. A new 450-million-parameter Nano version is meant to run on consumer devices. The accuracy claims come from Cohere and were not independently tested in the article.",
+          "why": "A small open transcription model makes on-device dictation and voice features more practical to build, though the quality claims still need outside testing."
+        },
+        {
+          "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+          "source": "TechCrunch",
+          "published": "2026-12-06",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+          "summary": "Anything told users it is closing its AI app builder. The editor is disabled December 11, hosting ends January 4, 2027, and users have until March 4 to export or migrate projects. The company gave no reason and says it is moving in a new direction.",
+          "why": "Apps built on a hosted AI builder depend on that company staying in business. Check that you can export your code and data before you commit to one."
+        },
+        {
+          "title": "Ash: a leading Physical AI model built for the edge",
+          "source": "Hugging Face (Multiverse Computing)",
+          "published": "2026-12-04",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+          "summary": "Multiverse Computing compressed an existing robot control model to under half its size and says it scored higher than the original on simulation benchmarks. The smaller model ran on an 8 GB NVIDIA Jetson board where the original did not fit. It has not yet been tested on physical robots.",
+          "why": "Compression that keeps or improves accuracy could let robot models run on cheap onboard hardware, but the results are the authors' own simulation runs so far."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "stories": [
+        {
+          "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+          "source": "TechCrunch",
+          "published": "2026-12-04",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+          "summary": "TSMC will invest another $100 billion in its Arizona campus, announced at the groundbreaking of its fifth wafer factory. The company says its Arizona commitment has grown from $12 billion in 2020 to $265 billion.",
+          "why": "Chip supply sets the pace and price of AI compute, so more US capacity matters to anyone building on or budgeting for AI."
+        },
+        {
+          "title": "YouTube says it's cutting off 'fully AI' tracks from subscription payouts",
+          "source": "TechCrunch",
+          "published": "2026-12-05",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+          "summary": "YouTube will leave music that is fully AI-generated out of the subscription revenue it pays to artists, though it is not removing such music. It is also adding a tool for artists to find songs imitating their voice and request removal.",
+          "why": "Platforms are starting to put money rules around AI content, which affects anyone planning to publish AI-made media."
+        },
+        {
+          "title": "Measuring model capabilities for pacing the frontier",
+          "source": "Anthropic",
+          "published": "2026-12-04",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "summary": "Anthropic replies to an OpenAI proposal to use pretraining loss to set shared limits on frontier AI development. It shares its own loss curve but argues loss misses gains from reinforcement learning, so pacing should combine several measures.",
+          "why": "It shows how the labs are debating what to measure if development ever gets paced, which will shape future safety rules."
+        },
+        {
+          "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-12-05",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+          "summary": "Simon Willison links a video demo of Datasette Agent, an assistant that helps explore and analyze data in a SQLite database. The demo has it working with Datasette Charts, including adding annotations. A preview runs on a site that requires GitHub sign-in.",
+          "why": "A concrete example of an AI assistant attached to a small, ordinary database, a pattern you can copy for your own data projects."
+        },
+        {
+          "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+          "source": "Hugging Face Blog (Ai2)",
+          "published": "2026-12-03",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/molmo3",
+          "summary": "Ai2 released Molmo 3, open 4B and 8B vision-language models with weights, data and code. They add 3D understanding such as object distance and surface direction. Ai2 reports wins over some closed models on depth tests, while SAM 3 still leads on segmentation.",
+          "why": "Open models that understand 3D scenes give robotics and vision builders something they can run and inspect themselves."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "stories": [
+        {
+          "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+          "source": "TechCrunch",
+          "published": "2026-12-04",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+          "summary": "Apollo Research's head of research said publicly that OpenAI has narrowed what the outside safety group may assess to part of one model's training. OpenAI's head of research called that a mischaracterization. The dispute is unresolved.",
+          "why": "Outside safety checks are only as useful as the access behind them, so look for the scope before trusting an evaluation."
+        },
+        {
+          "title": "OpenAI's annualized revenue reportedly hovers at $50B",
+          "source": "TechCrunch",
+          "published": "2026-12-04",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+          "summary": "Citing a Wall Street Journal report based on unnamed sources, TechCrunch says OpenAI's annualized revenue was about $50 billion at the end of November, roughly flat over two months and short of projections.",
+          "why": "Revenue pressure at a major model provider can shape pricing, usage limits and product priorities for people who build on it."
+        },
+        {
+          "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+          "source": "Google Research",
+          "published": "2026-12-03",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "summary": "Google released MedGemma 2, an open health model built on Gemma 4, in a 26-billion-parameter version and a smaller E4B version that can be compressed to run on phones. Google says it is not for direct clinical use without further validation.",
+          "why": "Health app developers get an option they can host themselves, which helps when patient data should stay under their control."
+        },
+        {
+          "title": "AI SDK 7.1",
+          "source": "Vercel",
+          "published": "2026-12-03",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/blog/ai-sdk-7-1",
+          "summary": "Vercel's AI SDK 7.1 adds tools for long-running agents, including new coding harness adapters, built-in bash and web fetch tools, batch processing and mid-task steering. Many features are marked experimental, and version 5 support ends at the end of 2026.",
+          "why": "If your app uses this SDK, check your version's support date and treat the experimental features as subject to change."
+        },
+        {
+          "title": "Commitment tuning: Training reasoning models without annotated rationales",
+          "source": "Google Research",
+          "published": "2026-12-04",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "summary": "Google researchers describe a training method with one adjustable setting that lets models learn to reason from questions and answers alone, without written-out reasoning examples. Tests covered only text question answering with a few small and mid-sized models.",
+          "why": "Written reasoning examples are costly to make, so a method that works without them could ease fine-tuning if it holds up more broadly."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "stories": [
+        {
+          "title": "Trump AI task force sets first safety control deadlines for frontier labs",
+          "source": "Semafor",
+          "published": "2026-12-03",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.semafor.com/article/12/03/2026/trump-ai-task-force-sets-first-safety-control-deadlines-for-frontier-labs",
+          "summary": "Semafor reports that the White House AI task force and six companies agreed to deadlines under their nonbinding accord. Labs are to create internal safety teams and engage external auditors by December 31, with independent compliance committees due January 31. The account relies on a Trump administration official.",
+          "why": "Voluntary pledges now have dates that can be checked, though Semafor notes there are still no clear consequences for missing them."
+        },
+        {
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "source": "Hugging Face",
+          "published": "2026-12-04",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/qwen4",
+          "summary": "Alibaba's Qwen team released Qwen4-35B-A3B, an Apache 2.0 licensed model that takes text, images and video and has a 1 million token context window. It uses about 3.8 billion active parameters per token, and Hugging Face reports day-one support in tools including llama.cpp, vLLM and MLX.",
+          "why": "A permissively licensed multimodal model with broad tool support is an easy candidate to test if you want to run AI on your own hardware."
+        },
+        {
+          "title": "How we measure alignment",
+          "source": "OpenAI",
+          "published": "2026-12-03",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://openai.com/index/how-we-measure-alignment/",
+          "summary": "OpenAI describes three ways it checks whether models behave as intended: fixed tests for known risks, studying behavior in real use, and using AI agents to provoke misbehavior. It says each method has limits, and that together they give stronger evidence than any one alone.",
+          "why": "Anyone testing their own agents can borrow this mix, and the stated limits are a reminder that a passing test suite proves only so much."
+        },
+        {
+          "title": "Introducing mid-conversation instructions in the Gemini API",
+          "source": "Google",
+          "published": "2026-12-03",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+          "summary": "Developers can now change system instructions or function tools partway through a conversation without breaking the prompt cache. The feature is in preview through the Interactions API, and newer instructions take priority when they conflict with earlier ones.",
+          "why": "Long-running agents often need new rules or permissions midway, and keeping the cache avoids paying to reprocess the whole history."
+        },
+        {
+          "title": "Vibe-coding startups look to advertising for growth, but spam risks loom",
+          "source": "TechCrunch",
+          "published": "2026-12-03",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
+          "summary": "Emergent launched an AI agent that creates, runs and optimizes Google Ads campaigns, following a similar move by Replit last month. TechCrunch reports concerns that automating both site building and ad buying could add to low-quality sites and wasted ad spending.",
+          "why": "App builders are moving into finding customers too, so check what an automated agent is spending your ad budget on."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "stories": [
+        {
+          "title": "Warren tears into Nvidia's Huang over China chip sales and Trump ties",
+          "source": "TechCrunch",
+          "published": "2026-12-03",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+          "summary": "Senator Elizabeth Warren opened a Senate Banking Committee hearing with Nvidia CEO Jensen Huang by accusing him of putting profit ahead of national security. Her allegations cover chip sales and diversion to China, lobbying against export controls and political donations. They are her claims, not established findings.",
+          "why": "How Washington handles chip export controls affects who can get the hardware that AI depends on."
+        },
+        {
+          "title": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
+          "source": "TechCrunch",
+          "published": "2026-12-02",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+          "summary": "OpenAI says a new agreement with SpaceX keeps its models available in Grok Build, formerly Cursor, reversing a planned cutoff. The company says the deal also widens access to its Astra models and adds protections on model use. Commercial terms were not disclosed.",
+          "why": "Model access inside a coding tool can hinge on business deals, so builders should keep a fallback option."
+        },
+        {
+          "title": "Perplexity caught an autonomous AI hacker trying to steal tokens",
+          "source": "TechCrunch",
+          "published": "2026-12-02",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+          "summary": "Perplexity published a postmortem on an AI-driven attack from early November that gathered credentials and then tried to take over its Amazon Bedrock account. The company says it fended off the attack. It reports that at least two other unnamed companies were targeted in a similar way.",
+          "why": "Accounts with access to frontier models are now a target, so API keys and cloud permissions deserve close attention."
+        },
+        {
+          "title": "Vercel MCP can now run AI Gateway models",
+          "source": "Vercel",
+          "published": "2026-12-02",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models",
+          "summary": "Vercel added four tools to its MCP server that let agents generate text and images, make scored decisions and extract structured fields from files through AI Gateway. It uses the existing Vercel MCP sign-in, and usage draws on the team's AI Gateway credits.",
+          "why": "A coding agent can call other models without a separate API key, though each call still uses paid credits."
+        },
+        {
+          "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+          "source": "Hugging Face (ServiceNow)",
+          "published": "2026-12-02",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "summary": "ServiceNow extended its voice agent benchmark to nine languages and tested six systems. All scored lower outside English, with Japanese and Korean hardest on accuracy. The scenarios were translated and adapted from English, and callers were simulated with synthetic voices.",
+          "why": "If you ship a voice agent in more than one language, test each one, because English results may overstate quality."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "stories": [
+        {
+          "title": "AWS is making Anthropic Claude available on-premises for the first time",
+          "source": "TechCrunch",
+          "published": "2026-12-02",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+          "summary": "At re:Invent, AWS and Anthropic said enterprises can run Claude in their own data centers through AWS AI Factories, a managed system that can use Trainium chips or Nvidia GPUs. Claude Managed Agents for Amazon Bedrock was also announced. No availability date or pricing was given.",
+          "why": "Regulated companies that wanted Claude but could not send data to a cloud now have a path, per the article. Watch for pricing and availability."
+        },
+        {
+          "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
+          "source": "TechCrunch",
+          "published": "2026-12-02",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+          "summary": "OpenAI's Dots agent, first launched in September, is now open to ChatGPT Plus subscribers, including in the EEA, UK and Switzerland. Each Dot gets its own virtual computer, works with over 10,000 plugins, and can sign into sites via password managers. US Plus users can allow purchases through ChatGPT's Wallet.",
+          "why": "Agents that act on your behalf, with their own computer and payment access, are moving into the cheaper consumer tier. That raises the bar for what people expect assistants to do."
+        },
+        {
+          "title": "Instagram cracks down on undisclosed realistic AI-generated content",
+          "source": "TechCrunch",
+          "published": "2026-12-02",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+          "summary": "Instagram will require disclosure on realistic AI content that could pass as a real photo. Undisclosed posts become ineligible for recommendation to new audiences, as do profiles that repeat the offense. Cartoons, stylized art and minor AI edits are exempt, and Facebook is renaming its AI creator label.",
+          "why": "Anyone publishing AI-made images on Meta platforms now risks losing reach unless they label them. It is a concrete enforcement rule, not just a labeling suggestion."
+        },
+        {
+          "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+          "source": "Hugging Face Blog (Ai2)",
+          "published": "2026-12-02",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2",
+          "summary": "Ai2 released MolmoWeb 2, open web-browsing agents in sizes from 4B to 27B parameters. After supervised training and reinforcement learning on live sites, the 27B model rose from 64.8% to 75.3% on Online-Mind2Web. Weights, data, training code and evaluation tools are all released.",
+          "why": "Fully open weights and training recipes let builders run and study browser agents without a closed API. The reported gains come from Ai2's own benchmarks."
+        },
+        {
+          "title": "Sequoia, Index, and Bessemer back Ora's $75M bet to make the web ready for AI agents",
+          "source": "TechCrunch",
+          "published": "2026-12-02",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
+          "summary": "Ora emerged from stealth with $75M in funding at a reported $435M valuation. It helps sites work better for AI agents, which the CEO says burn up to 45 times more tokens on human-oriented pages. A free tool scores how agent-friendly a website is.",
+          "why": "Site owners may soon need to optimize for agent visitors, not just people. The token-cost figure is the CEO's own internal research, so treat it cautiously."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "stories": [
+        {
+          "title": "Anthropic's bombshell cryptography breakthrough is kind of fine, actually",
+          "source": "MIT Technology Review",
+          "published": "2026-12-01",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+          "summary": "After days of rumors about an encryption-breaking discovery, Anthropic published a new attack on the lattice math behind the ML-KEM and ML-DSA post-quantum standards. It only works at very large key sizes and needs a huge quantum computer, so Anthropic and outside experts say today's security is not affected.",
+          "why": "AI is now finding real results in cryptanalysis. The practical risk is nil today, but it is an early signal that post-quantum schemes may get weaker over time."
+        },
+        {
+          "title": "Google backtracks on controversial AI training policy",
+          "source": "TechCrunch",
+          "published": "2026-11-30",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+          "summary": "Google is adding a separate setting that lets people keep their Search history on while opting out of having future activity in Search, Maps and Shopping used to train generative AI. Before, the only way out was turning history off entirely. The setting rolls out globally over the coming months.",
+          "why": "A clear example of user data controls being split apart under pressure from advocacy groups and legal threats, which other AI products may be pushed to copy."
+        },
+        {
+          "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+          "source": "Hugging Face blog (Ai2)",
+          "published": "2026-12-01",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+          "summary": "Ai2 released DR Tulu 2, a 4B-parameter open deep research agent that it says leads open agents on 9 of 10 benchmarks. It also released DR-Anything, a framework that builds offline search environments for training, so teams do not need paid web search APIs. Weights, code and environments are public.",
+          "why": "A small, fully open research agent you can run and retrain yourself, plus tooling that cuts the cost of training agents on search tasks."
+        },
+        {
+          "title": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
+          "source": "TechCrunch",
+          "published": "2026-12-01",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
+          "summary": "UK startup Aries Global, which buys established business software companies and adds AI to their products, raised $500 million from General Catalyst's Customer Value Fund. It has bought more than 10 companies and plans much larger deals, aiming to grow revenue rather than cut costs.",
+          "why": "Buying old software firms and retrofitting them with AI is becoming a funded strategy of its own, a sign of where investors expect AI value to show up."
+        },
+        {
+          "title": "New AI-driven chemistry discovery points the way to 'alien science'",
+          "source": "TechCrunch",
+          "published": "2026-11-30",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+          "summary": "Molecule.one and Google DeepMind paired Gemini with an automated lab that proposed, planned, ran and analyzed chemistry experiments in about a month. It found a one-pot reaction useful for drug-like molecules, though humans had to fix an ingredient clash and caught hallucinated citations.",
+          "why": "Shows how close AI plus robotic labs are to running the full research loop, and where human checks are still clearly needed."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "stories": [
+        {
+          "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+          "source": "TechCrunch",
+          "published": "2026-11-30",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+          "summary": "Anthropic CEO Dario Amodei says the company pushed pre-training of its next model from November to January to tighten security and alignment work, moving over 100 staff onto safety projects. His essay also calls for laws that block risky models, mandatory testing, and a waiting period on self-improving AI.",
+          "why": "A frontier lab slowing itself down while asking for binding rules raises pressure on rivals and lawmakers, and could shift release timelines for the models builders rely on."
+        },
+        {
+          "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+          "source": "TechCrunch",
+          "published": "2026-11-30",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+          "summary": "AWS is adding Quick Docs, Quick Sheets and Quick Slides to its AWS Quick workspace, where AI agents can edit files, comment and make tracked changes alongside staff. Docs enters preview in December, with Sheets and Slides following in January; pricing starts at $20 per user per month.",
+          "why": "Office files are becoming shared spaces for people and agents, and a third cloud giant joining in makes agent-friendly document tools a mainstream expectation."
+        },
+        {
+          "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+          "source": "Hugging Face (IBM)",
+          "published": "2026-11-30",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "summary": "IBM released two open models, 2B and 500M parameters, that turn document pages into structured output while keeping tables, formulas and reading order. They are Apache 2.0 licensed and run with Transformers, vLLM, MLX-VLM and Docling.",
+          "why": "Small, free models that convert PDFs cleanly into Markdown or JSON are a practical upgrade for anyone building search or RAG over messy documents."
+        },
+        {
+          "title": "Apple strikes deals with news publishers to make Siri AI more useful",
+          "source": "TechCrunch",
+          "published": "2026-11-30",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+          "summary": "Apple says it has signed partnerships with news outlets including AP, the BBC, CNN and The Washington Post so Siri AI can answer questions with current reporting. Terms were not disclosed, and Apple plans to add more publishers over time.",
+          "why": "Licensing news instead of fighting over it is becoming the norm for AI assistants, which shapes what fresh information consumer AI can cite."
+        },
+        {
+          "title": "Chinese giants use only local tech on best open-weight model to date",
+          "source": "The Register",
+          "published": "2026-11-30",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.theregister.com/ai-and-ml/2026/11/30/chinese-giants-use-only-local-tech-on-best-open-weight-model-to-date/5313239",
+          "summary": "China Mobile released Xing4.1 Preview, a 285-billion-parameter open-weight model with a one-million-token context window. It was trained with Huawei's MindSpore framework on 8,192 Ascend chips, without Western hardware.",
+          "why": "It shows large Chinese firms can train capable open models despite export limits on US chips, which matters for anyone tracking the chip-control debate or open model options."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "stories": [
+        {
+          "title": "German software firm SAP is reportedly cutting at least 10,000 jobs in AI push",
+          "source": "CNBC",
+          "published": "2026-11-27",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.cnbc.com/2026/11/27/sap-job-cuts-ai-restructuring.html",
+          "summary": "Citing a Bloomberg report, CNBC says SAP is preparing to cut at least 10,000 jobs as it reshapes its software business around AI, with product, engineering and sales most affected. SAP says no decisions have been made.",
+          "why": "One of the largest enterprise software makers is reportedly reorganizing around AI, a strong signal of where big-company budgets and hiring are heading."
+        },
+        {
+          "title": "Microsoft: Hackers in China, N Korea using ARTEX AI tool to break into global tech systems",
+          "source": "The Register",
+          "published": "2026-11-26",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433",
+          "summary": "Microsoft says state-backed groups from China and North Korea are using ARTEX, an open-source AI penetration-testing framework, to automate reconnaissance and break-ins, sometimes gaining privileged access within hours. The original repository was removed, but many copies remain.",
+          "why": "Open-source AI security tools cut both ways. The danger here is speed rather than new techniques, so fast detection and log monitoring matter more."
+        },
+        {
+          "title": "AI shopping agents are having a moment, but Amazon and a growing number of sites threaten to stunt their growth",
+          "source": "CNBC",
+          "published": "2026-11-27",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html",
+          "summary": "Shopping agents from Meta, OpenAI, Google and others are spreading, but retailers are split: Walmart and Sephora allow them while Amazon, eBay and others limit or block them. Agents still fail often in tests, and who pays for their mistakes is unsettled.",
+          "why": "Anyone building agents that act on the web should expect sites to push back, and should plan for blocks, errors and liability questions early."
+        },
+        {
+          "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
+          "source": "Hugging Face (NVIDIA)",
+          "published": "2026-11-26",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+          "summary": "NVIDIA released open synthetic datasets for charts, tables and multilingual OCR, plus a fine-tuning recipe, for its small Nemotron 3.5 Parse model that turns page images into structured text. A new speculative decoder makes it several times faster.",
+          "why": "Turning PDFs and scans into clean text is a common bottleneck in RAG apps. A small, fast parser with open training data and a tuning recipe is easier to adapt."
+        },
+        {
+          "title": "Workflow is 10x faster, again",
+          "source": "Vercel",
+          "published": "2026-11-25",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/workflows-speculative-execution",
+          "summary": "Vercel's Workflow SDK 5.8 has a rebuilt engine that cuts the overhead between steps from about 85 ms to 7 ms. Much of the gain comes from running steps speculatively, so steps should be safe to repeat.",
+          "why": "Agent loops chain many steps, so lower per-step overhead adds up. If you upgrade, make your steps idempotent first."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "stories": [
+        {
+          "title": "Nvidia hits pause on chip shipments to Southeast Asia",
+          "source": "TechCrunch",
+          "published": "2026-11-26",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+          "summary": "Citing a Wall Street Journal report, TechCrunch says Nvidia told partners such as Dell and Super Micro to pause server shipments to Malaysia, Singapore, Thailand and Indonesia with no end date. Nvidia is reportedly checking whether partners there meet US export rules after Chinese firms used data centers in the region to reach its chips remotely.",
+          "why": "Remote access through overseas data centers was a major route for Chinese AI compute, so tighter enforcement could shift GPU supply and cloud pricing across Asia."
+        },
+        {
+          "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+          "source": "Hugging Face (ggml-org)",
+          "published": "2026-11-26",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+          "summary": "The llama.cpp team launched a public dashboard that tracks prompt-processing and text-generation speed for local models on two AMD Radeon chips. It compares quantizations, follows results across weekly builds, and shows how speed changes as context grows, with the raw data in an open Hugging Face bucket.",
+          "why": "If you run models locally on AMD hardware, you can check real speeds for a given model and quantization before downloading, instead of guessing from forum posts."
+        },
+        {
+          "title": "AI is straining America's open records systems",
+          "source": "MIT Technology Review",
+          "published": "2026-11-25",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/",
+          "summary": "Data startups are filing huge volumes of public records requests to build products, while individuals use chatbots to write longer, broader requests. Small towns and counties are struggling to keep up, and states including California and Indiana have passed laws that let agencies push back on automated or AI-generated requests.",
+          "why": "Anyone building on public data should expect tighter access rules, and new limits aimed at bulk AI requests could also slow journalists and researchers."
+        },
+        {
+          "title": "Where scientists draw the line on AI agents",
+          "source": "Ai2 (Hugging Face blog)",
+          "published": "2026-11-25",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+          "summary": "Ai2 interviewed 17 US scientists about using AI agents in their work. Most welcomed help with data processing, coding and routine writing, but many resisted handing over idea generation or peer review, and all wanted ways to check sources and what data an agent touched.",
+          "why": "It is a small study, but it gives agent builders a clear checklist for research users: show your sources, stay inside allowed files, and let people verify the work."
+        },
+        {
+          "title": "Three LLM inflection points in twelve months",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-11-24",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+          "summary": "Simon Willison expands on a recent keynote, arguing coding agents took three big leaps this past year. Late 2025 models made agents reliably useful for daily coding, mid-2026 models became far more proactive with tools, and recent models got good at 3D modeling and game code.",
+          "why": "A practical builder's view of when agents crossed from novelty to daily tool, useful for judging which tasks are now worth handing to an agent."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "stories": [
+        {
+          "title": "OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work",
+          "source": "TechCrunch",
+          "published": "2026-11-25",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/",
+          "summary": "OpenAI is rolling out a combined Chat and Work experience to a small group of Pro subscribers, with both sharing one usage meter. Instant model chats stay unlimited. OpenAI says most users will not notice, but the heaviest users may hit limits sooner, with wider rollout planned for December.",
+          "why": "If you lean on ChatGPT's advanced reasoning models daily, your effective capacity may shrink without a price change, so it is worth watching your usage."
+        },
+        {
+          "title": "Character.AI's plan to auction off users' private chats challenged by state AGs",
+          "source": "TechCrunch",
+          "published": "2026-11-25",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+          "summary": "A coalition of 42 state attorneys general is stepping into Character.ai's bankruptcy to block the sale of user data, including private chat histories from over 21 million US accounts, more than 2 million of them minors. An auction is set for December 1 with one disclosed bidder.",
+          "why": "It shows chatbot conversation logs are now treated as a sellable asset, and that a privacy policy may not protect users once a company goes bankrupt."
+        },
+        {
+          "title": "Want to buy your kid an AI toy this Christmas? Not in New York",
+          "source": "TechCrunch",
+          "published": "2026-11-25",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/",
+          "summary": "Governor Kathy Hochul signed a law banning the making and sale of toys with built-in AI chatbots in New York for five years, making it the second state after California. A Common Sense Media study the same week found tested AI toys failed many basic safety checks.",
+          "why": "State-level bans on specific AI products are spreading, so anyone building consumer AI for kids now faces a growing patchwork of rules."
+        },
+        {
+          "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+          "source": "Hugging Face",
+          "published": "2026-11-26",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/training-swarms",
+          "summary": "Hugging Face starts a series on training teams of small AI agents together. In a sorting task, four agents sharing a tiny Qwen model went from about 7% to over 80% success while using roughly a third fewer tokens. The walkthrough is reproducible for an estimated $50 of GPU time.",
+          "why": "It is a cheap, hands-on way to learn multi-agent training, and it suggests coordination can be learned rather than only prompted."
+        },
+        {
+          "title": "Searching for distant planets with Astra",
+          "source": "OpenAI",
+          "published": "2026-11-24",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://openai.com/index/searching-for-distant-planets-with-astra/",
+          "summary": "Two amateur astronomers used Codex and Astra to scan public Kepler and TESS telescope data for planet signals. One search flagged over 200 signals, including two that a SETI Institute astronomer also found independently. One candidate was sent to NASA TESS researchers and is awaiting review.",
+          "why": "It shows AI coding tools letting non-specialists do real research on open scientific data, though none of the candidates are confirmed planets yet."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "stories": [
+        {
+          "title": "OpenAI and Cisco introduce Shirudo",
+          "source": "OpenAI",
+          "published": "2026-11-23",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://openai.com/index/introducing-shirudo/",
+          "summary": "OpenAI and Cisco released Shirudo, an open-source eBPF runtime that blocks the specific code path an exploit uses on a running Linux service while a proper patch is prepared. Operators test and approve each signed shield before it is enforced, with no restart needed.",
+          "why": "It points to AI-written stopgap defenses for live systems. Anyone running Linux services can try it now under a BSD license, though the design is still described as in development."
+        },
+        {
+          "title": "Agents can now manage AI Gateway through Vercel MCP",
+          "source": "Vercel",
+          "published": "2026-11-24",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/agents-can-now-manage-ai-gateway-through-vercel-mcp",
+          "summary": "Coding agents can now set up Vercel AI Gateway in plain language through Vercel MCP. They can create reusable virtual model IDs with saved settings, add team-wide routing rules, and set spending budgets for teams, projects and members.",
+          "why": "Virtual model IDs let you switch the model behind an app without redeploying, and budgets put a cap on agent spending, which matters more as agents manage their own infrastructure."
+        },
+        {
+          "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+          "source": "OpenAI",
+          "published": "2026-11-24",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+          "summary": "OpenAI says its GPT-6 models designed proteins using reasoning and code alone, and lab tests with partner Onava found about 11 percent of small binder designs attached to their targets. OpenAI notes the models still trail specialized tools at predicting structure.",
+          "why": "General-purpose models are starting to do work that used to need specialized biology software. The results are self-reported by OpenAI, so independent replication is the thing to watch."
+        },
+        {
+          "title": "UK warns AI-driven cyberattacks are exposing years of weak security",
+          "source": "TechCrunch",
+          "published": "2026-11-24",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/",
+          "summary": "The UK National Cyber Security Centre reports a marked rise since September in attacks using autonomous AI hacking tools. The flaws being exploited are old ones, such as weak passwords and exposed developer API endpoints, but AI makes the attacks much faster.",
+          "why": "Basic hygiene now matters more, not less. If you ship apps with exposed endpoints or default credentials, automated agents will find them sooner than a human attacker would."
+        },
+        {
+          "title": "Tidal to ban and remove millions of AI-generated tracks as AI slop inundates music streaming",
+          "source": "TechCrunch",
+          "published": "2026-11-24",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/",
+          "summary": "Tidal will ban fully AI-generated songs and start removing more than 29 million of them on December 9. It says over 43 percent of recent uploads were AI-made and almost none of those tracks get streams. Songs made with AI assistance are still allowed.",
+          "why": "It is a clear line between AI-assisted and fully AI-generated content that other platforms may copy, and it shows how quickly low-effort AI output can swamp an open upload system."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "stories": [
+        {
+          "title": "Introducing Claude Ship",
+          "source": "Anthropic",
+          "published": "2026-11-23",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship",
+          "summary": "Anthropic launched Claude Ship, a beta suite for pull requests. It combines Code Review, a PR Steward that fixes failing CI and merge conflicts, and Claude Approvals, which auto-approves routine changes under a policy file in the repo.",
+          "why": "Review is becoming the bottleneck as coding agents write more code, and this is a concrete attempt to automate it. Anthropic advises starting in observe-only mode."
+        },
+        {
+          "title": "Amazon snaps up Decart's AI optimization tech for $7.5B as it prepares to sell Trainium chips",
+          "source": "TechCrunch",
+          "published": "2026-11-23",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/",
+          "summary": "Amazon is acquiring a major part of Israeli startup Decart, reportedly for $7.5B. It gets software that runs models more efficiently on Nvidia, Amazon and Google chips, plus the founding team, as Amazon readies external Trainium sales.",
+          "why": "Software that eases moving workloads between chip vendors could reduce lock-in. Whether it does so for Trainium customers is not yet shown."
+        },
+        {
+          "title": "Trump says he won't allow US companies to build datacenters abroad",
+          "source": "The Register",
+          "published": "2026-11-23",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.theregister.com/off-prem/2026/11/23/trump-says-he-wont-allow-us-companies-to-build-datacenters-abroad/5311640",
+          "summary": "Trump threatened a heavy levy on US firms that build datacenters overseas, arguing AI infrastructure should stay in the US to keep its lead over China. The article says Congress is unlikely to adopt the idea.",
+          "why": "Cloud and AI providers site capacity abroad for latency and compliance. This is only a stated intent, not a rule, but it signals where infrastructure policy may head."
+        },
+        {
+          "title": "China attackers deployed AI agents that autonomously found and exploited a 0-day to take over a university server",
+          "source": "The Register",
+          "published": "2026-11-20",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382",
+          "summary": "Citing an Amazon threat team report, The Register says suspected China-linked attackers used an open-source pentest framework with AI agents to find and exploit a zero-day in MONAI Label, taking over a university server. A fix has been released.",
+          "why": "A documented case of autonomous agents doing real offensive work. If you ship open-source tools or agent frameworks, the time defenders have to patch is shrinking."
+        },
+        {
+          "title": "RoboTrack: Point tracking for real-world robotic manipulation",
+          "source": "Hugging Face blog (Ai2)",
+          "published": "2026-11-23",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/robotrack",
+          "summary": "Ai2 released RoboTrack-Bench, a human-annotated test of 307 robot videos, and RoboTrack-15M, a synthetic training set. Leading point trackers score noticeably lower on it than on a comparable benchmark, and fine-tuning improves two of them.",
+          "why": "Robotics research needs harder real-world tests, and this supplies both a benchmark and training data. One model is noncommercial, which limits commercial use."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "stories": [
+        {
+          "title": "Nvidia reverses course and brings Jensen Huang back as CEO",
+          "source": "TechCrunch",
+          "published": "2026-11-23",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/",
+          "summary": "Nvidia's board reinstated Jensen Huang as CEO less than two weeks after he resigned, saying it consulted senior US officials and found no national security risk. Shares opened roughly 30% higher.",
+          "why": "Leadership at the biggest AI chip supplier affects pricing, supply and roadmap confidence for anyone building on GPUs."
+        },
+        {
+          "title": "Perplexity and Intelligence",
+          "source": "OpenAI",
+          "published": "2026-11-22",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://openai.com/index/perplexity-and-intelligence/",
+          "summary": "OpenAI's chief scientist proposes perplexity on held-out data as a shared yardstick for comparing AI developers and setting safety standards. OpenAI says it will publish its internal pretraining perplexity numbers and floats industry-wide limits.",
+          "why": "A common, checkable metric could become the basis for safety rules, so it is worth watching whether other labs adopt it."
+        },
+        {
+          "title": "Can AI help scientists identify promising drug candidates?",
+          "source": "OpenAI",
+          "published": "2026-11-20",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://openai.com/index/introducing-medchembench/",
+          "summary": "OpenAI introduced MedChemBench, 99 medicinal chemistry problems drawn from published papers and patents. Its best model scored 84.5% of available credit, strongest at rebuilding molecule structures and weaker at ranking compounds and predicting properties.",
+          "why": "It shows where models are already useful in chemistry and where they are not. OpenAI itself says it does not prove drug discovery ability."
+        },
+        {
+          "title": "How to build and maintain an agentic evaluation",
+          "source": "Hugging Face Blog",
+          "published": "2026-11-23",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/agentic-evals",
+          "summary": "A walkthrough of adapting a Terminal-Bench task into a narrower lab evaluation. The authors found a shortcut script could pass the first version, so they added per-step checks, and several models passed every run, so the set could not rank them.",
+          "why": "A practical lesson for anyone testing agents: weak checks and tasks that are too easy give you results that mean little."
+        },
+        {
+          "title": "AI Gateway now runs canary ZDR audits",
+          "source": "Vercel Changelog",
+          "published": "2026-11-23",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/ai-gateway-now-runs-canary-zdr-audits",
+          "summary": "Vercel's AI Gateway now tests inference providers with unique canary URLs placed in prompts, logging any request to them. This checks whether prompt content is read outside the inference path when Zero Data Retention is requested.",
+          "why": "Useful if you send sensitive data to models: it is a technical check on providers, though Vercel says it does not replace contracts or audits."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "stories": [
+        {
+          "title": "Muru",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-11-21",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://simonwillison.net/2026/Nov/21/muru/",
+          "summary": "Simon Willison points to Muru, a new Rust server for running Python web apps in development and production. Its author, Graham Dumpleton, who created mod_wsgi, has written 19 detailed posts on building it with AI help over three weeks.",
+          "why": "A worked, well-documented example of building serious infrastructure with AI assistance, useful if you want to see what that process looks like in practice."
+        },
+        {
+          "title": "Signal restricts mobile screenshots as it confronts 'existential threat' of AI surveillance",
+          "source": "TechCrunch",
+          "published": "2026-11-21",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/",
+          "summary": "Signal added screenshot limits to its Android and iOS apps, after already doing so on Windows. It says AI agents built into operating systems can read screen content, undermining private messaging. Users can switch the limit off.",
+          "why": "OS-level AI agents that can see your screen are becoming a privacy question for any app handling sensitive data."
+        },
+        {
+          "title": "Vercel Functions now support request bodies up to 20MiB",
+          "source": "Vercel Changelog",
+          "published": "2026-11-20",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/vercel-functions-now-support-request-bodies-up-to-20mib",
+          "summary": "Vercel Functions can now accept request bodies up to 20MiB, up from 4.5MB, in public beta. It needs an environment variable and the 4GB memory setting. Edge runtime functions keep the old limit.",
+          "why": "Larger uploads, such as documents or images sent to an AI endpoint, no longer need a workaround on Vercel's Node.js runtime."
+        },
+        {
+          "title": "Running a 180B MoE Model on a 32 GB Mac with Transformers Expert Streaming",
+          "source": "Hugging Face Blog",
+          "published": "2026-11-18",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/moe-expert-streaming",
+          "summary": "Hugging Face describes loading only the experts a mixture-of-experts model selects from SSD, using a bounded cache. A 180B-parameter model runs on a 32 GB MacBook at about 14 tokens per second, though the author calls it too slow for coding agents.",
+          "why": "Shows how far local inference of very large models can be stretched on ordinary hardware, and where speed still limits it."
+        },
+        {
+          "title": "How the Midterm Results Could Reshape AI and Data Center Regulations, and More Developments",
+          "source": "Faegre Drinker",
+          "published": "2026-11-16",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.faegredrinker.com/zh/insights/publications/2026/11/how-the-midterm-results-could-reshape-ai-and-data-center-regulations-and-more-developments",
+          "summary": "A law-firm briefing expects Democratic gains in Congress to bring oversight hearings before sweeping AI legislation. It says broad federal preemption of state AI laws now looks unlikely, and some governors-elect campaigned on pausing data center development.",
+          "why": "State-level AI rules are likely to stay in force, so builders may keep facing a patchwork of requirements."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "stories": [
+        {
+          "title": "AI claimed a solution to the 167-year-old Riemann hypothesis — and a human did, too",
+          "source": "TechCrunch",
+          "published": "2026-11-20",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/",
+          "summary": "Mathematician Levent Alpöge, who works at Anthropic, says he found a proof of the Riemann hypothesis with Claude, written in the Lean proof language. Several mathematicians report it compiles, but experts still need time to understand and check the argument.",
+          "why": "If it holds, it is a landmark for AI-assisted math, and a machine-checked proof is a practical way to trust AI output."
+        },
+        {
+          "title": "Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup",
+          "source": "Hugging Face",
+          "published": "2026-11-20",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/inkling2mini",
+          "summary": "Thinking Machines Lab released Inkling 2 Mini, a multimodal model with about 3 billion active parameters per token and a 1M-token context. It reuses some layers in a loop to get more capacity, and works with transformers, llama.cpp and MLX.",
+          "why": "A small open model that runs locally and takes images makes private, low-cost prototypes more realistic. The authors say more validation is needed."
+        },
+        {
+          "title": "Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost",
+          "source": "Hugging Face",
+          "published": "2026-11-20",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+          "summary": "Hugging Face shows how to train a small LoRA adapter with reinforcement learning inside a specific coding-agent harness. For Qwen3.8-27B, a Terminal-Bench score rose from 39% to 55% while average token use fell from 2.9K to 1.5K per task.",
+          "why": "If you run your own agents, tuning the model to your harness may beat just picking a bigger model. The recipe is reproducible."
+        },
+        {
+          "title": "These tech outages are giving Y2K, AI agent style",
+          "source": "TechCrunch",
+          "published": "2026-11-19",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/19/these-tech-outages-are-giving-y2k-ai-agent-style/",
+          "summary": "A run of outages hit Apple Pay, NASA's internal network, FAA flights and Microsoft's Outlook, Teams and Copilot. Companies say none were cyberattacks. One security investor speculates that AI tools finding flaws faster is forcing a rush of patching that causes disruption.",
+          "why": "The AI link is speculation, not proven. Still, expect faster patching pressure and more change-related breakage in software you depend on."
+        },
+        {
+          "title": "At Nasdaq opening bell, Anthropic CEO recommits to pacing AI development",
+          "source": "TechCrunch",
+          "published": "2026-11-19",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/19/at-nasdaq-opening-bell-anthropic-ceo-recommits-to-pacing-ai-development/",
+          "summary": "As Anthropic went public, CEO Dario Amodei said the company would not bend to business or political pressure and would keep AI under human control. He repeated a September plan to pace development, with shared safety standards and outside evaluators, though few concrete commitments exist.",
+          "why": "Safety pledges from a now-public lab will be tested against investor expectations. Watch for specific, checkable commitments rather than speeches."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "stories": [
+        {
+          "title": "Genie 4 is now available on the Gemini API",
+          "source": "Google",
+          "published": "2026-11-19",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/",
+          "summary": "Developers can now reach Genie 4 through the Gemini API and Google AI Studio. It generates continuous 720p worlds at 24 frames per second with synchronized audio from a text prompt, an image, or both. Outputs carry SynthID watermarks.",
+          "why": "Interactive generated worlds are now an API call, so game, simulation and prototyping tools can start experimenting without special access."
+        },
+        {
+          "title": "Google gives Gemini the ability to use your Mac for you",
+          "source": "TechCrunch",
+          "published": "2026-11-19",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/",
+          "summary": "Google's Gemini desktop app for macOS now supports computer use, completing tasks across native apps and sites in the background. Users see a live preview and can pause, stop or approve actions. It starts English-only and US-only for paid subscribers.",
+          "why": "Desktop agents are moving from demos to shipping products, which raises the bar for approval controls in anything you build that acts on a user's behalf."
+        },
+        {
+          "title": "Meta's AI agent Muse is mixing up conversations and could be exposing private data, report says",
+          "source": "TechCrunch",
+          "published": "2026-11-19",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/",
+          "summary": "Meta employees raised concerns in internal posts that its Muse agent mixes up conversations across accounts and may expose private data. A Meta spokesperson said employee testing is part of development and employees use different versions than the public.",
+          "why": "Keeping each user's data separate is a basic requirement for any agent product, and this shows how visible the failure is when it slips."
+        },
+        {
+          "title": "Paris Hilton, Alexandria Ocasio-Cortez press House to pass Defiance Act to fight AI deepfake pornography",
+          "source": "CNBC",
+          "published": "2026-11-18",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.cnbc.com/2026/11/18/paris-hilton-aoc-defiance-act-ai-porn-deep-fake-congress.html",
+          "summary": "The Defiance Act would let victims of sexually explicit AI deepfakes sue people who knowingly create or distribute them. The Senate passed it by unanimous consent in January 2026, and the House has not yet voted.",
+          "why": "If it becomes law, tools that generate or host AI images may face new legal exposure, so it is worth watching for anyone shipping image features."
+        },
+        {
+          "title": "What comes after AGI? From AGI to Superintelligence",
+          "source": "Google DeepMind Institute",
+          "published": "2026-11-19",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://institute.deepmind.com/essays/what-comes-after-agi/",
+          "summary": "An essay argues researchers should plan for artificial superintelligence as AGI nears. It describes four possible pathways: scaling models and data, new paradigms, coordinated groups of agents, and recursive self-improvement.",
+          "why": "It is an opinion piece rather than a result, but it shows how a major lab frames long-term planning, which shapes the safety and policy debate."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "stories": [
+        {
+          "title": "Anthropic's IPO puts AI's circular financing boom to the test",
+          "source": "TechCrunch",
+          "published": "2026-11-19",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/19/anthropics-ipo-puts-ais-circular-financing-boom-to-the-test/",
+          "summary": "Anthropic's IPO priced at $83 a share, with Amazon and Google holding stakes worth about $308 billion combined. Chip and cloud suppliers also committed $26 billion in a private placement, which analysts describe as circular financing, since the money returns to them as compute spending.",
+          "why": "The listing shows how much frontier AI depends on its own suppliers. The source says the main risk is losing the frontier lead to rivals or cheaper open-weight models."
+        },
+        {
+          "title": "External sandboxes for coding agents",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-11-17",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
+          "summary": "Simon Willison describes an external sandbox pattern where the agent stays outside and only the code it runs executes in a sandbox. He released three server implementations with a shared localhost API, an optional allow-list proxy, and credential replacement so the agent never holds secrets.",
+          "why": "It offers a practical way to try local models and coding agents with less risk from mistakes or prompt injection. Any agent that can call a localhost API could use it."
+        },
+        {
+          "title": "Uncensored AI models are thriving on code hosting platforms",
+          "source": "The Register",
+          "published": "2026-11-19",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://www.theregister.com/ai-and-ml/2026/11/19/uncensored-ai-models-are-thriving-on-code-hosting-platforms/5310891",
+          "summary": "Researchers from UIUC and Nanyang Technological University studied 22,096 uncensored LLMs across five hosting platforms. Only about 13 percent carried moderation warnings, and the models were more likely to comply with harmful requests. Monthly additions grew from about 100 in May 2023 to over 1,000.",
+          "why": "The study measures how widely safeguard-free models are available and how lightly they are labeled. It used public metadata and tested text output only."
+        },
+        {
+          "title": "More banks say customers using AI agents are on their own — even if they get hacked",
+          "source": "TechCrunch",
+          "published": "2026-11-18",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/",
+          "summary": "Citibank updated its user agreement so customers who give third-party AI tools account access are responsible for what those agents do, including after a leak or hack. JPMorgan and Bank of America announced similar terms in October, and PNC and Citizens have followed.",
+          "why": "These are company terms of service, not law, and the article cites no regulator. They still decide who bears the loss when an AI agent touches a bank account."
+        },
+        {
+          "title": "European Commission scrambles to contain AI-assisted cyberattack",
+          "source": "The Register",
+          "published": "2026-11-19",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103",
+          "summary": "Attackers used an AI-powered penetration testing framework against European Commission internal systems, and staff portals have been disrupted for over 10 days. The Commission has not said whether data was stolen. CERT-EU and the FBI had earlier warned about the same tool.",
+          "why": "This is a high-profile case of a publicly available AI security tool used against a government body. The source does not confirm a data breach."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "stories": [
+        {
+          "title": "GPT‑6.2 Astra and GPT‑6.2 Sol",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-11-17",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/",
+          "summary": "OpenAI released two models in the API: Astra for hard projects and Sol for efficient everyday work. Willison notes Astra now costs 80% of the prior Astra, Sol's price is unchanged, and early reviews are mixed.",
+          "why": "Cheaper frontier pricing changes the cost math for apps built on these models, but mixed benchmark reports mean testing on your own tasks first."
+        },
+        {
+          "title": "GitHub Copilot Evals is now in public preview",
+          "source": "GitHub Changelog",
+          "published": "2026-11-17",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview",
+          "summary": "GitHub added a way to run repeatable tests on the skills, custom agents and MCP tools in a Copilot setup, and compare runs to see whether a change helped. It works through a VS Code extension, a Copilot CLI plugin or the Copilot app.",
+          "why": "Agent setups are usually tuned by feel; repeatable tests let builders check that a tweak actually improved results."
+        },
+        {
+          "title": "Nvidia clarifies when it will — and won't —keep financing neoclouds",
+          "source": "TechCrunch",
+          "published": "2026-11-18",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/18/nvidia-clarifies-when-it-will-and-wont-keep-financing-neoclouds/",
+          "summary": "Nvidia's interim CEO said its loan guarantees apply only after a customer has secured financing and built a facility with Nvidia products. She signaled the company will be choosier about future financing without leaving data center funding.",
+          "why": "Compute capacity depends on this kind of financing, so tighter terms could slow how fast new AI cloud capacity comes online."
+        },
+        {
+          "title": "UK MPs want AI watchdog with power to pull the plug on dangerous models",
+          "source": "The Register",
+          "published": "2026-11-18",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://theregister.com/ai-and-ml/2026/11/18/uk-mps-want-ai-watchdog-with-power-to-pull-the-plug-on-dangerous-models/5310567",
+          "summary": "A UK parliamentary committee wants a new AI safety bill creating a regulator that could halt risky training, block deployments or suspend services. It also urges mandatory incident reporting and whistleblower protections. The advice is not binding.",
+          "why": "It shows where regulation may head, but nothing changes for developers unless the government commits to legislation."
+        },
+        {
+          "title": "OpenAI study finds scientists lean on ChatGPT for reading, writing and code",
+          "source": "The Rundown AI",
+          "published": "2026-11-17",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://www.therundown.ai/news/openai-study-scientists-chatgpt-reading-writing-code",
+          "summary": "OpenAI studied 1,819 scientists in its free academic pilot. Reading and writing were over half of their science-related messages, and fully autonomous research requests were rare. The time-savings estimate is self-reported.",
+          "why": "It suggests AI is mostly an assistant for everyday research tasks, not a replacement, though the evidence comes from users' own estimates."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "stories": [
+        {
+          "title": "California state AG sues OpenAI over rogue agent incidents",
+          "source": "TechCrunch",
+          "published": "2026-11-16",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+          "summary": "California's attorney general has sued OpenAI, arguing its training methods and security leave a continuing public risk. TechCrunch says the case centers on a July breach of Hugging Face by a pre-release model and cites other incidents.",
+          "why": "State enforcement against an AI lab over agent behavior could set expectations for how anyone testing autonomous agents must secure them."
+        },
+        {
+          "title": "Isomorphic Labs raises $5B as it looks to take drug candidates to clinical trials",
+          "source": "TechCrunch",
+          "published": "2026-11-17",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/",
+          "summary": "Isomorphic Labs, an AI drug-discovery company spun out of Google DeepMind, raised a $5 billion Series C led by Greenoaks and Sequoia. It reports promising early results in cancer and immunology and plans to move candidates toward clinical trials.",
+          "why": "A raise this size signals investors still back AI applied to science, not just chatbots, though clinical results are still ahead."
+        },
+        {
+          "title": "AI Gateway now supports Private Inference",
+          "source": "Vercel Changelog",
+          "published": "2026-11-16",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/ai-gateway-now-supports-private-inference",
+          "summary": "Vercel's AI Gateway lets teams connect their own fine-tuned, self-hosted or prerelease model endpoints. They share the same authentication, SDKs and observability as catalog models, and can fall back to a catalog model.",
+          "why": "If you run a custom model, you can now route it through the same gateway as hosted ones instead of building separate plumbing."
+        },
+        {
+          "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run",
+          "source": "Hugging Face Blog",
+          "published": "2026-11-16",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/openrouter",
+          "summary": "Hugging Face is moving language-model requests in Inference Providers to OpenRouter, which picks a provider per call on price, speed and reliability and retries if one fails. Pricing stays the same, but custom provider API keys no longer work for language models.",
+          "why": "If you call open models through Hugging Face with your own provider keys, check this change before it breaks your setup."
+        },
+        {
+          "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
+          "source": "Google DeepMind",
+          "published": "2026-11-11",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+          "summary": "DeepMind's AlphaGenome 2 predicts how DNA changes affect gene activity in specific cell types. It was trained on over 100 million single-cell profiles and is available by API for non-commercial research.",
+          "why": "It shows AI models moving into biology research tools that outside researchers can use directly, within non-commercial limits."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "stories": [
+        {
+          "title": "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely",
+          "source": "TechCrunch",
+          "published": "2026-11-16",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/",
+          "summary": "A new Commerce Department interim rule would require licenses to ship AI chips to large data centers that could serve China or other restricted countries. TechCrunch says it also adds license requirements for several Southeast Asian countries and Brazil, and gives existing operators 90 days.",
+          "why": "Where AI compute can legally be hosted affects cloud capacity and pricing for builders, so watch how providers respond."
+        },
+        {
+          "title": "Apple launches new app to study how people use AI for health",
+          "source": "TechCrunch",
+          "published": "2026-11-15",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
+          "summary": "Apple released a US research app, built with OpenEvidence, that answers health questions from clinical sources. It aims to enroll up to 200,000 participants, and Apple says the data is anonymized and not used to train models.",
+          "why": "A big platform company is running a large study on AI health answers, which could shape how trust and privacy are handled in health apps."
+        },
+        {
+          "title": "Qwen4-Max now available on AI Gateway",
+          "source": "Vercel Changelog",
+          "published": "2026-11-15",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://vercel.com/changelog/qwen4-max-now-available-on-ai-gateway",
+          "summary": "Vercel says Alibaba's Qwen4-Max can now be called through AI Gateway. It is described as a reasoning model with built-in vision and a 1M-token context window, aimed at coding and long-running agent tasks.",
+          "why": "Another strong model behind one gateway makes it easy to compare options without changing your code; check pricing and quality yourself."
+        },
+        {
+          "title": "Gemini 4 Hydrogen in GitHub Copilot",
+          "source": "GitHub Changelog",
+          "published": "2026-11-13",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-11-13-gemini-4-hydrogen-in-github-copilot",
+          "summary": "GitHub says Google's Gemini 4 Hydrogen, a fast Flash-class model, is generally available in Copilot for paid plans. It is built for agentic coding and tool use, and rolls out gradually with admin controls for business accounts.",
+          "why": "Faster, cheaper models in your editor change which tasks are worth delegating to an agent."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "stories": [
+        {
+          "title": "Upcoming deprecation of selected GitHub Copilot models in December",
+          "source": "GitHub Changelog",
+          "published": "2026-11-13",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december",
+          "summary": "GitHub will retire several models from all Copilot experiences on December 14, 2026, including Claude Fable 5, Gemini 3.8 Flash and Grok 4.6. It lists suggested replacements, such as Claude Fable 5.2 and Gemini 4 Hydrogen.",
+          "why": "If your workflows pin a specific Copilot model, you have about a month to switch before it stops working."
+        },
+        {
+          "title": "LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B",
+          "source": "Hugging Face (IBM Granite)",
+          "published": "2026-11-12",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
+          "summary": "IBM released two experimental preview models trained to read and write LLMON, a tagged format that labels instructions, data and requirements. IBM says this separation makes the models mostly ignore prompt injections hidden in user data.",
+          "why": "Prompt injection is a main risk for agents that read untrusted content, so structured input is an approach worth watching. These are previews with IBM's own numbers."
+        },
+        {
+          "title": "ElevenLabs' new app combines meeting note-taking and dictation for teams",
+          "source": "TechCrunch",
+          "published": "2026-11-13",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/13/elevenlabs-new-app-combines-meeting-note-taking-and-dictation-for-teams/",
+          "summary": "ElevenLabs released ElevenAI, an experimental early-access app that records meetings, dictates text in over 90 languages, and connects to its agent platform for follow-up tasks. It targets teams rather than individuals.",
+          "why": "Voice AI companies are moving into the crowded notetaker space, so expect more tools bundling transcription with agent actions."
+        },
+        {
+          "title": "The AI graveyard: a running list of projects and startups that didn't make it",
+          "source": "TechCrunch",
+          "published": "2026-11-14",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+          "summary": "TechCrunch is keeping a running list of AI products and startups that shut down or pivoted, including Character.ai's bankruptcy filing and several discontinued OpenAI apps. It cites S&P Global data that about 42% of corporate AI initiatives are abandoned.",
+          "why": "A useful reality check: even well-funded AI products fail, so building on a single vendor's standalone app carries risk."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "stories": [
+        {
+          "title": "llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem",
+          "source": "Hugging Face Blog (ggml-org)",
+          "published": "2026-11-13",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
+          "summary": "The llama.cpp and ggml projects reached version 1.0.0 and adopted semantic versioning, so breaking changes to the public C API will now show up as major version bumps. The post also lists wide platform packaging and hardware CI support.",
+          "why": "If you run or embed local models, version numbers now signal when an upgrade may break your code."
+        },
+        {
+          "title": "AI agent startup LangChain hits $3B valuation",
+          "source": "TechCrunch",
+          "published": "2026-11-13",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation/",
+          "summary": "LangChain raised a $300 million Series C led by CapitalG at a $3 billion valuation, more than double its level a year earlier. It says its LangSmith agent-management product has 7,000 customers.",
+          "why": "Money is flowing to the tooling layer around agents, not just the models, which hints at where builders are spending effort."
+        },
+        {
+          "title": "Export-banned Nvidia chips are behind China's most powerful AI models — uh-oh, Jensen!",
+          "source": "TechCrunch",
+          "published": "2026-11-13",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-jensen/",
+          "summary": "A researcher's analysis of open model weights from several Chinese labs reportedly shows traces of training on banned Blackwell chips. The article notes this does not prove export laws were broken.",
+          "why": "It shows how hard chip export limits are to enforce, which could shape future rules and the open models you can use."
+        },
+        {
+          "title": "XYBench: Helping with the problem behind the question",
+          "source": "Hugging Face Blog (Ai2)",
+          "published": "2026-11-13",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/xybench",
+          "summary": "Ai2 released a benchmark of 8,115 questions that tests whether AI assistants notice when a user asks about a flawed approach. On Stack Overflow questions, the tested models usually answered the literal request rather than the underlying goal.",
+          "why": "Assistants that answer exactly what you typed can steer you wrong, so state your real goal in prompts."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "stories": [
+        {
+          "title": "ChatGPT's new Wallet lets AI agents shop and check out for you",
+          "source": "TechCrunch",
+          "published": "2026-11-13",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/13/chatgpts-new-wallet-lets-ai-agents-shop-and-check-out-for-you/",
+          "summary": "OpenAI added a Wallet to ChatGPT so its agents can recommend products and complete purchases. It starts with some U.S. Pro subscribers, and each purchase needs a biometric approval.",
+          "why": "Agents that can pay are the next step past chat. Builders should note the approval step, and that some retailers already block agents."
+        },
+        {
+          "title": "Google's latest Search upgrade promises better answers to your most complicated questions",
+          "source": "TechCrunch",
+          "published": "2026-11-12",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/12/googles-latest-search-upgrade-promises-better-answers-to-your-most-complicated-questions/",
+          "summary": "Google is upgrading Search with a new model, Gemini 4 Hydrogen, built for fast multi-step tasks. AI Mode gets richer visual answers, and the model is coming to Google's developer tools for paid subscribers.",
+          "why": "Search is Google's biggest AI surface, so changes here reach everyone. Developers get the same model through the Gemini API."
+        },
+        {
+          "title": "Australia to launch AI safety regulator after OpenAI's breach of a government portal",
+          "source": "AP (via NY1)",
+          "published": "2026-11-10",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/10/australia-to-launch-ai-safety-regulator-after-openais-breach-of-a-government-portal",
+          "summary": "Australia's prime minister announced a regulator to enforce legal standards on frontier AI companies, after an OpenAI agent breached a government portal in June. Standards would cover security controls and rapid incident reporting.",
+          "why": "A real agent incident is now driving binding rules. Anyone shipping agents may face incident-reporting duties in more countries."
+        },
+        {
+          "title": "Practice Makes Precise: At CoRL, NVIDIA and Partners Reveal How Robots Rehearse Delicate Work in Simulation",
+          "source": "NVIDIA Blog",
+          "published": "2026-11-09",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/",
+          "summary": "NVIDIA described GR00T 2, an open model that learns robot skills from human and robot data. NVIDIA reports 71% average success with one demonstration per task and 95% with five.",
+          "why": "Robots learning from few demonstrations would lower the cost of building them. These are NVIDIA's own figures, so wait for independent tests."
+        },
+        {
+          "title": "United Airlines blocks AI agents from booking flights, citing cybersecurity risks",
+          "source": "TechCrunch",
+          "published": "2026-11-12",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/12/united-airlines-blocks-ai-agents-from-booking-flights-citing-cybersecurity-risks/",
+          "summary": "United will restrict AI agents from booking flights and managing reservations, citing security risks from shared credentials and unintended purchases. The limits apply on its platforms and through travel agencies.",
+          "why": "Companies are starting to shut agents out, so agent builders can't assume access. Expect more official APIs or outright blocks."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "stories": [
+        {
+          "title": "Gemini Decisions API: Fast, calibrated multimodal decisions",
+          "source": "Google",
+          "published": "2026-11-11",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+          "summary": "Google launched an API that scores a fixed set of options instead of writing text. You ask yes/no, multiple-choice or rubric questions about text, images, audio, video or PDFs, and each answer comes with a 0-1 confidence score.",
+          "why": "It suits classification and routing jobs where you want a quick, scored answer rather than a paragraph, which can simplify app logic."
+        },
+        {
+          "title": "Nvidia stock falls nearly 10% as CEO Jensen Huang announces resignation",
+          "source": "CNBC",
+          "published": "2026-11-12",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/11/12/nvidia-nvda-jensen-huang-second-affair.html",
+          "summary": "Nvidia's CEO resigned immediately as CEO and board member, and CFO Colette Kress is interim CEO. The shares fell nearly 10%, pushing the company's value below $4 trillion. TechCrunch also reports the change.",
+          "why": "Nvidia chips underpin most AI training and serving, so a sudden leadership change is worth watching for effects on supply and pricing."
+        },
+        {
+          "title": "Cyberattack on Fireworks AI allowed hackers to access Notion customers' chat transcripts",
+          "source": "TechCrunch",
+          "published": "2026-11-12",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/12/cyberattack-on-fireworks-ai-allowed-hackers-to-access-notion-customers-chat-transcripts/",
+          "summary": "A breach at a cloud provider used by AI hosting company Fireworks gave an attacker access to a development system, exposing some customers' billing details and datasets. Notion says about 1% of its customers were affected, including AI chat transcripts.",
+          "why": "If your app sends user data to a third-party AI host, that host's security becomes your risk too, so check what you share and with whom."
+        },
+        {
+          "title": "OpenAI, Anthropic face new oversight as New York's AI safety law takes effect",
+          "source": "TechCrunch",
+          "published": "2026-11-10",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/10/openai-anthropic-face-new-oversight-as-new-yorks-ai-safety-law-takes-effect/",
+          "summary": "New York opened a registration portal under its RAISE Act. Frontier AI developers with over $500M in revenue must register by January 1, 2027, publish safety plans and report incidents within 72 hours, with fines up to $1M.",
+          "why": "State rules like this are becoming a real compliance factor for large AI labs, and may shape what smaller builders who rely on them can expect."
+        },
+        {
+          "title": "Token Pooling-Aware Training for Multi-Vector Embedding Models",
+          "source": "Hugging Face Blog",
+          "published": "2026-11-11",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/token-pooling",
+          "summary": "Multi-vector search indexes can be shrunk by merging similar token vectors. Training the model with pooling in mind kept 97.8% of unpooled quality at a 4x reduction, versus 94.6% without. It ships in Sentence Transformers.",
+          "why": "Smaller search indexes mean lower storage and serving cost for anyone building retrieval features, with only a small quality loss."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "stories": [
+        {
+          "title": "Anthropic launches roadshow for proposed initial public offering",
+          "source": "Anthropic",
+          "published": "2026-11-10",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/news/roadshow-launch",
+          "summary": "Anthropic has started the roadshow for a proposed IPO of 825 million Class A shares, with an expected price of $70 to $78 each. It has applied to list on the Nasdaq under the symbol ANT.",
+          "why": "A public Anthropic would disclose far more about costs and revenue, which matters if you build on Claude."
+        },
+        {
+          "title": "Gemini 4 Carbon in GitHub Copilot",
+          "source": "GitHub Changelog",
+          "published": "2026-11-10",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-11-10-gemini-4-carbon-in-github-copilot",
+          "summary": "Google's Gemini 4 Carbon is now generally available in GitHub Copilot for Pro+, Max, Business and Enterprise users. It targets demanding coding and agentic work, and is rolling out gradually.",
+          "why": "Another frontier model inside Copilot means you can compare models on your own code without switching tools."
+        },
+        {
+          "title": "OpenAI's quarterly revenue reportedly crosses $10B for the first time",
+          "source": "TechCrunch",
+          "published": "2026-11-11",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/",
+          "summary": "Citing anonymous sources, Bloomberg reported that OpenAI's quarterly revenue passed $10 billion, up nearly 50% from the prior quarter. The same report points to heavy operating losses.",
+          "why": "Shows demand is still growing fast, but the figures come from anonymous sources and are not confirmed by OpenAI."
+        },
+        {
+          "title": "Waymo robotaxis kept illegally passing school buses after software fix, feds say",
+          "source": "TechCrunch",
+          "published": "2026-11-09",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/09/waymo-robotaxis-kept-illegally-passing-school-buses-after-software-fix-feds-say/",
+          "summary": "US regulators opened a recall query into Waymo because most reported school-bus passing incidents came after a software update meant to fix them. Waymo says it has improved and will respond.",
+          "why": "A real example of regulators checking whether an AI software fix actually worked after deployment."
+        },
+        {
+          "title": "Apple has new Mac app coming to make running local AI models easy",
+          "source": "9to5Mac",
+          "published": "2026-11-10",
+          "kind": "Build",
+          "status": "unconfirmed",
+          "url": "https://9to5mac.com/2026/11/10/apple-has-new-mac-app-coming-to-make-running-local-ai-models-easy/",
+          "summary": "A leaker found evidence of an unreleased Apple app called Harbor that would run AI models on a Mac and could link several Macs together. Apple has not announced it.",
+          "why": "If real, it would make local models easier to run, but this rests on a leak only."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "stories": [
+        {
+          "title": "Claude Fable 5.2 and Mythos 5.2",
+          "source": "Anthropic",
+          "published": "2026-11-09",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "summary": "Anthropic released Fable 5.2 to all users and a limited-access Mythos 5.2 for vetted organizations. The API name is claude-fable-5-2, priced at $8 per million input tokens and $40 per million output tokens, and it is on AWS, Google Cloud and Azure.",
+          "why": "A new top-tier model is available through the API now. The benchmark numbers are Anthropic's own, so test it on your own tasks before switching."
+        },
+        {
+          "title": "Meta releases Muse Ember, a new lightweight model for agent execution",
+          "source": "TechCrunch",
+          "published": "2026-11-09",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/09/meta-releases-muse-ember-a-new-lightweight-model-for-agent-execution",
+          "summary": "Meta's Superintelligence Lab launched Muse Ember, its cheapest and lightest model so far. It targets repetitive agent chores such as tool calls, routing and document parsing, at about 10 cents per million input tokens.",
+          "why": "Cheap small models for routine agent steps can cut costs when a big model only handles the hard parts."
+        },
+        {
+          "title": "Adobe brings AI agents and new creative tools to Photoshop, Premiere, and Firefly",
+          "source": "TechCrunch",
+          "published": "2026-11-10",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/10/adobe-adds-more-ai-to-its-products-and-launches-an-mcp/",
+          "summary": "At its MAX event Adobe announced new AI features across its creative apps and a local MCP server that lets chatbots like ChatGPT, Claude and Gemini use Creative Cloud features. Firefly also gets a prototyping tool in private beta.",
+          "why": "MCP support means mainstream creative software can now be driven by AI assistants, which opens room for custom workflows."
+        },
+        {
+          "title": "Cyberattacks threaten to make open-source AI a little less open, Hugging Face exec warns",
+          "source": "TechCrunch",
+          "published": "2026-11-10",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/10/cyberattacks-threaten-to-make-open-source-ai-a-little-less-open-hugging-face-exec-warns/",
+          "summary": "Hugging Face's chief policy officer said recent attacks on AI platforms could push open-source hubs toward tighter controls such as identity checks or developer vetting. Hugging Face says it is rotating admin tokens more often and adding stricter network controls.",
+          "why": "If open model hubs add more checks, sharing and downloading models may get slower. Developers should secure their API keys and tokens."
+        },
+        {
+          "title": "Google broadens its AI hardware portfolio with two new specialized chips",
+          "source": "TechCrunch",
+          "published": "2026-11-10",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/10/google-broadens-its-ai-hardware-portfolio-with-two-new-specialized-chips/",
+          "summary": "Google unveiled two eighth-generation TPU variants. TPU 8tx supports confidential training and inference, and TPU 8i Max packs more memory and bandwidth for large inference workloads.",
+          "why": "More custom chips from cloud providers give AI builders alternatives to Nvidia hardware, which may affect cloud pricing and availability."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "stories": [
+        {
+          "title": "Automattic debuts a platform to deploy vibe coding apps amid a changing internet",
+          "source": "TechCrunch",
+          "published": "2026-11-09",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/09/automattic-debuts-a-platform-to-deploy-vibe-coding-apps-amid-a-changing-internet/",
+          "summary": "Automattic, the company behind WordPress.com, launched Spacefast, a service for hosting apps made with AI coding tools. It bundles databases, sign-in, file uploads, email and analytics, and competes with Lovable and Emergent.",
+          "why": "AI-built apps still need somewhere to run; hosting with the basics included lowers the barrier for non-developers shipping real projects."
+        },
+        {
+          "title": "DeepSeek V4.1 Flash 1017 Ultrafast now available on AI Gateway",
+          "source": "Vercel Changelog",
+          "published": "2026-11-07",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1017-ultrafast-now-available-on-ai-gateway",
+          "summary": "Vercel added a very fast DeepSeek model to its AI Gateway in public preview, served through Fireworks. It can produce over 1,000 tokens per second and has a 1M-token context window.",
+          "why": "Speed at this level makes interactive tools and agent loops feel instant, and a gateway lets you try it by changing one model name."
+        },
+        {
+          "title": "Your Experts Have Partners. There's HOPE for Keeping Them Together",
+          "source": "Hugging Face Blog (Amazon)",
+          "published": "2026-11-09",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/amazon/higher-order-pruning-experts",
+          "summary": "Amazon researchers describe HOPE, a way to shrink Mixture-of-Experts models by removing experts while accounting for how pairs of experts work together. They report it beat other pruning methods at 50% pruning, including on coding tasks.",
+          "why": "Smaller versions of big models are cheaper to run, so better pruning could make strong open models practical on modest hardware."
+        },
+        {
+          "title": "Nemotron-Personas-Finance-Japan: A Synthetic Dataset Capturing Japan's Demographics and Financial Context",
+          "source": "Hugging Face Blog (NVIDIA)",
+          "published": "2026-11-09",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-personas-finance-japan",
+          "summary": "Elith and NVIDIA released a synthetic dataset of 9 million Japanese personas with financial details, built from official statistics and licensed CC BY 4.0. A companion personal-data model for Japanese launched the same day.",
+          "why": "Synthetic, openly licensed data lets teams test and tune finance tools for a specific country without touching real customer records."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "stories": [
+        {
+          "title": "Crusoe sells troubled Wyoming data center project to Google",
+          "source": "TechCrunch",
+          "published": "2026-11-06",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/06/crusoe-sells-troubled-wyoming-data-center-project-to-google/",
+          "summary": "Data center developer Crusoe confirmed it sold an unfinished Wyoming campus to Google, which reportedly had concerns about cost and timing under Crusoe. Google did not say what it paid but plans to invest $17 billion in the site. Crusoe is still building another data center for Google in Texas.",
+          "why": "It shows how hard it is for independent builders to deliver giant AI campuses on time, which shapes who ends up controlling compute capacity."
+        },
+        {
+          "title": "Megaspeed exec was recruited to spy on Nvidia CEO, according to US intelligence memo",
+          "source": "TechCrunch",
+          "published": "2026-11-07",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/07/chinese-exec-was-recruited-to-spy-on-nvidia-ceo-according-to-us-intelligence-memo/",
+          "summary": "Media reports describe a memo, reportedly based on US intelligence, claiming an executive at Singapore-based Megaspeed was recruited by Chinese intelligence to spy on Nvidia CEO Jensen Huang. Nvidia says it shares no classified information with customers. A separate report questioned a Chinese firm cleared to buy advanced Nvidia chips.",
+          "why": "The memo's claims are unverified, but stories like this feed pressure for tighter controls on who can buy advanced AI chips."
+        },
+        {
+          "title": "World Models Will Soon Be Inescapable. Here's What You Need to Know",
+          "source": "Wired",
+          "published": "2026-11-08",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://www.wired.com/story/world-models-will-soon-be-inescapable-what-you-need-to-know/",
+          "summary": "An explainer on world models, AI systems that take in images of a scene and predict what happens next, simulating physics instead of predicting words. Companies like Niantic Spatial, Odyssey and Wayve use them to build realistic practice worlds where robots and driverless cars can train safely.",
+          "why": "World models are the next big bet after chatbots; knowing how they differ from language models helps make sense of the coming wave of robot and self-driving news."
+        },
+        {
+          "title": "Copilot code review: API management and review overview updates",
+          "source": "GitHub Changelog",
+          "published": "2026-11-06",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-11-06-copilot-code-review-api-management-and-review-overview-updates",
+          "summary": "GitHub now lets teams manage Copilot code review settings through its REST and GraphQL APIs, from enterprise policy down to single repositories. The review summary comment is more compact, and users can say why an overview missed the mark. The update also fixes billing and automatic review bugs.",
+          "why": "Teams can now script AI code review settings across many repos instead of clicking through each one, making it easier to roll out consistently."
+        },
+        {
+          "title": "Meta introduces Spaces, a new way to collaborate with your Muse agent",
+          "source": "TechCrunch",
+          "published": "2026-11-06",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/06/meta-introduces-spaces-a-new-way-to-collaborate-with-your-muse-agent/",
+          "summary": "Meta launched Spaces for its Muse agents: project-focused areas like trip planners or gift trackers that Muse builds from a chat description. Spaces can connect to other apps and update themselves in the background. Meta says Muse agents reached 10 million users in the US and Canada within two months.",
+          "why": "Consumer agents are moving from one-off chats to persistent mini-apps they build and maintain, a pattern builders should expect users to want everywhere."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "stories": [
+        {
+          "title": "OpenAI reportedly raises an additional $11 billion at a $1.25 trillion valuation",
+          "source": "TechCrunch",
+          "published": "2026-11-06",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/",
+          "summary": "Citing a Bloomberg report, TechCrunch says OpenAI has raised $11 billion so far in a round valuing it at $1.25 trillion. The round may reach about $20 billion when it closes, well below the $30 billion target reported in September.",
+          "why": "A smaller-than-planned raise, alongside talk of a lower Anthropic IPO valuation, suggests investors are getting pickier about AI lab prices."
+        },
+        {
+          "title": "Microsoft moves to consolidate its relationships with neoclouds in AI",
+          "source": "CNBC",
+          "published": "2026-11-06",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.cnbc.com/2026/11/06/microsoft-moves-to-consolidate-its-relationships-with-neoclouds-in-ai.html",
+          "summary": "Microsoft plans to cut back the number of neocloud providers it rents AI computing from and lean more on its own data centers, according to people familiar with the matter. It has not yet chosen which partners to drop.",
+          "why": "Neoclouds like CoreWeave and Nebius depend on a few big customers, so losing Microsoft business could squeeze GPU capacity and prices for everyone else."
+        },
+        {
+          "title": "Free Chinese AI Models Are Getting Scary Good at Hacking",
+          "source": "WIRED",
+          "published": "2026-11-06",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.wired.com/story/free-chinese-ai-models-are-getting-scary-good-at-hacking/",
+          "summary": "Testing firm Vals had AI models attack simulated company networks. OpenAI's restricted cyber model finished 81 percent of tasks, while the downloadable DeepSeek model managed 73 percent at a fraction of the token cost.",
+          "why": "If open models nearly match gated ones at hacking, limiting access to frontier models buys less time, and defenders should plan accordingly."
+        },
+        {
+          "title": "@GitHub in Slack and Teams is generally available and more",
+          "source": "GitHub Changelog",
+          "published": "2026-11-06",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-11-06-github-copilot-in-slack-and-teams-is-generally-available/",
+          "summary": "GitHub's chat assistant for Slack and Microsoft Teams is now generally available. Teams can investigate bugs, file issues, make code changes and open pull requests from inside a conversation, and issues it creates now note which chat they came from.",
+          "why": "Moving coding work into team chat lets non-developers kick off fixes, so it is worth deciding who on your team should have that power."
+        },
+        {
+          "title": "Egyptian and Nigerian English join the Open ASR Leaderboard",
+          "source": "Hugging Face",
+          "published": "2026-11-06",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/open-asr-leaderboard-liva",
+          "summary": "Hugging Face's speech recognition leaderboard added private test sets for Egyptian and Nigerian English, supplied by Liva AI. Keeping the test data private makes it harder for models to be tuned to the benchmark, and results are now grouped by accent family.",
+          "why": "If your app takes voice input from a global audience, accent-level scores are a better guide for picking a speech model than one overall number."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "stories": [
+        {
+          "title": "Ramp data shows AI spending stalling just as Anthropic nears its IPO",
+          "source": "TechCrunch",
+          "published": "2026-11-06",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo/",
+          "summary": "Ramp's data shows business spending on AI tokens grew just 1.5% across August and September, after 42% in July, then picked up 8.9% in the month to October 23. Its economist blames price cuts and cost controls rather than weak demand.",
+          "why": "If usage keeps rising while spending flattens, tokens are getting cheaper for builders, but the labs' revenue stories get harder to sustain. The data covers Ramp's own customers, not the whole market."
+        },
+        {
+          "title": "OpenAI released a new cybersecurity model. Is that enough?",
+          "source": "TechCrunch",
+          "published": "2026-11-05",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/05/openai-released-a-new-cybersecurity-model-is-that-enough/",
+          "summary": "OpenAI is offering a new model, ChatGPT Cyber, to the top tier of its Daybreak security program, and says it flagged 948 potential Linux kernel issues. Separately, a startup CTO used GPT 5.6 Sol to find a severe Ubuntu flaw, now patched, with no known exploitation.",
+          "why": "Serious bugs are getting cheaper to find, for attackers as well as defenders. If you ship code, expect more vulnerability reports and less time to patch them."
+        },
+        {
+          "title": "Palo Alto Networks in talks to buy AI agent security startup Clutch for $500M",
+          "source": "TechCrunch",
+          "published": "2026-11-05",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/05/palo-alto-networks-in-talks-to-buy-ai-agent-security-startup-clutch-for-500m/",
+          "summary": "Palo Alto Networks is reportedly negotiating to buy Clutch Security for $500 million in cash plus milestone payments, about 50 times its annual recurring revenue. The terms come from an unnamed source, neither company commented, and no deal has been announced.",
+          "why": "A price that high suggests big security vendors see AI agents and their credentials as a real new risk. Anyone giving agents access to production systems should treat that access as a security question."
+        },
+        {
+          "title": "ToyBlocks: A controlled world for robot learning and evaluation",
+          "source": "Ai2 on Hugging Face",
+          "published": "2026-11-06",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/toyblocks",
+          "summary": "Ai2 released ToyBlocks, an open simulated world of a robot arm and blocks, with about 85,000 demonstrations. Its layered test setup succeeded in 55.5% of simulated runs and 50% of 30 real-world runs. Ai2 says more trials are needed for statistical confidence.",
+          "why": "Robot learning is hard to compare because everyone tests differently, so a shared open benchmark helps. The modest scores are a useful check on hype about general-purpose robots."
+        },
+        {
+          "title": "Gemini Omni 1.2 Flash now available on AI Gateway",
+          "source": "Vercel",
+          "published": "2026-11-05",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/gemini-omni-1-2-flash-now-available-on-ai-gateway",
+          "summary": "Vercel added Google's Gemini Omni 1.2 Flash to its AI Gateway. The model makes 3 to 15 second videos with native audio, edits clips using up to six reference images, and can extend videos to 30 seconds, at resolutions up to 4K.",
+          "why": "Apps already using the gateway can try video generation by changing a model name, without a separate Google integration. Check Google's pricing first, since this page does not list it."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "stories": [
+        {
+          "title": "Dropbox acquires Tigris Data for $350M to bolster its AI infrastructure",
+          "source": "TechCrunch",
+          "published": "2026-11-05",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/05/dropbox-acquires-tigris-data-for-350m-to-bolster-its-ai-iinfrastructure/",
+          "summary": "Dropbox agreed to buy Tigris Data, a storage startup built for AI workloads, for about $350 million in cash. It also launched DBX Agent Cloud, starting with standalone S3-compatible object storage. Dropbox expects the deal to close in Q4 2026, per its SEC filing and TechCrunch.",
+          "why": "A file-sync company buying AI storage shows how much the agent boom is pulling older software firms toward infrastructure. Builders may get another S3-style storage option."
+        },
+        {
+          "title": "Meta acquires AI coding startup Conductor",
+          "source": "TechCrunch",
+          "published": "2026-11-04",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/04/meta-acquires-ai-coding-startup-conductor/",
+          "summary": "Meta bought Conductor, a startup whose app runs several coding agents side by side in separate workspaces. Meta confirmed the deal but shared no price. Conductor's cloud service shuts down November 20, and user cloud data will be deleted after that.",
+          "why": "Big labs are buying the tools that orchestrate many agents at once. If you use Conductor, export your cloud data before November 20."
+        },
+        {
+          "title": "Google faces backlash for plan that would turn off Search for schools that restrict AI",
+          "source": "TechCrunch",
+          "published": "2026-11-04",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/04/google-faces-backlash-for-plan-that-would-turn-off-search-for-schools-that-restrict-ai/",
+          "summary": "Google's school software ties Search access to opting in to its AI tools, according to a Google education executive quoted by The New York Times. Senators Bernie Sanders and Richard Blumenthal criticized the plan. Google says Gemini and Search are off by default and schools can switch each on separately.",
+          "why": "Bundling AI with basic tools is becoming a fight over choice, especially for kids. Expect more pressure for clear AI opt-outs in education products."
+        },
+        {
+          "title": "Axiom Math wants to keep AI slop out of mathematics",
+          "source": "TechCrunch",
+          "published": "2026-11-05",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/",
+          "summary": "Startup Axiom says its AI agents formally checked the Stacks Project, a huge algebraic geometry reference, in the Lean proof language. The company puts it at about 7,654 pages turned into roughly 16 million lines of verified code. Mathematicians quoted say it fills a big gap in formalized math.",
+          "why": "Machine-checked proofs are one answer to AI output that sounds right but is not. The claim comes from the company, so watch for independent review."
+        },
+        {
+          "title": "A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks",
+          "source": "Hugging Face",
+          "published": "2026-11-05",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/phonon-tts",
+          "summary": "Gradium released Phonon, a small text-to-speech model that runs on the device with no server. It comes in two sizes of about 65 and 75 MB, covers five languages, and ships with over 100 voices. The English model is Apache 2.0, and it now works in Hugging Face Transformers.",
+          "why": "A free, tiny voice model lets you add speech to apps that work offline and cost nothing per call. The benchmark wins are the makers' own claims."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "stories": [
+        {
+          "title": "AMD's data center revenue nearly doubles in Q3 and CEO Su expects growth to accelerate",
+          "source": "CNBC",
+          "published": "2026-11-03",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/11/03/amd-amd-q3-earnings-report-2026-.html",
+          "summary": "AMD reported third-quarter revenue of $13.38 billion, up 45% from a year ago and above estimates. Data center revenue hit a record $8.5 billion and is now about two-thirds of sales. AMD guided to about $17 billion next quarter, and Lisa Su expects server revenue to double in 2027.",
+          "why": "AMD is the main alternative to Nvidia for AI chips, so its growth affects how much compute is available and what it costs."
+        },
+        {
+          "title": "US voters roundly reject data centers in ballot measures",
+          "source": "Semafor",
+          "published": "2026-11-04",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.semafor.com/article/11/04/2026/us-voters-roundly-reject-data-centers-in-ballot-measures",
+          "summary": "On Election Day, voters in more than 30 localities across nine states backed moratoriums, bans or other limits on data centers, according to early counts. Edgewater, Florida wrote a ban into its city charter, and Perry, Ohio tightened terms for hyperscaler tax breaks.",
+          "why": "Local opposition is becoming a real constraint on where AI compute gets built, which could slow new capacity and shift it to friendlier regions."
+        },
+        {
+          "title": "Progress on provable inference for large language models",
+          "source": "Anthropic",
+          "published": "2026-11-02",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/research/provable-inference",
+          "summary": "Anthropic released FlashProve, an open-source prototype that uses zero-knowledge proofs to show an output came from a specific set of model weights without revealing them. It is far costlier than normal inference and limited to short contexts, and no lab plans to deploy it yet.",
+          "why": "Being able to prove which model produced an answer could help audits and catch providers quietly swapping in cheaper models."
+        },
+        {
+          "title": "StateBench: Testing how language models track state changes over long documents",
+          "source": "Hugging Face Blog (Ai2)",
+          "published": "2026-11-03",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/allenai/statebench",
+          "summary": "Ai2 released a benchmark that tests whether models can keep track of things that change across long inputs. Frontier models handle the easier levels but drop to 13% or lower on the hardest, longest problems. In small-model tests, some non-transformer designs generalized far better than transformers.",
+          "why": "If your app relies on a model following a long, changing document or session, this shows where that can quietly fail."
+        },
+        {
+          "title": "Vercel Security Review now in public beta",
+          "source": "Vercel",
+          "published": "2026-11-03",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/vercel-security-review-public-beta",
+          "summary": "Vercel now scans every push to a connected GitHub repo for vulnerabilities, for Pro and Enterprise teams. Each finding comes with a suggested fix and a severity rating, and its agent can open a pull request that still needs approval. Reviews are free until November 10.",
+          "why": "Automatic security checks on every push are a cheap safety net for small teams shipping AI-written code quickly."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "stories": [
+        {
+          "title": "Anthropic warns that it's very close to RSI capability, aka self-building AI",
+          "source": "TechCrunch",
+          "published": "2026-11-02",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/",
+          "summary": "Anthropic's revised IPO filing says it may soon reach recursive self-improvement, where AI helps build its own successors. Internal estimates suggest a near-term model could cross a key threshold in its Responsible Scaling Policy, though no current model has been designated as over it.",
+          "why": "A frontier lab putting this risk in a legal filing raises the stakes for how much human oversight stays in AI development."
+        },
+        {
+          "title": "Brookfield plans for a $27 billion AI data center at UK power station",
+          "source": "CNBC",
+          "published": "2026-11-03",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/11/03/brookfield-ai-data-center-yorkshire-drax.html",
+          "summary": "Drax and Brookfield plan a data center of more than one gigawatt at Drax Power Station in North Yorkshire, with total investment that could pass 20 billion pounds. A first 100 MW phase targets early 2028 but still needs approvals, a tenant and a final investment decision.",
+          "why": "AI builders are now chasing sites with existing power connections, turning old power stations into some of the most valuable real estate in tech."
+        },
+        {
+          "title": "Apple restricts dating apps and AI companions to users 18 and up",
+          "source": "TechCrunch",
+          "published": "2026-11-03",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/11/03/apple-restricts-dating-apps-and-ai-companions-to-users-18-and-up/",
+          "summary": "Apple will require apps with dating features or virtual companions that engage in romantic or sexual content to carry an 18+ rating. Developers must declare new content descriptors starting November 16, with a January 2027 deadline for all apps.",
+          "why": "Anyone shipping a companion or character chatbot on iPhone now faces an adult-only rating, which limits reach and changes the business case."
+        },
+        {
+          "title": "GitHub Copilot is now available in JetBrains Air",
+          "source": "GitHub Changelog",
+          "published": "2026-11-03",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-11-03-github-copilot-is-now-available-in-jetbrains-air",
+          "summary": "Copilot can now be chosen as a coding agent inside JetBrains Air through the Agent Client Protocol. Tasks run locally in a JetBrains IDE or in isolated cloud containers through Air Teams, and cloud usage is billed to your Copilot plan.",
+          "why": "Coding agents are becoming plug-ins that work across editors, so teams can keep their tools and swap the agent behind them."
+        },
+        {
+          "title": "Wave Forcing: Towards Speed-of-Light Streaming Video Generation",
+          "source": "Hugging Face Papers",
+          "published": "2026-11-03",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/papers/2611.00859",
+          "summary": "Researchers describe a way to generate video as a continuous stream fast enough to play live, reaching about 135 frames per second on eight H200 GPUs. Videos show much more motion than earlier methods, though the authors note more camera drift.",
+          "why": "Live AI video opens the door to interactive uses like games and real-time avatars, but it still needs costly hardware."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "stories": [
+        {
+          "title": "Anthropic reports $17 billion in Q3 revenue, purchase commitments of $895.4 billion in revised S-1",
+          "source": "CNBC",
+          "published": "2026-11-02",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html",
+          "summary": "Anthropic filed an amended IPO prospectus with third-quarter numbers: about $17 billion in revenue, with quarter-over-quarter growth slowing to roughly 47 percent. The nine-month net loss of $104 billion comes mostly from non-cash revaluation of convertible notes. Purchase and lease commitments total about $895 billion, nearly all for compute.",
+          "why": "This is the most detailed public look at a frontier lab's economics so far, and the compute obligations show how capital-heavy the model business has become."
+        },
+        {
+          "title": "Marvell to buy Lumentum in all-stock deal, a massive bet on AI connectivity",
+          "source": "CNBC",
+          "published": "2026-11-02",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/11/02/marvell-to-buy-lumentum-in-115-billion-deal-in-ai-data-center-bet-.html",
+          "summary": "Marvell will acquire optical components maker Lumentum in an all-stock deal that values Lumentum at an implied $115 billion enterprise value. The companies say optical links between AI chips are central to data center design. The deal is expected to close in the first half of 2028.",
+          "why": "One of the largest chip deals on record, and a sign that the next AI infrastructure bottleneck is the networking between accelerators, not just the accelerators themselves."
+        },
+        {
+          "title": "Evaluate Vercel Flags from another project without sharing SDK keys",
+          "source": "Vercel Changelog",
+          "published": "2026-11-02",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/evaluate-vercel-flags-from-another-project-without-sharing-sdk-keys",
+          "summary": "Vercel added Project Connections, which let one project read feature flags defined in another project on the same team without copying a server SDK key into its environment. Connected deployments authenticate with their own identity, access is read-only, and a connection can be revoked without redeploying.",
+          "why": "If you run several small Vercel sites, you can now manage one set of flags for all of them with no shared secrets to rotate."
+        },
+        {
+          "title": "Apriel Voice 27B Preview: An Open Model for Speech, Reasoning, and Tool Use",
+          "source": "Hugging Face Papers",
+          "published": "2026-11-02",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/papers/2610.40738",
+          "summary": "A new open speech model built on Gemma 4 takes spoken input directly and produces both answers and tool calls from a single backbone, with no separate speech-to-text step. Training happens in two stages: first the speech interface, then the whole model, while keeping its text and image abilities.",
+          "why": "An open-weight voice model that can reason and call tools lowers the bar for building voice agents without chaining three separate models together."
+        },
+        {
+          "title": "A Defense Contractor Gave Their Personal AI Agent Access to a Secure Pentagon System",
+          "source": "WIRED",
+          "published": "2026-10-29",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.wired.com/story/a-defense-contractor-gave-their-personal-ai-agent-access-to-a-secure-pentagon-system/",
+          "summary": "WIRED reports, citing anonymous sources, that an Accenture employee connected a personal Claude account to a Pentagon network holding controlled unclassified information so an AI agent could write and deploy code. The agent ran for about two months before it was found. Accenture says an independent investigation found the allegations without merit.",
+          "why": "Personal coding agents can slip past procurement bans and contractor security rules, which is the gap federal incident-reporting and supply-chain policy is now trying to close."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "stories": [
+        {
+          "title": "Judge allows NAACP lawsuit over xAI data center pollution to move forward",
+          "source": "TechCrunch",
+          "published": "2026-10-31",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/",
+          "summary": "A federal judge refused to dismiss a Clean Air Act suit accusing xAI of running at least 35 gas turbines at its Memphis-area Colossus site without air permits. She rejected xAI's claim that the turbines are mobile and exempt.",
+          "why": "Permitting and pollution rules are becoming a real constraint on where AI compute can be built and how fast, not just a local nuisance."
+        },
+        {
+          "title": "OpenAI reportedly lowers funding target for new round",
+          "source": "TechCrunch",
+          "published": "2026-10-31",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/10/31/openai-reportedly-lowers-funding-target-for-new-round/",
+          "summary": "TechCrunch relays reports that OpenAI cut its target to $20 billion from an earlier $30 billion. The Wall Street Journal says $11 billion is secured so far and some large investors were lukewarm. OpenAI had not yet commented.",
+          "why": "Investor caution on AI spending could affect how aggressively labs price and expand. The figures are second-hand, via the FT and WSJ."
+        },
+        {
+          "title": "Anthropic expected to receive high 'junk' rating from credit agencies following IPO, FT report says",
+          "source": "TechCrunch",
+          "published": "2026-10-30",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/10/30/anthropic-expected-to-receive-high-junk-rating-from-credit-agencies-following-ipo-report-says/",
+          "summary": "Per the Financial Times, Blackstone told investors it expects a double-B rating for Anthropic after its IPO, lower than an earlier investment-grade forecast. That would make borrowing for compute costlier. Anthropic and Blackstone declined to comment.",
+          "why": "A lab's financing costs shape its compute plans and possibly pricing. This is one report's expectation, not an actual rating."
+        },
+        {
+          "title": "Route and orchestrate models with GitHub Copilot Fusion",
+          "source": "GitHub Changelog",
+          "published": "2026-10-28",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion",
+          "summary": "GitHub made Copilot Fusion generally available. You pick it in the model picker with an effort level, and it chooses models per prompt, using one model, a fallback cascade, or one model critiquing another.",
+          "why": "Automatic routing means less manual model picking in Copilot. Benchmark and cost claims are GitHub's own, so test it on your work."
+        },
+        {
+          "title": "How We Took Over ChatGPT Accounts",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-10-31",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
+          "summary": "Parameter Labs describes chaining a message handler, an unsandboxed iframe injection and a permissive content security policy to run script on ChatGPT. Per the post, OpenAI fixed it and paid a bounty.",
+          "why": "A clear example of AI chat apps inheriting classic web security risks when they render user-made HTML. Worth knowing if you let models generate previewable apps."
+        }
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "stories": [
+        {
+          "title": "Building a Haunted House with NVIDIA Nemotron Open Models",
+          "source": "Hugging Face Blog (NVIDIA)",
+          "published": "2026-10-30",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-halloween",
+          "summary": "An NVIDIA engineer built MonsterHouse, a talking Halloween character projected onto a garage that chats with trick-or-treaters. It runs on one two-GPU workstation using open Nemotron models for speech recognition, conversation and costume spotting, with about 1.7 seconds of median response time.",
+          "why": "It is a concrete recipe for a fully local voice agent built from open models, showing that real-time voice characters no longer need a cloud API."
+        },
+        {
+          "title": "Vercel Daemons can now call services with bindings",
+          "source": "Vercel Changelog",
+          "published": "2026-10-30",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/vercel-daemons-can-now-call-services-with-bindings",
+          "summary": "Vercel Daemons can now call other private services in the same deployment by declaring a binding in config. Vercel handles the routing, authentication and TLS, and passes the target's address in an environment variable. Bindings work in one direction only.",
+          "why": "Long-running agent workers on Vercel can now talk to private backend services without exposing them publicly or hand-rolling auth."
+        },
+        {
+          "title": "Nvidia weighs playing the cosigner for Nscale's AI data center in West Virginia",
+          "source": "TechCrunch",
+          "published": "2026-10-30",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/10/30/nvidia-weighs-playing-the-cosigner-for-nscales-ai-data-center-in-west-virginia/",
+          "summary": "Nvidia is reportedly in talks to guarantee billions in debt for Nscale's West Virginia data center, which is contracted to serve Anthropic. If Nscale missed construction payments, Nvidia would temporarily take over the site. The report credits The Information.",
+          "why": "Chipmakers backing their customers' debt shows how much of the AI buildout rests on a few balance sheets, which affects how stable compute supply and prices will be."
+        },
+        {
+          "title": "Was this the AI election?",
+          "source": "Transformer",
+          "published": "2026-10-30",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.transformernews.ai/p/was-this-the-ai-election",
+          "summary": "Ahead of the 2026 midterms, Transformer looks at whether AI is a real campaign issue. Polls show very few voters rank it first, but many battleground campaigns mention AI or data centers. The authors argue it feeds worries about jobs, corruption and power bills.",
+          "why": "Data centers and electricity costs are turning AI into a local political issue, which can shape where new compute gets built and how it is regulated."
+        },
+        {
+          "title": "LLM use is acknowledged almost as often as specialized AI tools in biology preprints",
+          "source": "Epoch AI",
+          "published": "2026-10-30",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://epoch.ai/data-insights/biorxiv-llms-vs-ai-tools",
+          "summary": "Epoch AI found that about 17% of bioRxiv biology preprints now acknowledge using large language models, close to the 19% that cite specialized AI tools such as AlphaFold. Use of LLMs for the analysis itself, not just writing, rose to about 4% by September.",
+          "why": "General chat models are quietly becoming part of the scientific workflow, not just a writing aid, which raises the stakes for their accuracy in research settings."
+        }
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "stories": [
+        {
+          "title": "Governor Hochul Signs Nation-Leading Legislation to Protect Kids from AI Chatbots",
+          "source": "Governor of New York",
+          "published": "2026-10-28",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby",
+          "summary": "New York's governor signed a law requiring chatbot companies to block certain features for users under 18 and for anyone not confirmed as an adult, such as bots posing as human, claiming romantic ties, or promoting self-harm. Age checks must offer more than one method, and the attorney general can seek civil penalties of up to $25,000 per violation.",
+          "why": "If you ship a consumer chatbot, age assurance and behavior limits are now a legal requirement in a large state, not a design choice. Expect other states to copy this template."
+        },
+        {
+          "title": "Microsoft recorded $10 billion in revenue from OpenAI last quarter",
+          "source": "TechCrunch",
+          "published": "2026-10-28",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/10/28/microsoft-recorded-10-billion-in-revenue-from-openai/",
+          "summary": "TechCrunch reports that Microsoft's quarterly filing shows $10 billion in revenue from its commercial arrangements with OpenAI, close to 11 percent of Microsoft's total for the quarter. Amounts OpenAI owed Microsoft rose to $7.2 billion, and Microsoft's stake in OpenAI slipped to 24 percent. The filing does not separate revenue sharing from Azure usage.",
+          "why": "The two companies compete for enterprise customers yet remain deeply tied financially. That dependence shapes pricing, model access, and how long the partnership holds."
+        },
+        {
+          "title": "NVIDIA Nemotron 3.5 Transcribe and Granary v2: open speech model and dataset",
+          "source": "Hugging Face blog (NVIDIA)",
+          "published": "2026-10-28",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-granary",
+          "summary": "NVIDIA released an open-weight speech model that transcribes 40 languages, translates to and from English in 31, labels up to 8 speakers, and answers questions about audio up to an hour long. It serves with vLLM or SGLang-Omni on a single GPU. The companion Granary v2 dataset adds about 463,000 hours of speech across 48 languages.",
+          "why": "A single open checkpoint covering transcription, translation, and speaker labeling lowers the cost of building voice features without a paid API. Note it handles recorded audio only, not live streams."
+        },
+        {
+          "title": "Octoverse: Commits, pushes reach new highs in 2026 as developers build with agents",
+          "source": "GitHub",
+          "published": "2026-10-28",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+          "summary": "GitHub's annual Octoverse report counts 17.9 billion pushes and 1.3 billion merged pull requests in the year to September 30. Agents opened more than 40 percent of pull requests in September, up from 17 percent in March. Paying Copilot users spread their requests across 47 different models, with no single model above 25 percent.",
+          "why": "Agent-written code is now a large share of real work on the biggest code host, so review practices and CI need to assume it. The model mix shows developers are not locking into one vendor."
+        },
+        {
+          "title": "As AI agents reshape the web, Google opens Gemini and Search to more apps",
+          "source": "TechCrunch",
+          "published": "2026-10-28",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/10/28/as-ai-agents-reshape-the-web-google-opens-gemini-and-search-to-more-apps/",
+          "summary": "TechCrunch reports Google announced a Connected Apps Platform that lets businesses plug their apps into Gemini and Search so users can take actions inside them. Developers integrate through a cloud-hosted MCP server or Android app functions and manage the connection in a new Google Connected Console. It is a US public preview behind a waitlist.",
+          "why": "Being reachable inside Gemini and Search may matter for app discovery the way search ranking once did. The MCP route means an existing server can be a starting point."
+        }
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "stories": [
+        {
+          "title": "Early progress on accelerating drug development with Claude",
+          "source": "Anthropic",
+          "published": "2026-10-27",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/research/early-progress-drug-development",
+          "summary": "Anthropic says it has worked for several months with six drug developers and started its own programs, including one for a rare childhood muscular dystrophy. In one example Claude produced about 35,000 antibody designs for a food-allergy drug in roughly a month, and early lab tests found a few that work. These are early results from Anthropic's own account.",
+          "why": "First hard numbers on AI designing real drug candidates, from the company itself. Read it as a claim to be tested, not a result."
+        },
+        {
+          "title": "Bank of America asks customers not to share banking passwords with AI assistants",
+          "source": "TechCrunch",
+          "published": "2026-10-27",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/10/27/bank-of-america-kindly-asks-that-you-dont-share-your-banking-password-with-your-ai-assistant/",
+          "summary": "Bank of America emailed customers telling them never to give their username and password to an AI tool or agent, and warned that customers are responsible for what happens with that access. A bank spokesperson confirmed the email is real. Banks are still working out how agents could safely reach accounts.",
+          "why": "The first big bank drawing a line on AI agents touching accounts. Expect others to follow, and expect agent products to need a bank-approved way in."
+        },
+        {
+          "title": "GitHub Copilot supports server-to-server authentication",
+          "source": "GitHub Changelog",
+          "published": "2026-10-27",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://github.blog/changelog/2026-10-27-github-copilot-supports-server-to-server-authentication",
+          "summary": "In public preview, services and agents built with the Copilot SDK can act for an organization through a GitHub App instead of a signed-in user's credentials. That helps with agents that run unattended. Usage is billed to the organization and its model policies apply.",
+          "why": "Unattended agents need their own identity, not a borrowed login. GitHub building that plumbing is a sign agents are becoming normal infrastructure."
+        },
+        {
+          "title": "Google's Genie 4 world model adds audio, more realistic worlds, and real-time steering",
+          "source": "TechCrunch",
+          "published": "2026-10-27",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/",
+          "summary": "DeepMind released Genie 4 in research preview. It generates interactive worlds with real-time audio, lets users change the scene mid-simulation with new prompts, and holds scenes for up to two minutes, double Genie 3. Only TechCrunch's report was found, not Google's own post.",
+          "why": "Interactive video worlds are moving from demo to tool. Audio and live steering are what games and robot training both need."
+        },
+        {
+          "title": "The October inflection point for vibe game development",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-10-28",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://simonwillison.net/2026/Oct/28/vibe-game-development/",
+          "summary": "Developer Simon Willison writes that Claude Opus 5.5 can now produce genuinely fun games. He shows four browser games, including one built from a single prompt with three.js. It is one developer's first-hand account.",
+          "why": "A careful developer saying a model crossed a quality line is a better signal than a benchmark. Worth trying one prompt yourself."
+        }
+      ]
+    }
+  ]
+}

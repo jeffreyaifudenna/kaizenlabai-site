@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Daily AI News - KaizenLabAI</title>
+    <link>https://www.kaizenlabai.com/news/</link>
+    <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations [Reported]</title>
+      <link>https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/</link>
+      <guid isPermaLink="false">2026-12-07:OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>OpenAI asked federal courts to dismiss lawsuits over the Tumbler Ridge school shooting, arguing it had no legal duty to alert police about the shooter&#x27;s ChatGPT use. A judge had just ruled that the chat logs in the lawsuits can be made public with limited redactions.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; These cases could help define when an AI company must act on what users tell its chatbot, and how private those conversations stay once a lawsuit begins. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Harness Adapters for All, Now!</title>
+      <link>https://huggingface.co/blog/harness-adapters-for-all</link>
+      <guid isPermaLink="false">2026-12-07:Harness Adapters for All, Now!</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Hugging Face describes harness adapters: small add-on weights trained so an open model works better inside one specific coding agent tool. In its own tests, one adapter raised a model&#x27;s Terminal-Bench 2.1 score from 56.2% to 70.8%. The post includes a step-by-step training guide.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you run open models in a coding agent, tuning the model to the tool may be a cheap way to gain accuracy without moving to a bigger model. &#8212; Hugging Face</description>
+    </item>
+    <item>
+      <title>Cohere updates its open-source transcription model, launches a nano version [Reported]</title>
+      <link>https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/</link>
+      <guid isPermaLink="false">2026-12-07:Cohere updates its open-source transcription model, launches a nano version</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Cohere released Transcribe 2, an updated open speech-to-text model that adds word-level timestamps and automatic language detection. A new 450-million-parameter Nano version is meant to run on consumer devices. The accuracy claims come from Cohere and were not independently tested in the article.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A small open transcription model makes on-device dictation and voice features more practical to build, though the quality claims still need outside testing. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation [Reported]</title>
+      <link>https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/</link>
+      <guid isPermaLink="false">2026-12-07:Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Anything told users it is closing its AI app builder. The editor is disabled December 11, hosting ends January 4, 2027, and users have until March 4 to export or migrate projects. The company gave no reason and says it is moving in a new direction.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Apps built on a hosted AI builder depend on that company staying in business. Check that you can export your code and data before you commit to one. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Ash: a leading Physical AI model built for the edge</title>
+      <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
+      <guid isPermaLink="false">2026-12-07:Ash: a leading Physical AI model built for the edge</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Multiverse Computing compressed an existing robot control model to under half its size and says it scored higher than the original on simulation benchmarks. The smaller model ran on an 8 GB NVIDIA Jetson board where the original did not fit. It has not yet been tested on physical robots.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Compression that keeps or improves accuracy could let robot models run on cheap onboard hardware, but the results are the authors&#x27; own simulation runs so far. &#8212; Hugging Face (Multiverse Computing)</description>
+    </item>
+    <item>
+      <title>TSMC adds $100B to Arizona factory because everyone is thirsty for chips [Reported]</title>
+      <link>https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/</link>
+      <guid isPermaLink="false">2026-12-06:TSMC adds $100B to Arizona factory because everyone is thirsty for chips</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>TSMC will invest another $100 billion in its Arizona campus, announced at the groundbreaking of its fifth wafer factory. The company says its Arizona commitment has grown from $12 billion in 2020 to $265 billion.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Chip supply sets the pace and price of AI compute, so more US capacity matters to anyone building on or budgeting for AI. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>YouTube says it&#x27;s cutting off &#x27;fully AI&#x27; tracks from subscription payouts [Reported]</title>
+      <link>https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/</link>
+      <guid isPermaLink="false">2026-12-06:YouTube says it&#x27;s cutting off &#x27;fully AI&#x27; tracks from subscription payouts</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>YouTube will leave music that is fully AI-generated out of the subscription revenue it pays to artists, though it is not removing such music. It is also adding a tool for artists to find songs imitating their voice and request removal.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Platforms are starting to put money rules around AI content, which affects anyone planning to publish AI-made media. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Measuring model capabilities for pacing the frontier</title>
+      <link>https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</link>
+      <guid isPermaLink="false">2026-12-06:Measuring model capabilities for pacing the frontier</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Anthropic replies to an OpenAI proposal to use pretraining loss to set shared limits on frontier AI development. It shares its own loss curve but argues loss misses gains from reinforcement learning, so pacing should combine several measures.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It shows how the labs are debating what to measure if development ever gets paced, which will shape future safety rules. &#8212; Anthropic</description>
+    </item>
+    <item>
+      <title>Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)</title>
+      <link>https://simonwillison.net/2026/Dec/5/datasette-agent/</link>
+      <guid isPermaLink="false">2026-12-06:Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Simon Willison links a video demo of Datasette Agent, an assistant that helps explore and analyze data in a SQLite database. The demo has it working with Datasette Charts, including adding annotations. A preview runs on a site that requires GitHub sign-in.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A concrete example of an AI assistant attached to a small, ordinary database, a pattern you can copy for your own data projects. &#8212; Simon Willison&#x27;s Weblog</description>
+    </item>
+    <item>
+      <title>Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</title>
+      <link>https://huggingface.co/blog/allenai/molmo3</link>
+      <guid isPermaLink="false">2026-12-06:Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Ai2 released Molmo 3, open 4B and 8B vision-language models with weights, data and code. They add 3D understanding such as object distance and surface direction. Ai2 reports wins over some closed models on depth tests, while SAM 3 still leads on segmentation.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Open models that understand 3D scenes give robotics and vision builders something they can run and inspect themselves. &#8212; Hugging Face Blog (Ai2)</description>
+    </item>
+    <item>
+      <title>OpenAI is restricting its independent evaluators, Apollo Research exec says [Reported]</title>
+      <link>https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/</link>
+      <guid isPermaLink="false">2026-12-05:OpenAI is restricting its independent evaluators, Apollo Research exec says</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Apollo Research&#x27;s head of research said publicly that OpenAI has narrowed what the outside safety group may assess to part of one model&#x27;s training. OpenAI&#x27;s head of research called that a mischaracterization. The dispute is unresolved.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Outside safety checks are only as useful as the access behind them, so look for the scope before trusting an evaluation. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>OpenAI&#x27;s annualized revenue reportedly hovers at $50B [Reported]</title>
+      <link>https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/</link>
+      <guid isPermaLink="false">2026-12-05:OpenAI&#x27;s annualized revenue reportedly hovers at $50B</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Citing a Wall Street Journal report based on unnamed sources, TechCrunch says OpenAI&#x27;s annualized revenue was about $50 billion at the end of November, roughly flat over two months and short of projections.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Revenue pressure at a major model provider can shape pricing, usage limits and product priorities for people who build on it. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Introducing MedGemma 2: Our most capable open model for health AI developers</title>
+      <link>https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/</link>
+      <guid isPermaLink="false">2026-12-05:Introducing MedGemma 2: Our most capable open model for health AI developers</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Google released MedGemma 2, an open health model built on Gemma 4, in a 26-billion-parameter version and a smaller E4B version that can be compressed to run on phones. Google says it is not for direct clinical use without further validation.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Health app developers get an option they can host themselves, which helps when patient data should stay under their control. &#8212; Google Research</description>
+    </item>
+    <item>
+      <title>AI SDK 7.1</title>
+      <link>https://vercel.com/blog/ai-sdk-7-1</link>
+      <guid isPermaLink="false">2026-12-05:AI SDK 7.1</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Vercel&#x27;s AI SDK 7.1 adds tools for long-running agents, including new coding harness adapters, built-in bash and web fetch tools, batch processing and mid-task steering. Many features are marked experimental, and version 5 support ends at the end of 2026.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If your app uses this SDK, check your version&#x27;s support date and treat the experimental features as subject to change. &#8212; Vercel</description>
+    </item>
+    <item>
+      <title>Commitment tuning: Training reasoning models without annotated rationales</title>
+      <link>https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/</link>
+      <guid isPermaLink="false">2026-12-05:Commitment tuning: Training reasoning models without annotated rationales</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Google researchers describe a training method with one adjustable setting that lets models learn to reason from questions and answers alone, without written-out reasoning examples. Tests covered only text question answering with a few small and mid-sized models.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Written reasoning examples are costly to make, so a method that works without them could ease fine-tuning if it holds up more broadly. &#8212; Google Research</description>
+    </item>
+    <item>
+      <title>Trump AI task force sets first safety control deadlines for frontier labs [Reported]</title>
+      <link>https://www.semafor.com/article/12/03/2026/trump-ai-task-force-sets-first-safety-control-deadlines-for-frontier-labs</link>
+      <guid isPermaLink="false">2026-12-04:Trump AI task force sets first safety control deadlines for frontier labs</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Semafor reports that the White House AI task force and six companies agreed to deadlines under their nonbinding accord. Labs are to create internal safety teams and engage external auditors by December 31, with independent compliance committees due January 31. The account relies on a Trump administration official.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Voluntary pledges now have dates that can be checked, though Semafor notes there are still no clear consequences for missing them. &#8212; Semafor</description>
+    </item>
+    <item>
+      <title>Welcome Qwen 4: Cutting-edge intelligence on-device</title>
+      <link>https://huggingface.co/blog/qwen4</link>
+      <guid isPermaLink="false">2026-12-04:Welcome Qwen 4: Cutting-edge intelligence on-device</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Alibaba&#x27;s Qwen team released Qwen4-35B-A3B, an Apache 2.0 licensed model that takes text, images and video and has a 1 million token context window. It uses about 3.8 billion active parameters per token, and Hugging Face reports day-one support in tools including llama.cpp, vLLM and MLX.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A permissively licensed multimodal model with broad tool support is an easy candidate to test if you want to run AI on your own hardware. &#8212; Hugging Face</description>
+    </item>
+    <item>
+      <title>How we measure alignment</title>
+      <link>https://openai.com/index/how-we-measure-alignment/</link>
+      <guid isPermaLink="false">2026-12-04:How we measure alignment</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>OpenAI describes three ways it checks whether models behave as intended: fixed tests for known risks, studying behavior in real use, and using AI agents to provoke misbehavior. It says each method has limits, and that together they give stronger evidence than any one alone.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Anyone testing their own agents can borrow this mix, and the stated limits are a reminder that a passing test suite proves only so much. &#8212; OpenAI</description>
+    </item>
+    <item>
+      <title>Introducing mid-conversation instructions in the Gemini API</title>
+      <link>https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</link>
+      <guid isPermaLink="false">2026-12-04:Introducing mid-conversation instructions in the Gemini API</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Developers can now change system instructions or function tools partway through a conversation without breaking the prompt cache. The feature is in preview through the Interactions API, and newer instructions take priority when they conflict with earlier ones.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Long-running agents often need new rules or permissions midway, and keeping the cache avoids paying to reprocess the whole history. &#8212; Google</description>
+    </item>
+    <item>
+      <title>Vibe-coding startups look to advertising for growth, but spam risks loom [Reported]</title>
+      <link>https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/</link>
+      <guid isPermaLink="false">2026-12-04:Vibe-coding startups look to advertising for growth, but spam risks loom</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Emergent launched an AI agent that creates, runs and optimizes Google Ads campaigns, following a similar move by Replit last month. TechCrunch reports concerns that automating both site building and ad buying could add to low-quality sites and wasted ad spending.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; App builders are moving into finding customers too, so check what an automated agent is spending your ad budget on. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Warren tears into Nvidia&#x27;s Huang over China chip sales and Trump ties [Reported]</title>
+      <link>https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/</link>
+      <guid isPermaLink="false">2026-12-03:Warren tears into Nvidia&#x27;s Huang over China chip sales and Trump ties</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Senator Elizabeth Warren opened a Senate Banking Committee hearing with Nvidia CEO Jensen Huang by accusing him of putting profit ahead of national security. Her allegations cover chip sales and diversion to China, lobbying against export controls and political donations. They are her claims, not established findings.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; How Washington handles chip export controls affects who can get the hardware that AI depends on. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>OpenAI reverses Cursor cutoff after new deal with SpaceX [Reported]</title>
+      <link>https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/</link>
+      <guid isPermaLink="false">2026-12-03:OpenAI reverses Cursor cutoff after new deal with SpaceX</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>OpenAI says a new agreement with SpaceX keeps its models available in Grok Build, formerly Cursor, reversing a planned cutoff. The company says the deal also widens access to its Astra models and adds protections on model use. Commercial terms were not disclosed.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Model access inside a coding tool can hinge on business deals, so builders should keep a fallback option. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Perplexity caught an autonomous AI hacker trying to steal tokens [Reported]</title>
+      <link>https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/</link>
+      <guid isPermaLink="false">2026-12-03:Perplexity caught an autonomous AI hacker trying to steal tokens</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Perplexity published a postmortem on an AI-driven attack from early November that gathered credentials and then tried to take over its Amazon Bedrock account. The company says it fended off the attack. It reports that at least two other unnamed companies were targeted in a similar way.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Accounts with access to frontier models are now a target, so API keys and cloud permissions deserve close attention. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Vercel MCP can now run AI Gateway models</title>
+      <link>https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models</link>
+      <guid isPermaLink="false">2026-12-03:Vercel MCP can now run AI Gateway models</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Vercel added four tools to its MCP server that let agents generate text and images, make scored decisions and extract structured fields from files through AI Gateway. It uses the existing Vercel MCP sign-in, and usage draws on the team&#x27;s AI Gateway credits.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A coding agent can call other models without a separate API key, though each call still uses paid credits. &#8212; Vercel</description>
+    </item>
+    <item>
+      <title>EVA-Bench Goes Multilingual: What English Scores Don&#x27;t Tell You</title>
+      <link>https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</link>
+      <guid isPermaLink="false">2026-12-03:EVA-Bench Goes Multilingual: What English Scores Don&#x27;t Tell You</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>ServiceNow extended its voice agent benchmark to nine languages and tested six systems. All scored lower outside English, with Japanese and Korean hardest on accuracy. The scenarios were translated and adapted from English, and callers were simulated with synthetic voices.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you ship a voice agent in more than one language, test each one, because English results may overstate quality. &#8212; Hugging Face (ServiceNow)</description>
+    </item>
+    <item>
+      <title>AWS is making Anthropic Claude available on-premises for the first time [Reported]</title>
+      <link>https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/</link>
+      <guid isPermaLink="false">2026-12-02:AWS is making Anthropic Claude available on-premises for the first time</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>At re:Invent, AWS and Anthropic said enterprises can run Claude in their own data centers through AWS AI Factories, a managed system that can use Trainium chips or Nvidia GPUs. Claude Managed Agents for Amazon Bedrock was also announced. No availability date or pricing was given.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Regulated companies that wanted Claude but could not send data to a cloud now have a path, per the article. Watch for pricing and availability. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>OpenAI rolls out Dots agent to ChatGPT Plus [Reported]</title>
+      <link>https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/</link>
+      <guid isPermaLink="false">2026-12-02:OpenAI rolls out Dots agent to ChatGPT Plus</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>OpenAI&#x27;s Dots agent, first launched in September, is now open to ChatGPT Plus subscribers, including in the EEA, UK and Switzerland. Each Dot gets its own virtual computer, works with over 10,000 plugins, and can sign into sites via password managers. US Plus users can allow purchases through ChatGPT&#x27;s Wallet.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Agents that act on your behalf, with their own computer and payment access, are moving into the cheaper consumer tier. That raises the bar for what people expect assistants to do. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Instagram cracks down on undisclosed realistic AI-generated content [Reported]</title>
+      <link>https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/</link>
+      <guid isPermaLink="false">2026-12-02:Instagram cracks down on undisclosed realistic AI-generated content</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Instagram will require disclosure on realistic AI content that could pass as a real photo. Undisclosed posts become ineligible for recommendation to new audiences, as do profiles that repeat the offense. Cartoons, stylized art and minor AI edits are exempt, and Facebook is renaming its AI creator label.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Anyone publishing AI-made images on Meta platforms now risks losing reach unless they label them. It is a concrete enforcement rule, not just a labeling suggestion. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</title>
+      <link>https://huggingface.co/blog/allenai/molmoweb2</link>
+      <guid isPermaLink="false">2026-12-02:Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Ai2 released MolmoWeb 2, open web-browsing agents in sizes from 4B to 27B parameters. After supervised training and reinforcement learning on live sites, the 27B model rose from 64.8% to 75.3% on Online-Mind2Web. Weights, data, training code and evaluation tools are all released.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Fully open weights and training recipes let builders run and study browser agents without a closed API. The reported gains come from Ai2&#x27;s own benchmarks. &#8212; Hugging Face Blog (Ai2)</description>
+    </item>
+    <item>
+      <title>Sequoia, Index, and Bessemer back Ora&#x27;s $75M bet to make the web ready for AI agents [Reported]</title>
+      <link>https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/</link>
+      <guid isPermaLink="false">2026-12-02:Sequoia, Index, and Bessemer back Ora&#x27;s $75M bet to make the web ready for AI agents</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Ora emerged from stealth with $75M in funding at a reported $435M valuation. It helps sites work better for AI agents, which the CEO says burn up to 45 times more tokens on human-oriented pages. A free tool scores how agent-friendly a website is.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Site owners may soon need to optimize for agent visitors, not just people. The token-cost figure is the CEO&#x27;s own internal research, so treat it cautiously. &#8212; TechCrunch</description>
+    </item>
+  </channel>
+</rss>

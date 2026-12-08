@@ -7,6 +7,7 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 ## Sections
 
 - [Zen the Pet Rock](https://zenthepetrock.com): "Zen the Pet Rock Tries to Go to Space", a pet rock learns to fly, one centimeter a day. Daily Shorts on YouTube (https://www.youtube.com/playlist?list=PLEYwBomKgABs).
+- [Daily AI News](https://www.kaizenlabai.com/news/): the day's top AI stories in plain English, each with its source, updated every morning (data: https://www.kaizenlabai.com/news/stories.json, RSS: https://www.kaizenlabai.com/news/feed.xml)
 - [Agents](https://www.kaizenlabai.com/agents/): AI agents and automations running in the lab: Today Report, Daily Check-in, Kaizen, Site Feedback, Email Scanners, AI Daily News, Opportunity Finder, Project Tracker
 - [Open Source](https://www.kaizenlabai.com/open-source/): code from the lab, open for anyone to use (GitHub: https://github.com/jeffreyaifudenna; this website's code: https://github.com/jeffreyaifudenna/kaizenlabai-site)
 - [Bots](https://www.kaizenlabai.com/bots/): live counts of bots that visited this site

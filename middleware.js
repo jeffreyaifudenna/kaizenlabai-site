@@ -13,7 +13,7 @@ import { botName, isTool, maybePerson, verify, visitorHash, redisConfig, redisPi
 
 export const config = {
   // Pages and the files bots read; skip images, icons, scripts and the API itself.
-  matcher: ['/', '/videos/:path*', '/agents/:path*', '/open-source/:path*', '/bots/:path*', '/robots.txt', '/llms.txt', '/sitemap.xml', '/index.md'],
+  matcher: ['/', '/videos/:path*', '/agents/:path*', '/news/:path*', '/open-source/:path*', '/bots/:path*', '/robots.txt', '/llms.txt', '/sitemap.xml', '/index.md'],
 };
 
 const TEN_DAYS = 60 * 60 * 24 * 10;
