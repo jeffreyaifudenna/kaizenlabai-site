@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "days": [
+    {
+      "date": "2026-12-09",
+      "stories": [
+        {
+          "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+          "source": "TechCrunch",
+          "published": "2026-12-08",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+          "summary": "Anthropic added safeguards that stop Claude from helping find new ways to break widely used cryptography, including post-quantum algorithms. The rule covers Opus 5.5, Fable 5.2 and Mythos 5.2 and even verified security researchers. Anthropic admits some legitimate math work may get blocked.",
+          "why": "Adding encryption to an app or fixing crypto bugs is still allowed, but anyone doing math or security work near cryptography should expect more refusals."
+        },
+        {
+          "title": "Google's Nano Banana 3 adds layers to take on pro image editing",
+          "source": "TechCrunch",
+          "published": "2026-12-08",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+          "summary": "Google released Nano Banana 3, an image model that can split pictures into layers, make transparent backgrounds, edit single objects and export SVG files. It is rolling out in Gemini, Search and Workspace apps, and to developers through the Gemini API in AI Studio.",
+          "why": "Layers and transparent backgrounds make AI images usable as real design assets, so builders can generate icons, stickers and editable graphics straight from the API."
+        },
+        {
+          "title": "Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work",
+          "source": "TechCrunch",
+          "published": "2026-12-09",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+          "summary": "Google expanded its Gemini agent for Workspace and added minis, sub-agents that take delegated tasks for one person or a team. Minis get their own email address and Drive account. The agent can also work in third-party apps like Slack and let users pick which model handles each task.",
+          "why": "Google, OpenAI and Meta now all sell agents as coworkers, which raises the bar for small tools that automate office work inside these suites."
+        },
+        {
+          "title": "A landmark report forecast AI doom by 2030. We checked if it's on track",
+          "source": "MIT Technology Review",
+          "published": "2026-12-09",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
+          "summary": "MIT Technology Review checked the 2025 AI 2027 forecast against what has happened since. It found the numbers, such as lab revenue, data center spending, AI power use and coding and hacking skill, broadly on track, but the predicted effects on society less so.",
+          "why": "It is a useful reality check on fast-takeoff claims: hard metrics have tracked the forecast so far, while the social upheaval it described has not clearly shown up yet."
+        },
+        {
+          "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+          "source": "Hugging Face",
+          "published": "2026-12-09",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/recall-eval",
+          "summary": "Hugging Face released recall-eval, an open benchmark for testing how well memory tools find answers in past coding-agent sessions. It has 676 questions across six sets in English, Chinese and Portuguese, drawn from real agent transcripts, plus a simple scorer and a baseline memory tool.",
+          "why": "If you build or pick a memory layer for coding agents, you can now measure it on real tool-heavy sessions instead of chat-only tests."
+        }
+      ]
+    },
     {
       "date": "2026-12-08",
       "stories": [
