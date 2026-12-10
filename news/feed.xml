@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Nscale&#x27;s Anthropic data center on hold as Nvidia&#x27;s austerity bites</title>
+      <link>https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/</link>
+      <guid isPermaLink="false">2026-12-10:Nscale&#x27;s Anthropic data center on hold as Nvidia&#x27;s austerity bites</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Nscale has paused work on its huge Monarch campus in West Virginia while it lines up financing, and the pause may run into 2027. Part of the site&#x27;s first phase was meant to serve Anthropic, and the news lands as Nvidia warns its cloud partners are facing delays.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Compute for frontier models depends on financing as much as chips. Delays like this can slow how fast new capacity reaches the labs and their customers. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Senator Hawley introduces a data center moratorium bill, the first from a Republican</title>
+      <link>https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/</link>
+      <guid isPermaLink="false">2026-12-10:Senator Hawley introduces a data center moratorium bill, the first from a Republican</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Senator Josh Hawley proposed a one-year pause on new and upgraded data centers unless builders meet conditions such as paying full utility costs, disclosing incentives and allowing community input. It is the first such bill from a Republican senator.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Opposition to data centers now spans both parties. Even if this bill stalls, local pushback could raise costs and slow the build-out that AI services rely on. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Work with Word, Excel and PowerPoint files in the GitHub Copilot app</title>
+      <link>https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/</link>
+      <guid isPermaLink="false">2026-12-10:Work with Word, Excel and PowerPoint files in the GitHub Copilot app</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>The GitHub Copilot app can now create Office files or open existing ones from OneDrive and SharePoint, editing them in a side canvas that several people can work in at once. It is a public preview, on by default for individuals and off by default for business plans.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Coding assistants are moving into everyday office work. Teams on Business or Enterprise plans need an admin to switch it on before trying it. &#8212; GitHub Changelog</description>
+    </item>
+    <item>
+      <title>Claude&#x27;s new explore page will let you find artifacts created by your colleagues</title>
+      <link>https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/</link>
+      <guid isPermaLink="false">2026-12-10:Claude&#x27;s new explore page will let you find artifacts created by your colleagues</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Anthropic launched an Explore page where Team and Enterprise users can browse and reuse artifacts that coworkers chose to share, plus a public gallery of examples. It is in beta on web and desktop, and not yet available in the EU or UK.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Sharing finished tools inside a company saves people from rebuilding the same thing. Publishing is opt-in, so nothing appears unless its creator chooses to share it. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Open, Standardized Reporting for the EU AI Office&#x27;s Harmful Manipulation Evaluations</title>
+      <link>https://huggingface.co/blog/evaleval-eu-ai-office</link>
+      <guid isPermaLink="false">2026-12-10:Open, Standardized Reporting for the EU AI Office&#x27;s Harmful Manipulation Evaluations</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>The European Commission released a study testing whether leading AI models can be pushed into manipulating people. This post publishes results from 16 of its evaluations in an open, standard format, covering models from OpenAI, Anthropic and Google.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Regulators are starting to test models directly, and open result formats let anyone check and compare the findings instead of relying on vendor claims. &#8212; Hugging Face Blog</description>
+    </item>
     <item>
       <title>Anthropic bans use of Claude to research vulnerabilities in widely used encryption</title>
       <link>https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/</link>
@@ -206,46 +246,6 @@
       <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
       <category>Research</category>
       <description>Google researchers describe a training method with one adjustable setting that lets models learn to reason from questions and answers alone, without written-out reasoning examples. Tests covered only text question answering with a few small and mid-sized models.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Written reasoning examples are costly to make, so a method that works without them could ease fine-tuning if it holds up more broadly. &#8212; Google Research</description>
-    </item>
-    <item>
-      <title>Trump AI task force sets first safety control deadlines for frontier labs [Reported]</title>
-      <link>https://www.semafor.com/article/12/03/2026/trump-ai-task-force-sets-first-safety-control-deadlines-for-frontier-labs</link>
-      <guid isPermaLink="false">2026-12-04:Trump AI task force sets first safety control deadlines for frontier labs</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Semafor reports that the White House AI task force and six companies agreed to deadlines under their nonbinding accord. Labs are to create internal safety teams and engage external auditors by December 31, with independent compliance committees due January 31. The account relies on a Trump administration official.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Voluntary pledges now have dates that can be checked, though Semafor notes there are still no clear consequences for missing them. &#8212; Semafor</description>
-    </item>
-    <item>
-      <title>Welcome Qwen 4: Cutting-edge intelligence on-device</title>
-      <link>https://huggingface.co/blog/qwen4</link>
-      <guid isPermaLink="false">2026-12-04:Welcome Qwen 4: Cutting-edge intelligence on-device</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Alibaba&#x27;s Qwen team released Qwen4-35B-A3B, an Apache 2.0 licensed model that takes text, images and video and has a 1 million token context window. It uses about 3.8 billion active parameters per token, and Hugging Face reports day-one support in tools including llama.cpp, vLLM and MLX.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A permissively licensed multimodal model with broad tool support is an easy candidate to test if you want to run AI on your own hardware. &#8212; Hugging Face</description>
-    </item>
-    <item>
-      <title>How we measure alignment</title>
-      <link>https://openai.com/index/how-we-measure-alignment/</link>
-      <guid isPermaLink="false">2026-12-04:How we measure alignment</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Research</category>
-      <description>OpenAI describes three ways it checks whether models behave as intended: fixed tests for known risks, studying behavior in real use, and using AI agents to provoke misbehavior. It says each method has limits, and that together they give stronger evidence than any one alone.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Anyone testing their own agents can borrow this mix, and the stated limits are a reminder that a passing test suite proves only so much. &#8212; OpenAI</description>
-    </item>
-    <item>
-      <title>Introducing mid-conversation instructions in the Gemini API</title>
-      <link>https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</link>
-      <guid isPermaLink="false">2026-12-04:Introducing mid-conversation instructions in the Gemini API</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Developers can now change system instructions or function tools partway through a conversation without breaking the prompt cache. The feature is in preview through the Interactions API, and newer instructions take priority when they conflict with earlier ones.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Long-running agents often need new rules or permissions midway, and keeping the cache avoids paying to reprocess the whole history. &#8212; Google</description>
-    </item>
-    <item>
-      <title>Vibe-coding startups look to advertising for growth, but spam risks loom [Reported]</title>
-      <link>https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/</link>
-      <guid isPermaLink="false">2026-12-04:Vibe-coding startups look to advertising for growth, but spam risks loom</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Emergent launched an AI agent that creates, runs and optimizes Google Ads campaigns, following a similar move by Replit last month. TechCrunch reports concerns that automating both site building and ad buying could add to low-quality sites and wasted ad spending.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; App builders are moving into finding customers too, so check what an automated agent is spending your ad budget on. &#8212; TechCrunch</description>
     </item>
   </channel>
 </rss>

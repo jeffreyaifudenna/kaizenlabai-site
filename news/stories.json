@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "days": [
+    {
+      "date": "2026-12-10",
+      "stories": [
+        {
+          "title": "Nscale's Anthropic data center on hold as Nvidia's austerity bites",
+          "source": "TechCrunch",
+          "published": "2026-12-10",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
+          "summary": "Nscale has paused work on its huge Monarch campus in West Virginia while it lines up financing, and the pause may run into 2027. Part of the site's first phase was meant to serve Anthropic, and the news lands as Nvidia warns its cloud partners are facing delays.",
+          "why": "Compute for frontier models depends on financing as much as chips. Delays like this can slow how fast new capacity reaches the labs and their customers."
+        },
+        {
+          "title": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+          "source": "TechCrunch",
+          "published": "2026-12-09",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+          "summary": "Senator Josh Hawley proposed a one-year pause on new and upgraded data centers unless builders meet conditions such as paying full utility costs, disclosing incentives and allowing community input. It is the first such bill from a Republican senator.",
+          "why": "Opposition to data centers now spans both parties. Even if this bill stalls, local pushback could raise costs and slow the build-out that AI services rely on."
+        },
+        {
+          "title": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app",
+          "source": "GitHub Changelog",
+          "published": "2026-12-09",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+          "summary": "The GitHub Copilot app can now create Office files or open existing ones from OneDrive and SharePoint, editing them in a side canvas that several people can work in at once. It is a public preview, on by default for individuals and off by default for business plans.",
+          "why": "Coding assistants are moving into everyday office work. Teams on Business or Enterprise plans need an admin to switch it on before trying it."
+        },
+        {
+          "title": "Claude's new explore page will let you find artifacts created by your colleagues",
+          "source": "TechCrunch",
+          "published": "2026-12-09",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+          "summary": "Anthropic launched an Explore page where Team and Enterprise users can browse and reuse artifacts that coworkers chose to share, plus a public gallery of examples. It is in beta on web and desktop, and not yet available in the EU or UK.",
+          "why": "Sharing finished tools inside a company saves people from rebuilding the same thing. Publishing is opt-in, so nothing appears unless its creator chooses to share it."
+        },
+        {
+          "title": "Open, Standardized Reporting for the EU AI Office's Harmful Manipulation Evaluations",
+          "source": "Hugging Face Blog",
+          "published": "2026-12-10",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+          "summary": "The European Commission released a study testing whether leading AI models can be pushed into manipulating people. This post publishes results from 16 of its evaluations in an open, standard format, covering models from OpenAI, Anthropic and Google.",
+          "why": "Regulators are starting to test models directly, and open result formats let anyone check and compare the findings instead of relying on vendor claims."
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "stories": [
