@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</title>
+      <link>https://www.anthropic.com/news/risk-report-updates</link>
+      <guid isPermaLink="false">2026-12-11:Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Anthropic now rates catastrophic risk from misalignment as low, and moved its rating for automated AI research risk from low to uncertain. It cites a more capable internal model and security limits. It has also delayed pretraining its next frontier model until January.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A lab publicly saying it is less sure about safety, and slowing a training run, is a signal to watch for anyone tracking how fast new models arrive. &#8212; Anthropic</description>
+    </item>
+    <item>
+      <title>Programmatic tool calling in GitHub Copilot</title>
+      <link>https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/</link>
+      <guid isPermaLink="false">2026-12-11:Programmatic tool calling in GitHub Copilot</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>In a public preview, Copilot can write a short JavaScript program that chains tool calls, filters large outputs and returns only the final result. It runs in a restricted environment under normal permission prompts. It is off by default and available on all Copilot plans.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Fewer round trips to the model can mean lower token spend on multi-step tasks, so it is worth trying on repetitive agent work. &#8212; GitHub Changelog</description>
+    </item>
+    <item>
+      <title>Here is Jensen Huang’s plan to stop Nvidia chip diversion [Reported]</title>
+      <link>https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/</link>
+      <guid isPermaLink="false">2026-12-11:Here is Jensen Huang’s plan to stop Nvidia chip diversion</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Nvidia&#x27;s CEO told a House committee the company will sell complete systems to cloud providers and keep ownership of them. Providers must disclose all end users and get a US export license where required, and Nvidia will physically inspect the hardware.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If adopted, this would change who controls AI hardware in the cloud and could add checks for anyone renting GPU capacity. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Google engineer resigns over ‘reckless pace of AI development’ [Reported]</title>
+      <link>https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/</link>
+      <guid isPermaLink="false">2026-12-11:Google engineer resigns over ‘reckless pace of AI development’</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Jeff Klingner, at Google for 14 years, publicly quit, objecting to its work on AI for autonomous weapons and the speed of development across frontier labs. TechCrunch had asked Google for comment and reported no response.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It adds to a run of safety-motivated departures from AI labs, which shapes public trust and the pressure for regulation. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</title>
+      <link>https://huggingface.co/blog/training-swarms-part-2</link>
+      <guid isPermaLink="false">2026-12-11:Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>The post tests when AI agents that communicate beat the same computing budget spent on independent attempts. Cited research shows big gains when agents hold different pieces of information. The authors also share a small laptop experiment, using one model and 60 questions, that you can rerun.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Before paying for a multi-agent setup, compare it with simply running one agent several times and voting, especially if every agent sees the same information. &#8212; Hugging Face</description>
+    </item>
     <item>
       <title>Nscale&#x27;s Anthropic data center on hold as Nvidia&#x27;s austerity bites</title>
       <link>https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/</link>
@@ -206,46 +246,6 @@
       <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
       <category>Research</category>
       <description>Ai2 released Molmo 3, open 4B and 8B vision-language models with weights, data and code. They add 3D understanding such as object distance and surface direction. Ai2 reports wins over some closed models on depth tests, while SAM 3 still leads on segmentation.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Open models that understand 3D scenes give robotics and vision builders something they can run and inspect themselves. &#8212; Hugging Face Blog (Ai2)</description>
-    </item>
-    <item>
-      <title>OpenAI is restricting its independent evaluators, Apollo Research exec says [Reported]</title>
-      <link>https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/</link>
-      <guid isPermaLink="false">2026-12-05:OpenAI is restricting its independent evaluators, Apollo Research exec says</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Apollo Research&#x27;s head of research said publicly that OpenAI has narrowed what the outside safety group may assess to part of one model&#x27;s training. OpenAI&#x27;s head of research called that a mischaracterization. The dispute is unresolved.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Outside safety checks are only as useful as the access behind them, so look for the scope before trusting an evaluation. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>OpenAI&#x27;s annualized revenue reportedly hovers at $50B [Reported]</title>
-      <link>https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/</link>
-      <guid isPermaLink="false">2026-12-05:OpenAI&#x27;s annualized revenue reportedly hovers at $50B</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Citing a Wall Street Journal report based on unnamed sources, TechCrunch says OpenAI&#x27;s annualized revenue was about $50 billion at the end of November, roughly flat over two months and short of projections.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Revenue pressure at a major model provider can shape pricing, usage limits and product priorities for people who build on it. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Introducing MedGemma 2: Our most capable open model for health AI developers</title>
-      <link>https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/</link>
-      <guid isPermaLink="false">2026-12-05:Introducing MedGemma 2: Our most capable open model for health AI developers</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Google released MedGemma 2, an open health model built on Gemma 4, in a 26-billion-parameter version and a smaller E4B version that can be compressed to run on phones. Google says it is not for direct clinical use without further validation.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Health app developers get an option they can host themselves, which helps when patient data should stay under their control. &#8212; Google Research</description>
-    </item>
-    <item>
-      <title>AI SDK 7.1</title>
-      <link>https://vercel.com/blog/ai-sdk-7-1</link>
-      <guid isPermaLink="false">2026-12-05:AI SDK 7.1</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Vercel&#x27;s AI SDK 7.1 adds tools for long-running agents, including new coding harness adapters, built-in bash and web fetch tools, batch processing and mid-task steering. Many features are marked experimental, and version 5 support ends at the end of 2026.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If your app uses this SDK, check your version&#x27;s support date and treat the experimental features as subject to change. &#8212; Vercel</description>
-    </item>
-    <item>
-      <title>Commitment tuning: Training reasoning models without annotated rationales</title>
-      <link>https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/</link>
-      <guid isPermaLink="false">2026-12-05:Commitment tuning: Training reasoning models without annotated rationales</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Research</category>
-      <description>Google researchers describe a training method with one adjustable setting that lets models learn to reason from questions and answers alone, without written-out reasoning examples. Tests covered only text question answering with a few small and mid-sized models.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Written reasoning examples are costly to make, so a method that works without them could ease fine-tuning if it holds up more broadly. &#8212; Google Research</description>
     </item>
   </channel>
 </rss>
