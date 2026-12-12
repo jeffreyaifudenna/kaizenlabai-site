@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing GPT‑6.3 Astra</title>
+      <link>https://openai.com/index/introducing-gpt-6-3-astra/</link>
+      <guid isPermaLink="false">2026-12-12:Introducing GPT‑6.3 Astra</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>OpenAI released GPT-6.3 Astra as its new flagship model in ChatGPT, Codex and the API. API pricing is listed as $8 per million input tokens and $40 per million output, the same as GPT-6.2 Astra.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Same price with a claimed benchmark lead means a free upgrade to test for coding agents. Benchmark claims come from OpenAI, so check on your own tasks. &#8212; OpenAI</description>
+    </item>
+    <item>
+      <title>Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</title>
+      <link>https://huggingface.co/blog/hf-s3ream</link>
+      <guid isPermaLink="false">2026-12-12:Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Hugging Face introduced hf-s3ream, an open-source tool that copies data from AWS S3 into Hugging Face Storage Buckets. The author reports moving 1,017 TiB across 11.7 million files in about 5 hours 40 minutes.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Moving big datasets is a real bottleneck for training and evaluation. A tested path off S3 lowers the effort of trying Hugging Face storage. &#8212; Hugging Face Blog</description>
+    </item>
+    <item>
+      <title>Jensen Huang had another bad day in Congress [Reported]</title>
+      <link>https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/</link>
+      <guid isPermaLink="false">2026-12-12:Jensen Huang had another bad day in Congress</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Nvidia&#x27;s CEO appeared before a classified House Intelligence Committee hearing, and lawmakers voiced continued concern. TechCrunch, citing the Wall Street Journal, says the probe may widen to how the Commerce Department handles export controls.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Chip export rules shape GPU supply and prices for everyone building with AI. Sourcing here is secondhand, so watch for official statements. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>SpaceX-inspired heat pump startup raises $320M to cool data centers [Reported]</title>
+      <link>https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/</link>
+      <guid isPermaLink="false">2026-12-12:SpaceX-inspired heat pump startup raises $320M to cool data centers</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Karman Industries raised $320 million at a $1.6 billion valuation to build cooling units for data centers. The company claims its unit replaces five conventional chillers with 10% less power, with first commercial units planned for summer 2027.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Cooling and power are limits on AI capacity, so money flowing here hints at where infrastructure is tight. The efficiency figures are the company&#x27;s own claims. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>SpaceX is building a 64-foot wall around its data center. Will it stop complaints? [Reported]</title>
+      <link>https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/</link>
+      <guid isPermaLink="false">2026-12-12:SpaceX is building a 64-foot wall around its data center. Will it stop complaints?</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>SpaceX plans a six-story wall around the Mississippi power plant feeding its Colossus data centers, aimed at reducing noise. Neighbors have sued over noise, and the article cites a study of emissions that a wall would not address.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Local pushback on data centers is becoming a real constraint on AI buildout. It shows community impact is now part of the cost. &#8212; TechCrunch</description>
+    </item>
     <item>
       <title>Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</title>
       <link>https://www.anthropic.com/news/risk-report-updates</link>
@@ -206,46 +246,6 @@
       <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
       <category>Research</category>
       <description>Multiverse Computing compressed an existing robot control model to under half its size and says it scored higher than the original on simulation benchmarks. The smaller model ran on an 8 GB NVIDIA Jetson board where the original did not fit. It has not yet been tested on physical robots.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Compression that keeps or improves accuracy could let robot models run on cheap onboard hardware, but the results are the authors&#x27; own simulation runs so far. &#8212; Hugging Face (Multiverse Computing)</description>
-    </item>
-    <item>
-      <title>TSMC adds $100B to Arizona factory because everyone is thirsty for chips [Reported]</title>
-      <link>https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/</link>
-      <guid isPermaLink="false">2026-12-06:TSMC adds $100B to Arizona factory because everyone is thirsty for chips</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>TSMC will invest another $100 billion in its Arizona campus, announced at the groundbreaking of its fifth wafer factory. The company says its Arizona commitment has grown from $12 billion in 2020 to $265 billion.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Chip supply sets the pace and price of AI compute, so more US capacity matters to anyone building on or budgeting for AI. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>YouTube says it&#x27;s cutting off &#x27;fully AI&#x27; tracks from subscription payouts [Reported]</title>
-      <link>https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/</link>
-      <guid isPermaLink="false">2026-12-06:YouTube says it&#x27;s cutting off &#x27;fully AI&#x27; tracks from subscription payouts</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>YouTube will leave music that is fully AI-generated out of the subscription revenue it pays to artists, though it is not removing such music. It is also adding a tool for artists to find songs imitating their voice and request removal.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Platforms are starting to put money rules around AI content, which affects anyone planning to publish AI-made media. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Measuring model capabilities for pacing the frontier</title>
-      <link>https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</link>
-      <guid isPermaLink="false">2026-12-06:Measuring model capabilities for pacing the frontier</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Anthropic replies to an OpenAI proposal to use pretraining loss to set shared limits on frontier AI development. It shares its own loss curve but argues loss misses gains from reinforcement learning, so pacing should combine several measures.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It shows how the labs are debating what to measure if development ever gets paced, which will shape future safety rules. &#8212; Anthropic</description>
-    </item>
-    <item>
-      <title>Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)</title>
-      <link>https://simonwillison.net/2026/Dec/5/datasette-agent/</link>
-      <guid isPermaLink="false">2026-12-06:Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)</guid>
-      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Simon Willison links a video demo of Datasette Agent, an assistant that helps explore and analyze data in a SQLite database. The demo has it working with Datasette Charts, including adding annotations. A preview runs on a site that requires GitHub sign-in.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A concrete example of an AI assistant attached to a small, ordinary database, a pattern you can copy for your own data projects. &#8212; Simon Willison&#x27;s Weblog</description>
-    </item>
-    <item>
-      <title>Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</title>
-      <link>https://huggingface.co/blog/allenai/molmo3</link>
-      <guid isPermaLink="false">2026-12-06:Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</guid>
-      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Research</category>
-      <description>Ai2 released Molmo 3, open 4B and 8B vision-language models with weights, data and code. They add 3D understanding such as object distance and surface direction. Ai2 reports wins over some closed models on depth tests, while SAM 3 still leads on segmentation.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Open models that understand 3D scenes give robotics and vision builders something they can run and inspect themselves. &#8212; Hugging Face Blog (Ai2)</description>
     </item>
   </channel>
 </rss>

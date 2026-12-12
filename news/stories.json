@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "days": [
+    {
+      "date": "2026-12-12",
+      "stories": [
+        {
+          "title": "Introducing GPT‑6.3 Astra",
+          "source": "OpenAI",
+          "published": "2026-12-11",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "summary": "OpenAI released GPT-6.3 Astra as its new flagship model in ChatGPT, Codex and the API. API pricing is listed as $8 per million input tokens and $40 per million output, the same as GPT-6.2 Astra.",
+          "why": "Same price with a claimed benchmark lead means a free upgrade to test for coding agents. Benchmark claims come from OpenAI, so check on your own tasks."
+        },
+        {
+          "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+          "source": "Hugging Face Blog",
+          "published": "2026-12-11",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "summary": "Hugging Face introduced hf-s3ream, an open-source tool that copies data from AWS S3 into Hugging Face Storage Buckets. The author reports moving 1,017 TiB across 11.7 million files in about 5 hours 40 minutes.",
+          "why": "Moving big datasets is a real bottleneck for training and evaluation. A tested path off S3 lowers the effort of trying Hugging Face storage."
+        },
+        {
+          "title": "Jensen Huang had another bad day in Congress",
+          "source": "TechCrunch",
+          "published": "2026-12-11",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+          "summary": "Nvidia's CEO appeared before a classified House Intelligence Committee hearing, and lawmakers voiced continued concern. TechCrunch, citing the Wall Street Journal, says the probe may widen to how the Commerce Department handles export controls.",
+          "why": "Chip export rules shape GPU supply and prices for everyone building with AI. Sourcing here is secondhand, so watch for official statements."
+        },
+        {
+          "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+          "source": "TechCrunch",
+          "published": "2026-12-11",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+          "summary": "Karman Industries raised $320 million at a $1.6 billion valuation to build cooling units for data centers. The company claims its unit replaces five conventional chillers with 10% less power, with first commercial units planned for summer 2027.",
+          "why": "Cooling and power are limits on AI capacity, so money flowing here hints at where infrastructure is tight. The efficiency figures are the company's own claims."
+        },
+        {
+          "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
+          "source": "TechCrunch",
+          "published": "2026-12-11",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+          "summary": "SpaceX plans a six-story wall around the Mississippi power plant feeding its Colossus data centers, aimed at reducing noise. Neighbors have sued over noise, and the article cites a study of emissions that a wall would not address.",
+          "why": "Local pushback on data centers is becoming a real constraint on AI buildout. It shows community impact is now part of the cost."
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "stories": [
