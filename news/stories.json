@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "days": [
+    {
+      "date": "2026-12-13",
+      "stories": [
+        {
+          "title": "Decision models in GitHub Copilot",
+          "source": "GitHub Changelog",
+          "published": "2026-12-12",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+          "summary": "GitHub put decision models into public preview across the Copilot SDK and CLI on all plans. They answer yes/no, multiple-choice and scoring questions and return a probability for each answer, and the SDK can ask up to 32 questions over shared context in one request.",
+          "why": "Scored yes/no answers with probabilities are handy for triage, routing and checks in scripts and CI, without parsing free-form chat replies."
+        },
+        {
+          "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+          "source": "TechCrunch",
+          "published": "2026-12-13",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+          "summary": "Security firm Tracebit seeded a test cloud environment with classic games and fake promises of access keys for winners, then pointed AI hacking agents at it. On average the agents completed 21% fewer objectives, took 2.7 times longer and roughly doubled their spend, though stronger agents sometimes ignored the bait.",
+          "why": "It suggests cheap decoys can waste an attacking agent's time and money, and it is a reminder that your own agents can be sidetracked the same way."
+        },
+        {
+          "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+          "source": "TechCrunch",
+          "published": "2026-12-12",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+          "summary": "Two former safety staff, one from Anthropic and one from OpenAI, have joined the nonprofit Encode to advise on AI policy. Encode co-sponsors California SB 27, which would let the state limit compute for frontier research such as self-improving AI. OpenAI disputed parts of the account.",
+          "why": "Former insiders backing state bills on compute limits could shape what frontier labs are allowed to train, and how fast new models reach builders."
+        },
+        {
+          "title": "Google may have paused its work with data labeling startup Mercor",
+          "source": "TechCrunch",
+          "published": "2026-12-12",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+          "summary": "Citing Forbes, TechCrunch reports that Google paused work with Mercor, one of its big data labeling vendors, and Google declined to comment. It follows accusations that Mercor let Chinese firms copy US models, which Mercor's CEO calls false while saying China is under 1% of revenue.",
+          "why": "Training data vendors sit underneath most frontier models, so trust questions about who they serve can quickly reshape partnerships across the industry."
+        },
+        {
+          "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
+          "source": "TechCrunch",
+          "published": "2026-12-11",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+          "summary": "Citing Axios, TechCrunch reports that US officials and top AI companies are discussing a soft nationalization of frontier AI. Ideas include treating frontier research as a national security secret, placing security staff inside labs, or requiring federal approval before advanced models are released. It notes clearance rules would exclude many top foreign-born researchers.",
+          "why": "Federal sign-off on model releases would slow and gate access to the newest models, and clearance rules could reshape who gets to work at frontier labs."
+        }
+      ]
+    },
     {
       "date": "2026-12-12",
       "stories": [

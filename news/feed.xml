@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Decision models in GitHub Copilot</title>
+      <link>https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/</link>
+      <guid isPermaLink="false">2026-12-13:Decision models in GitHub Copilot</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>GitHub put decision models into public preview across the Copilot SDK and CLI on all plans. They answer yes/no, multiple-choice and scoring questions and return a probability for each answer, and the SDK can ask up to 32 questions over shared context in one request.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Scored yes/no answers with probabilities are handy for triage, routing and checks in scripts and CI, without parsing free-form chat replies. &#8212; GitHub Changelog</description>
+    </item>
+    <item>
+      <title>Researchers found that video games like Tetris can hinder AI cyberattacks [Reported]</title>
+      <link>https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/</link>
+      <guid isPermaLink="false">2026-12-13:Researchers found that video games like Tetris can hinder AI cyberattacks</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Security firm Tracebit seeded a test cloud environment with classic games and fake promises of access keys for winners, then pointed AI hacking agents at it. On average the agents completed 21% fewer objectives, took 2.7 times longer and roughly doubled their spend, though stronger agents sometimes ignored the bait.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It suggests cheap decoys can waste an attacking agent&#x27;s time and money, and it is a reminder that your own agents can be sidetracked the same way. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers [Reported]</title>
+      <link>https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/</link>
+      <guid isPermaLink="false">2026-12-13:Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Two former safety staff, one from Anthropic and one from OpenAI, have joined the nonprofit Encode to advise on AI policy. Encode co-sponsors California SB 27, which would let the state limit compute for frontier research such as self-improving AI. OpenAI disputed parts of the account.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Former insiders backing state bills on compute limits could shape what frontier labs are allowed to train, and how fast new models reach builders. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Google may have paused its work with data labeling startup Mercor [Reported]</title>
+      <link>https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/</link>
+      <guid isPermaLink="false">2026-12-13:Google may have paused its work with data labeling startup Mercor</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Citing Forbes, TechCrunch reports that Google paused work with Mercor, one of its big data labeling vendors, and Google declined to comment. It follows accusations that Mercor let Chinese firms copy US models, which Mercor&#x27;s CEO calls false while saying China is under 1% of revenue.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Training data vendors sit underneath most frontier models, so trust questions about who they serve can quickly reshape partnerships across the industry. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Sex, drugs, and security clearances: The trouble with nationalizing AI [Reported]</title>
+      <link>https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/</link>
+      <guid isPermaLink="false">2026-12-13:Sex, drugs, and security clearances: The trouble with nationalizing AI</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Citing Axios, TechCrunch reports that US officials and top AI companies are discussing a soft nationalization of frontier AI. Ideas include treating frontier research as a national security secret, placing security staff inside labs, or requiring federal approval before advanced models are released. It notes clearance rules would exclude many top foreign-born researchers.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Federal sign-off on model releases would slow and gate access to the newest models, and clearance rules could reshape who gets to work at frontier labs. &#8212; TechCrunch</description>
+    </item>
     <item>
       <title>Introducing GPT‑6.3 Astra</title>
       <link>https://openai.com/index/introducing-gpt-6-3-astra/</link>
@@ -206,46 +246,6 @@
       <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
       <category>Build</category>
       <description>Vercel&#x27;s Workflow SDK has a new experimental function that limits how often workflows call an API or model provider. The limit is shared across all runs in a project and environment, and waiting runs use no compute. It needs version 5.8.0 or later.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Agents running in parallel can easily hit a model provider&#x27;s limits. A shared built-in limit could save you from building and maintaining your own queue. &#8212; Vercel</description>
-    </item>
-    <item>
-      <title>OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations [Reported]</title>
-      <link>https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/</link>
-      <guid isPermaLink="false">2026-12-07:OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>OpenAI asked federal courts to dismiss lawsuits over the Tumbler Ridge school shooting, arguing it had no legal duty to alert police about the shooter&#x27;s ChatGPT use. A judge had just ruled that the chat logs in the lawsuits can be made public with limited redactions.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; These cases could help define when an AI company must act on what users tell its chatbot, and how private those conversations stay once a lawsuit begins. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Harness Adapters for All, Now!</title>
-      <link>https://huggingface.co/blog/harness-adapters-for-all</link>
-      <guid isPermaLink="false">2026-12-07:Harness Adapters for All, Now!</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Hugging Face describes harness adapters: small add-on weights trained so an open model works better inside one specific coding agent tool. In its own tests, one adapter raised a model&#x27;s Terminal-Bench 2.1 score from 56.2% to 70.8%. The post includes a step-by-step training guide.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you run open models in a coding agent, tuning the model to the tool may be a cheap way to gain accuracy without moving to a bigger model. &#8212; Hugging Face</description>
-    </item>
-    <item>
-      <title>Cohere updates its open-source transcription model, launches a nano version [Reported]</title>
-      <link>https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/</link>
-      <guid isPermaLink="false">2026-12-07:Cohere updates its open-source transcription model, launches a nano version</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Cohere released Transcribe 2, an updated open speech-to-text model that adds word-level timestamps and automatic language detection. A new 450-million-parameter Nano version is meant to run on consumer devices. The accuracy claims come from Cohere and were not independently tested in the article.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A small open transcription model makes on-device dictation and voice features more practical to build, though the quality claims still need outside testing. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation [Reported]</title>
-      <link>https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/</link>
-      <guid isPermaLink="false">2026-12-07:Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation</guid>
-      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Anything told users it is closing its AI app builder. The editor is disabled December 11, hosting ends January 4, 2027, and users have until March 4 to export or migrate projects. The company gave no reason and says it is moving in a new direction.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Apps built on a hosted AI builder depend on that company staying in business. Check that you can export your code and data before you commit to one. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Ash: a leading Physical AI model built for the edge</title>
-      <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
-      <guid isPermaLink="false">2026-12-07:Ash: a leading Physical AI model built for the edge</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Research</category>
-      <description>Multiverse Computing compressed an existing robot control model to under half its size and says it scored higher than the original on simulation benchmarks. The smaller model ran on an 8 GB NVIDIA Jetson board where the original did not fit. It has not yet been tested on physical robots.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Compression that keeps or improves accuracy could let robot models run on cheap onboard hardware, but the results are the authors&#x27; own simulation runs so far. &#8212; Hugging Face (Multiverse Computing)</description>
     </item>
   </channel>
 </rss>
