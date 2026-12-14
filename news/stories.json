@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "days": [
+    {
+      "date": "2026-12-14",
+      "stories": [
+        {
+          "title": "Claude users' biggest request is AI safety",
+          "source": "TechCrunch",
+          "published": "2026-12-13",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+          "summary": "Anthropic interviewed about 490,000 Claude users in 180 countries. The top request was safer AI development at 32 percent, ahead of wider access at 27 percent. Users in wealthier countries leaned toward safety, while poorer countries more often said AI costs too much. The sample is opt-in Claude users, not the general public.",
+          "why": "It suggests even heavy AI users want vendors to slow down on risk, which may shape how labs pitch safety as a product feature."
+        },
+        {
+          "title": "OpenAI reportedly sees major revenue slowdown",
+          "source": "TechCrunch",
+          "published": "2026-12-12",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+          "summary": "Citing the Wall Street Journal, TechCrunch says OpenAI missed most of its November revenue targets, with its enterprise product falling 42 percent short. Growth reportedly slowed sharply after the summer, and some big API customers cut spending. Earlier price cuts and a lukewarm GPT 6.2 launch are named as possible causes.",
+          "why": "If the biggest AI vendor is feeling price pressure, expect more discounting and competition among model providers, which can lower costs for builders."
+        },
+        {
+          "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+          "source": "MIT Technology Review",
+          "published": "2026-12-14",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+          "summary": "Startups like Brox pay physicians to be interviewed, then build AI copies of them that drug companies can question for market research. Brox says its clones are far more accurate than a generic model, but a Columbia researcher found such digital twins only modestly better. Some generated reports included quotes no real doctor gave.",
+          "why": "Synthetic experts are becoming a paid product, so the question of how to check AI stand-ins against real people now matters beyond research labs."
+        },
+        {
+          "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+          "source": "OpenAI",
+          "published": "2026-12-11",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+          "summary": "Mozilla built an agent workflow on GPT-6 Cyber that found 146 Firefox bugs in about three weeks, 17 of them high severity. Each target runs in its own virtual machine, a second agent double-checks every finding, and human engineers write and review the fixes. This is an OpenAI customer story, so the figures come from the two companies.",
+          "why": "It is a concrete pattern for AI security testing: isolate the agent, add a checking agent, and keep humans on the final fix."
+        },
+        {
+          "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+          "source": "Simon Willison's Weblog",
+          "published": "2026-12-13",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+          "summary": "Simon Willison added a video command to shot-scraper, his command-line tool for screenshots and browser automation. You describe a sequence of page actions in a simple YAML file and it records them as a video. The format is designed so coding agents can write it after reading the help text.",
+          "why": "Letting an agent record a short video of what it built is an easy way to review its work without running everything yourself."
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "stories": [

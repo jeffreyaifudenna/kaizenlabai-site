@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Claude users&#x27; biggest request is AI safety</title>
+      <link>https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/</link>
+      <guid isPermaLink="false">2026-12-14:Claude users&#x27; biggest request is AI safety</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Anthropic interviewed about 490,000 Claude users in 180 countries. The top request was safer AI development at 32 percent, ahead of wider access at 27 percent. Users in wealthier countries leaned toward safety, while poorer countries more often said AI costs too much. The sample is opt-in Claude users, not the general public.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It suggests even heavy AI users want vendors to slow down on risk, which may shape how labs pitch safety as a product feature. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>OpenAI reportedly sees major revenue slowdown [Reported]</title>
+      <link>https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/</link>
+      <guid isPermaLink="false">2026-12-14:OpenAI reportedly sees major revenue slowdown</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Citing the Wall Street Journal, TechCrunch says OpenAI missed most of its November revenue targets, with its enterprise product falling 42 percent short. Growth reportedly slowed sharply after the summer, and some big API customers cut spending. Earlier price cuts and a lukewarm GPT 6.2 launch are named as possible causes.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If the biggest AI vendor is feeling price pressure, expect more discounting and competition among model providers, which can lower costs for builders. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Doctors are getting paid $500 an hour to create AI clones of themselves [Reported]</title>
+      <link>https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/</link>
+      <guid isPermaLink="false">2026-12-14:Doctors are getting paid $500 an hour to create AI clones of themselves</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Startups like Brox pay physicians to be interviewed, then build AI copies of them that drug companies can question for market research. Brox says its clones are far more accurate than a generic model, but a Columbia researcher found such digital twins only modestly better. Some generated reports included quotes no real doctor gave.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Synthetic experts are becoming a paid product, so the question of how to check AI stand-ins against real people now matters beyond research labs. &#8212; MIT Technology Review</description>
+    </item>
+    <item>
+      <title>How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</title>
+      <link>https://openai.com/business/customer-stories/mozilla-firefox-security</link>
+      <guid isPermaLink="false">2026-12-14:How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Mozilla built an agent workflow on GPT-6 Cyber that found 146 Firefox bugs in about three weeks, 17 of them high severity. Each target runs in its own virtual machine, a second agent double-checks every finding, and human engineers write and review the fixes. This is an OpenAI customer story, so the figures come from the two companies.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It is a concrete pattern for AI security testing: isolate the agent, add a checking agent, and keep humans on the final fix. &#8212; OpenAI</description>
+    </item>
+    <item>
+      <title>shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</title>
+      <link>https://simonwillison.net/2026/Dec/13/shot-scraper-video/</link>
+      <guid isPermaLink="false">2026-12-14:shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Simon Willison added a video command to shot-scraper, his command-line tool for screenshots and browser automation. You describe a sequence of page actions in a simple YAML file and it records them as a video. The format is designed so coding agents can write it after reading the help text.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Letting an agent record a short video of what it built is an easy way to review its work without running everything yourself. &#8212; Simon Willison&#x27;s Weblog</description>
+    </item>
     <item>
       <title>Decision models in GitHub Copilot</title>
       <link>https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/</link>
@@ -206,46 +246,6 @@
       <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
       <category>Build</category>
       <description>Hugging Face released recall-eval, an open benchmark for testing how well memory tools find answers in past coding-agent sessions. It has 676 questions across six sets in English, Chinese and Portuguese, drawn from real agent transcripts, plus a simple scorer and a baseline memory tool.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you build or pick a memory layer for coding agents, you can now measure it on real tool-heavy sessions instead of chat-only tests. &#8212; Hugging Face</description>
-    </item>
-    <item>
-      <title>Microsoft president says AI is &#x27;slipping beyond our control,&#x27; calls for safety regulation</title>
-      <link>https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html</link>
-      <guid isPermaLink="false">2026-12-08:Microsoft president says AI is &#x27;slipping beyond our control,&#x27; calls for safety regulation</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Microsoft president Brad Smith wants Congress to pass an AI safety law in the first half of 2027. His proposals include letting the government block the release of dangerous models and having cloud providers check who their customers are.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If cloud customer checks became law, they could reach developers who rent computing power, not just the labs that train the biggest models. &#8212; CNBC</description>
-    </item>
-    <item>
-      <title>The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work</title>
-      <link>https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/</link>
-      <guid isPermaLink="false">2026-12-08:The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>The New York Times filed a lawsuit accusing Elon Musk&#x27;s SpaceXAI of training its Grok chatbot on the paper&#x27;s copyrighted work. The Times has already sued OpenAI, Microsoft and Perplexity. SpaceXAI had not yet addressed the suit when the story was published.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Where training data comes from remains a legal risk for AI companies, and the outcome of cases like this could affect what models cost and what they can say about the news. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Roblox brings its AI game creation tool Build to the US</title>
-      <link>https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/</link>
-      <guid isPermaLink="false">2026-12-08:Roblox brings its AI game creation tool Build to the US</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Roblox is starting to roll out Build in the US, a mobile tool that turns text prompts into basic games without programming. The company says more than 1.3 million players have already used it to make over 300,000 games in five other countries.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It puts prompt-based creation in front of a huge gaming audience. The harder problem may be helping good games stand out when anyone can make one. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Join Google and Kaggle&#x27;s new AI Evaluation Intensive</title>
-      <link>https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/</link>
-      <guid isPermaLink="false">2026-12-08:Join Google and Kaggle&#x27;s new AI Evaluation Intensive</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Google and Kaggle are running a free five-day course on testing AI agents, from January 25 to 29, 2027. Each day includes a whitepaper, podcast, coding lab, case study and livestream. Registration is open now.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Many builders still judge an agent by trying it a few times. Repeatable tests make it easier to tell whether a change helped or quietly broke something. &#8212; Google</description>
-    </item>
-    <item>
-      <title>Workflow SDK adds durable rate limits</title>
-      <link>https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits</link>
-      <guid isPermaLink="false">2026-12-08:Workflow SDK adds durable rate limits</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Vercel&#x27;s Workflow SDK has a new experimental function that limits how often workflows call an API or model provider. The limit is shared across all runs in a project and environment, and waiting runs use no compute. It needs version 5.8.0 or later.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Agents running in parallel can easily hit a model provider&#x27;s limits. A shared built-in limit could save you from building and maintaining your own queue. &#8212; Vercel</description>
     </item>
   </channel>
 </rss>
