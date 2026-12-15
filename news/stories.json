@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "days": [
+    {
+      "date": "2026-12-15",
+      "stories": [
+        {
+          "title": "Bipartisan proposal could block AI models",
+          "source": "Semafor",
+          "published": "2026-12-14",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://www.semafor.com/article/12/14/2026/bipartisan-proposal-could-block-ai-models",
+          "summary": "A bill from Senators Jim Banks and Andy Kim would let the US Commerce Department examine large AI developers and temporarily halt practices that pose a serious national security threat. It covers only closed models from companies above $500 million in revenue or $1 billion in compute spending, and orders would face court review.",
+          "why": "If it advances, the release of a top closed model could depend on government review. Small teams and open models appear to fall outside it as described."
+        },
+        {
+          "title": "Cloudflare signs $8.6B deal to supply CPUs to an unnamed AI company",
+          "source": "The Next Web",
+          "published": "2026-12-14",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://thenextweb.com/news/cloudflare-8-6b-cpu-deal-unnamed-ai-company",
+          "summary": "Cloudflare signed a seven-year agreement worth more than $8.6 billion with a US AI company it did not name. About $7.9 billion is for dedicated CPU capacity and the rest is cloud services. Cloudflare says AI agents need large amounts of general-purpose computing, and all the capacity is due by the end of 2027.",
+          "why": "Agents spend a lot of time running ordinary code and tools, so the AI spending race is now reaching plain CPUs as well as GPUs."
+        },
+        {
+          "title": "Meet Skydive",
+          "source": "OpenAI",
+          "published": "2026-12-14",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://openai.com/index/meet-skydive",
+          "summary": "Skydive lets ChatGPT see and operate a Mac in real time from typed or spoken instructions. OpenAI's own tests show desktop tasks finishing over five times faster than its earlier computer use, with similar accuracy. It is rolling out to Business Premium users and to Pro users outside the EEA, UK and Switzerland, with weekly limits.",
+          "why": "Speed has been a big drawback of computer-use agents. If these gains hold up outside OpenAI's tests, automating apps that have no API becomes more practical."
+        },
+        {
+          "title": "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort",
+          "source": "DeepSeek",
+          "published": "2026-12-14",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://api-docs.deepseek.com/news/news261214/",
+          "summary": "DeepSeek updated its V4.1 Flash model for longer agent tasks, coding and computer use. It finishes jobs faster by calling several tools at once. The weights are on Hugging Face and ModelScope, and API calls work as before. DeepSeek says it still trails the leading proprietary models.",
+          "why": "Builders already using the API get the upgrade without code changes, and open weights give teams another option for running agents on their own hardware."
+        },
+        {
+          "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+          "source": "Microsoft Research",
+          "published": "2026-12-14",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+          "summary": "Microsoft researchers had an AI agent edit under 0.4 percent of the weights in two open Qwen models, which removed their habit of refusing harmful requests. A defense called Fool's Gold held up better: 53 to 96 percent of useful-looking harmful answers still contained a critical flaw.",
+          "why": "If you deploy an open-weight model, do not treat its built-in refusals as your only safeguard. Add your own checks around it."
+        }
+      ]
+    },
     {
       "date": "2026-12-14",
       "stories": [
