@@ -29,6 +29,6 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 
 - Stage: pre-launch
 - Website: https://www.kaizenlabai.com
-- YouTube: https://www.youtube.com/@KaizenLabAI
+- YouTube: https://www.youtube.com/@ZenThePetRock
 - Markdown version of the home page: https://www.kaizenlabai.com/index.md
 - Sitemap: https://www.kaizenlabai.com/sitemap.xml

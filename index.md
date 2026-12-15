@@ -14,5 +14,5 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 
 On the page, the logo opens a lab remote: Kaizen (a get-better-every-day game), Draw, Kintsugi, Zen, X-ray (the code behind the page), Bot radar, Terminal, Zenkai (a pocket sampler) Train (a dot that learns a maze you draw, by trial and error) and Stats (live site numbers).
 
-- YouTube: https://www.youtube.com/@KaizenLabAI
+- YouTube: https://www.youtube.com/@ZenThePetRock
 - LLM summary: https://www.kaizenlabai.com/llms.txt
