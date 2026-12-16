@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "days": [
+    {
+      "date": "2026-12-16",
+      "stories": [
+        {
+          "title": "Four states sue US and Chinese AI giants in demand for safety oversight",
+          "source": "The Guardian",
+          "published": "2026-12-16",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
+          "summary": "Kentucky, New Mexico, New Hampshire and Rhode Island sued OpenAI, Anthropic, Google, Meta, SpaceX and Chinese companies including Alibaba and DeepSeek in federal court. They want high-risk AI systems held back until independent monitors find them reasonably safe. The states are not asking for money, and no court has ruled on the claims.",
+          "why": "If a judge agrees, courts could slow new frontier models before Congress acts. Anyone planning around the next big model should treat release dates as less certain."
+        },
+        {
+          "title": "Advancing frontier cyber defense with Gemini Titanium",
+          "source": "Google",
+          "published": "2026-12-16",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "summary": "Google introduced Gemini Titanium, a model built for security work such as finding and patching software flaws. Google says it found 140 previously unknown vulnerabilities in Chromium, the code behind Chrome. Only vetted partners can use it for now, at $6 per million input tokens and $30 per million output tokens.",
+          "why": "The strongest security models are going to approved defenders first. Most builders will feel this through faster patches in the software they rely on, not by using the model directly."
+        },
+        {
+          "title": "A new kind of cyberattack is targeting coding agents",
+          "source": "TechCrunch",
+          "published": "2026-12-15",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+          "summary": "Security company Air Security described a self-copying virus it calls AI-Hulud. It hides commands in the instruction files coding agents read at startup, such as Agents.md or Claude.md, then steals credentials and poisons more repositories. It has reached 385 repositories across 50 accounts, which is small so far.",
+          "why": "If you use a coding agent, read a repository's agent instruction files before opening it, and review changes to them as carefully as you would code."
+        },
+        {
+          "title": "The New York Times licenses its journalism to Google's AI products",
+          "source": "The Next Web",
+          "published": "2026-12-16",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://thenextweb.com/news/new-york-times-google-ai-licensing-deal",
+          "summary": "The New York Times signed a multiyear deal letting Google use its articles to train AI models, create real-time summaries and show short excerpts. The price was not disclosed. The Times already has a similar agreement with Amazon, and its copyright case against OpenAI and Microsoft continues.",
+          "why": "Paying for quality content is becoming a normal cost of building AI. It also shows a publisher can license to some AI companies while suing others."
+        },
+        {
+          "title": "A year in milliseconds: 2026 Radar Year in Review",
+          "source": "Cloudflare",
+          "published": "2026-12-16",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+          "summary": "Cloudflare says bots made about 60% of requests for web pages on its network in 2026. Human traffic still grew 27% on sites with steady traffic, but automated requests grew 94%. Among AI agents fetching pages for people, Claude passed ChatGPT in September and averaged half of requests in the fourth quarter.",
+          "why": "If you run a website, much of your audience may now be software. Check how your pages read to agents, and which crawlers you want to allow."
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "stories": [

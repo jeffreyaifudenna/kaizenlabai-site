@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Four states sue US and Chinese AI giants in demand for safety oversight</title>
+      <link>https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety</link>
+      <guid isPermaLink="false">2026-12-16:Four states sue US and Chinese AI giants in demand for safety oversight</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>Kentucky, New Mexico, New Hampshire and Rhode Island sued OpenAI, Anthropic, Google, Meta, SpaceX and Chinese companies including Alibaba and DeepSeek in federal court. They want high-risk AI systems held back until independent monitors find them reasonably safe. The states are not asking for money, and no court has ruled on the claims.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If a judge agrees, courts could slow new frontier models before Congress acts. Anyone planning around the next big model should treat release dates as less certain. &#8212; The Guardian</description>
+    </item>
+    <item>
+      <title>Advancing frontier cyber defense with Gemini Titanium</title>
+      <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</link>
+      <guid isPermaLink="false">2026-12-16:Advancing frontier cyber defense with Gemini Titanium</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>Google introduced Gemini Titanium, a model built for security work such as finding and patching software flaws. Google says it found 140 previously unknown vulnerabilities in Chromium, the code behind Chrome. Only vetted partners can use it for now, at $6 per million input tokens and $30 per million output tokens.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; The strongest security models are going to approved defenders first. Most builders will feel this through faster patches in the software they rely on, not by using the model directly. &#8212; Google</description>
+    </item>
+    <item>
+      <title>A new kind of cyberattack is targeting coding agents [Reported]</title>
+      <link>https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/</link>
+      <guid isPermaLink="false">2026-12-16:A new kind of cyberattack is targeting coding agents</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Security company Air Security described a self-copying virus it calls AI-Hulud. It hides commands in the instruction files coding agents read at startup, such as Agents.md or Claude.md, then steals credentials and poisons more repositories. It has reached 385 repositories across 50 accounts, which is small so far.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you use a coding agent, read a repository&#x27;s agent instruction files before opening it, and review changes to them as carefully as you would code. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>The New York Times licenses its journalism to Google&#x27;s AI products</title>
+      <link>https://thenextweb.com/news/new-york-times-google-ai-licensing-deal</link>
+      <guid isPermaLink="false">2026-12-16:The New York Times licenses its journalism to Google&#x27;s AI products</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>The New York Times signed a multiyear deal letting Google use its articles to train AI models, create real-time summaries and show short excerpts. The price was not disclosed. The Times already has a similar agreement with Amazon, and its copyright case against OpenAI and Microsoft continues.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Paying for quality content is becoming a normal cost of building AI. It also shows a publisher can license to some AI companies while suing others. &#8212; The Next Web</description>
+    </item>
+    <item>
+      <title>A year in milliseconds: 2026 Radar Year in Review</title>
+      <link>https://blog.cloudflare.com/radar-2026-year-in-review/</link>
+      <guid isPermaLink="false">2026-12-16:A year in milliseconds: 2026 Radar Year in Review</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Cloudflare says bots made about 60% of requests for web pages on its network in 2026. Human traffic still grew 27% on sites with steady traffic, but automated requests grew 94%. Among AI agents fetching pages for people, Claude passed ChatGPT in September and averaged half of requests in the fourth quarter.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you run a website, much of your audience may now be software. Check how your pages read to agents, and which crawlers you want to allow. &#8212; Cloudflare</description>
+    </item>
     <item>
       <title>Bipartisan proposal could block AI models [Reported]</title>
       <link>https://www.semafor.com/article/12/14/2026/bipartisan-proposal-could-block-ai-models</link>
@@ -206,46 +246,6 @@
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
       <category>Research</category>
       <description>The post tests when AI agents that communicate beat the same computing budget spent on independent attempts. Cited research shows big gains when agents hold different pieces of information. The authors also share a small laptop experiment, using one model and 60 questions, that you can rerun.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Before paying for a multi-agent setup, compare it with simply running one agent several times and voting, especially if every agent sees the same information. &#8212; Hugging Face</description>
-    </item>
-    <item>
-      <title>Nscale&#x27;s Anthropic data center on hold as Nvidia&#x27;s austerity bites</title>
-      <link>https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/</link>
-      <guid isPermaLink="false">2026-12-10:Nscale&#x27;s Anthropic data center on hold as Nvidia&#x27;s austerity bites</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Nscale has paused work on its huge Monarch campus in West Virginia while it lines up financing, and the pause may run into 2027. Part of the site&#x27;s first phase was meant to serve Anthropic, and the news lands as Nvidia warns its cloud partners are facing delays.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Compute for frontier models depends on financing as much as chips. Delays like this can slow how fast new capacity reaches the labs and their customers. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Senator Hawley introduces a data center moratorium bill, the first from a Republican</title>
-      <link>https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/</link>
-      <guid isPermaLink="false">2026-12-10:Senator Hawley introduces a data center moratorium bill, the first from a Republican</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Senator Josh Hawley proposed a one-year pause on new and upgraded data centers unless builders meet conditions such as paying full utility costs, disclosing incentives and allowing community input. It is the first such bill from a Republican senator.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Opposition to data centers now spans both parties. Even if this bill stalls, local pushback could raise costs and slow the build-out that AI services rely on. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Work with Word, Excel and PowerPoint files in the GitHub Copilot app</title>
-      <link>https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/</link>
-      <guid isPermaLink="false">2026-12-10:Work with Word, Excel and PowerPoint files in the GitHub Copilot app</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>The GitHub Copilot app can now create Office files or open existing ones from OneDrive and SharePoint, editing them in a side canvas that several people can work in at once. It is a public preview, on by default for individuals and off by default for business plans.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Coding assistants are moving into everyday office work. Teams on Business or Enterprise plans need an admin to switch it on before trying it. &#8212; GitHub Changelog</description>
-    </item>
-    <item>
-      <title>Claude&#x27;s new explore page will let you find artifacts created by your colleagues</title>
-      <link>https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/</link>
-      <guid isPermaLink="false">2026-12-10:Claude&#x27;s new explore page will let you find artifacts created by your colleagues</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Anthropic launched an Explore page where Team and Enterprise users can browse and reuse artifacts that coworkers chose to share, plus a public gallery of examples. It is in beta on web and desktop, and not yet available in the EU or UK.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Sharing finished tools inside a company saves people from rebuilding the same thing. Publishing is opt-in, so nothing appears unless its creator chooses to share it. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Open, Standardized Reporting for the EU AI Office&#x27;s Harmful Manipulation Evaluations</title>
-      <link>https://huggingface.co/blog/evaleval-eu-ai-office</link>
-      <guid isPermaLink="false">2026-12-10:Open, Standardized Reporting for the EU AI Office&#x27;s Harmful Manipulation Evaluations</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Research</category>
-      <description>The European Commission released a study testing whether leading AI models can be pushed into manipulating people. This post publishes results from 16 of its evaluations in an open, standard format, covering models from OpenAI, Anthropic and Google.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Regulators are starting to test models directly, and open result formats let anyone check and compare the findings instead of relying on vendor claims. &#8212; Hugging Face Blog</description>
     </item>
   </channel>
 </rss>
