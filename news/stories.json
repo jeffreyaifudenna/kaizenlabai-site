@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "days": [
+    {
+      "date": "2026-12-17",
+      "stories": [
+        {
+          "title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children's Privacy Law by Turning its Gemini Service on by Default for Children",
+          "source": "FTC",
+          "published": "2026-12-16",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+          "summary": "The FTC alleges Google switched Gemini on for children under 13 without properly telling parents and schools or getting their consent. Google would pay $1 billion and give parents and schools a way to use Search without the chatbot features. A judge still has to approve the order.",
+          "why": "Adding AI to an existing product by default now carries real legal risk when children use it. If your app reaches under-13s, plan for consent and an off switch before launch."
+        },
+        {
+          "title": "Jeffries releases AI 'bill of rights,' laying out Democrats' plan to regulate the technology",
+          "source": "CNBC",
+          "published": "2026-12-16",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
+          "summary": "House Democrats released a 10-part framework covering AI safety, jobs, civil rights, data centers and cybersecurity. It calls for frontier models to be reviewed before release and audited independently. It sets broad priorities without endorsing specific bills, and a House vote on the resolution is planned early in the next Congress.",
+          "why": "This is not law, but it shows what the incoming House majority wants to work on. Review before release and outside audits are the ideas to watch."
+        },
+        {
+          "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "source": "Google",
+          "published": "2026-12-16",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "summary": "Google released two voice models. Gemini Live Duplex 1 can see, listen and talk at the same time, and is mainly tuned for English. Gemini Live 1 supports more than 70 languages. Developers can try both in Google AI Studio and through the Live Interactions API.",
+          "why": "Most voice assistants feel stiff because they wait for their turn. If you are building one, test Duplex 1 for natural English conversation and Live 1 when you need more languages."
+        },
+        {
+          "title": "Anthropic Economic Index report: Undercurrents",
+          "source": "Anthropic",
+          "published": "2026-12-15",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+          "summary": "Anthropic's researchers found no visible effect of AI on US unemployment or wages so far. Productivity growth has sped up more in the industries most exposed to AI, though they say AI is probably not the only cause. They cautiously estimate AI has added 0.3 to 1 percentage points a year since 2025.",
+          "why": "It is a useful check on both the job-loss and the hype stories. Keep in mind that Anthropic sells AI, so treat this as one input and look for independent studies too."
+        },
+        {
+          "title": "Newsweek files class action against OpenAI over training",
+          "source": "The Next Web",
+          "published": "2026-12-17",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://thenextweb.com/news/newsweek-openai-class-action-ai-training",
+          "summary": "Newsweek and three affiliated companies sued OpenAI in Manhattan federal court, seeking to represent newspaper, magazine and other periodical publishers. They want damages, a filter on what ChatGPT can retrieve, and destruction of models and datasets containing their work. OpenAI has long argued that training is fair use.",
+          "why": "Whether training on published work is fair use is still being fought in court. The retrieval filter matters too, since it could limit what AI search tools are able to show."
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "stories": [
