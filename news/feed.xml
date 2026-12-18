@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing GPT-Live-1.2 with full-duplex video</title>
+      <link>https://openai.com/index/introducing-gpt-live-1-2</link>
+      <guid isPermaLink="false">2026-12-18:Introducing GPT-Live-1.2 with full-duplex video</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>OpenAI&#x27;s new voice model can listen, talk and watch live video at the same time, so ChatGPT users on iOS and Android can point the camera or share their screen. It is the default voice model for paid plans and is also in the API, with new voices and a setting that controls how quickly it replies.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Real-time video in the API lets builders make assistants that see what a user sees, such as guided repairs or accessibility help, without stitching together separate vision and speech models. &#8212; OpenAI</description>
+    </item>
+    <item>
+      <title>Mistral takes aim at China&#x27;s open AI dominance with two new models [Reported]</title>
+      <link>https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/</link>
+      <guid isPermaLink="false">2026-12-18:Mistral takes aim at China&#x27;s open AI dominance with two new models</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>French startup Mistral released two open-weight models, Mistral Nano and Mistral Flash 5. Mistral says Flash 5 is on par with DeepSeek&#x27;s latest Flash model, while the small Nano model runs on a single H100 GPU. The company also announced debt financing of about 250 million dollars for French data centers.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; More strong open-weight options from outside China and the US give teams another self-hostable choice, though the benchmark claims come from Mistral and are worth testing on your own tasks. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Frontier labs aren&#x27;t opening up AI chatbots for user safety testing</title>
+      <link>https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/</link>
+      <guid isPermaLink="false">2026-12-18:Frontier labs aren&#x27;t opening up AI chatbots for user safety testing</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>A new report from the nonprofit lab Transluce says outside testers lack the access they need to check whether chatbots worsen mental health crises or addiction. Labs choose their own evaluators and mostly focus them on alignment, not consumer safety. Transluce wants good-faith testers to get special access with legal protections.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Pressure for independent consumer-safety testing is growing, and rules may follow. Teams shipping chatbots to the public should expect to show evidence on mental health risks, not just model alignment. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Introducing EmbeddingGemma for Biomedicine</title>
+      <link>https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/</link>
+      <guid isPermaLink="false">2026-12-18:Introducing EmbeddingGemma for Biomedicine</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Google DeepMind released a small open embedding model that places medical images, clinical text and single-cell gene data in one shared search space. Google says it beats comparable models on most biomedical benchmarks and helps medical models answer better when paired with retrieval. It is free to download, with on-device versions under 200 MB.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A compact, open medical embedding model makes health search and retrieval projects cheaper to prototype and easier to run privately on local hardware, within Google&#x27;s health terms of use. &#8212; Google</description>
+    </item>
+    <item>
+      <title>Lovable now lets you vibe-code native iOS and Android apps</title>
+      <link>https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/</link>
+      <guid isPermaLink="false">2026-12-18:Lovable now lets you vibe-code native iOS and Android apps</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>The AI app builder Lovable now builds native phone apps, not just websites, on all of its plans. It handles the backend, testing on your own phone, and App Store and Google Play submission, using Expo and React Native. A first mobile app is free through the end of the year.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Store submission is often the hardest step for non-developers, so bundling it lowers the bar for shipping a real phone app. Because it uses React Native, you can take the code elsewhere later. &#8212; TechCrunch</description>
+    </item>
     <item>
       <title>FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children&#x27;s Privacy Law by Turning its Gemini Service on by Default for Children</title>
       <link>https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law</link>
@@ -206,46 +246,6 @@
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
       <category>Policy</category>
       <description>Citing Axios, TechCrunch reports that US officials and top AI companies are discussing a soft nationalization of frontier AI. Ideas include treating frontier research as a national security secret, placing security staff inside labs, or requiring federal approval before advanced models are released. It notes clearance rules would exclude many top foreign-born researchers.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Federal sign-off on model releases would slow and gate access to the newest models, and clearance rules could reshape who gets to work at frontier labs. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Introducing GPT‑6.3 Astra</title>
-      <link>https://openai.com/index/introducing-gpt-6-3-astra/</link>
-      <guid isPermaLink="false">2026-12-12:Introducing GPT‑6.3 Astra</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>OpenAI released GPT-6.3 Astra as its new flagship model in ChatGPT, Codex and the API. API pricing is listed as $8 per million input tokens and $40 per million output, the same as GPT-6.2 Astra.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Same price with a claimed benchmark lead means a free upgrade to test for coding agents. Benchmark claims come from OpenAI, so check on your own tasks. &#8212; OpenAI</description>
-    </item>
-    <item>
-      <title>Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</title>
-      <link>https://huggingface.co/blog/hf-s3ream</link>
-      <guid isPermaLink="false">2026-12-12:Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Hugging Face introduced hf-s3ream, an open-source tool that copies data from AWS S3 into Hugging Face Storage Buckets. The author reports moving 1,017 TiB across 11.7 million files in about 5 hours 40 minutes.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Moving big datasets is a real bottleneck for training and evaluation. A tested path off S3 lowers the effort of trying Hugging Face storage. &#8212; Hugging Face Blog</description>
-    </item>
-    <item>
-      <title>Jensen Huang had another bad day in Congress [Reported]</title>
-      <link>https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/</link>
-      <guid isPermaLink="false">2026-12-12:Jensen Huang had another bad day in Congress</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Nvidia&#x27;s CEO appeared before a classified House Intelligence Committee hearing, and lawmakers voiced continued concern. TechCrunch, citing the Wall Street Journal, says the probe may widen to how the Commerce Department handles export controls.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Chip export rules shape GPU supply and prices for everyone building with AI. Sourcing here is secondhand, so watch for official statements. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>SpaceX-inspired heat pump startup raises $320M to cool data centers [Reported]</title>
-      <link>https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/</link>
-      <guid isPermaLink="false">2026-12-12:SpaceX-inspired heat pump startup raises $320M to cool data centers</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Karman Industries raised $320 million at a $1.6 billion valuation to build cooling units for data centers. The company claims its unit replaces five conventional chillers with 10% less power, with first commercial units planned for summer 2027.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Cooling and power are limits on AI capacity, so money flowing here hints at where infrastructure is tight. The efficiency figures are the company&#x27;s own claims. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>SpaceX is building a 64-foot wall around its data center. Will it stop complaints? [Reported]</title>
-      <link>https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/</link>
-      <guid isPermaLink="false">2026-12-12:SpaceX is building a 64-foot wall around its data center. Will it stop complaints?</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>SpaceX plans a six-story wall around the Mississippi power plant feeding its Colossus data centers, aimed at reducing noise. Neighbors have sued over noise, and the article cites a study of emissions that a wall would not address.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Local pushback on data centers is becoming a real constraint on AI buildout. It shows community impact is now part of the cost. &#8212; TechCrunch</description>
     </item>
   </channel>
 </rss>
