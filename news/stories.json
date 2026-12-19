@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "days": [
+    {
+      "date": "2026-12-19",
+      "stories": [
+        {
+          "title": "Expanding our safeguards on AI research",
+          "source": "Anthropic",
+          "published": "2026-12-18",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "summary": "Starting with its next Opus model, Anthropic will block help with large language model pretraining research, such as data, architectures and scaling. Blocked requests fall back to an older Claude model in its apps, and API developers must opt in. Other machine learning work is not meant to be affected.",
+          "why": "If you use Claude for ML engineering, some pretraining questions may soon get refused or routed to an older model, so plan for that in research workflows."
+        },
+        {
+          "title": "Introducing Claude Conjectures",
+          "source": "Anthropic",
+          "published": "2026-12-17",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://www.anthropic.com/conjectures",
+          "summary": "Teams of Claude agents searched public genomics and protein data for about two months and produced tens of thousands of candidate biology findings. Anthropic is sharing several hundred in an open catalog and offering up to $100 million in grants for academic and nonprofit labs to test them.",
+          "why": "It is a large public test of whether AI-generated scientific hypotheses hold up in real labs, and the results will show how far agent-driven discovery can go."
+        },
+        {
+          "title": "Thinking Machines launches its real-time AI model in limited preview",
+          "source": "TechCrunch",
+          "published": "2026-12-17",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+          "summary": "Thinking Machines Lab opened a limited preview of Inkling Interaction, a voice, video and screen-sharing model that can listen and talk at once and pass harder jobs to background agents. US users can try a free web demo, while developers join a waitlist.",
+          "why": "Another serious player is entering real-time voice and video assistants, giving builders more choice beyond the biggest labs once API access opens."
+        },
+        {
+          "title": "Lutnick says he will require tech to 'brick' chips and GPUs smuggled into China",
+          "source": "TechCrunch",
+          "published": "2026-12-17",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+          "summary": "At a Senate hearing, Commerce Secretary Howard Lutnick said his department is preparing a rule that would make chipmakers add software to disable chips that end up in China. He said it could arrive within about a month and should cover Nvidia and other chip companies.",
+          "why": "A kill-switch rule for AI chips would be a major shift in export control and could affect how GPUs are sold, tracked and trusted worldwide."
+        },
+        {
+          "title": "Gemini Helium in GitHub Copilot",
+          "source": "GitHub",
+          "published": "2026-12-18",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+          "summary": "Google's Gemini Helium model is now generally available in GitHub Copilot for multistep, tool-using coding work. It is billed at the provider's list price on usage-based plans and can be picked in VS Code, JetBrains, Xcode, the Copilot CLI and other clients as the rollout reaches users.",
+          "why": "Copilot users get one more frontier model to compare on agent-style coding tasks, but should watch costs since it uses usage-based pricing."
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "stories": [
