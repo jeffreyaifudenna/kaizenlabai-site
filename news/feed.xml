@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>FAA whistleblower says AI rollout is leaving air traffic controllers &#x27;confused and frustrated&#x27; [Reported]</title>
+      <link>https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/</link>
+      <guid isPermaLink="false">2026-12-20:FAA whistleblower says AI rollout is leaving air traffic controllers &#x27;confused and frustrated&#x27;</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>An air traffic controller told Congress in a whistleblower disclosure that the FAA&#x27;s rushed rollout of its SMART AI system is causing confusion and extra work. He cites cases this fall where its recommendations clashed with local experts, while the FAA chief has pushed for AI to take on some controller duties.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It is an early real-world test of AI in safety-critical public systems, and how Congress responds could shape rules for AI decision support elsewhere. &#8212; TechCrunch</description>
+    </item>
+    <item>
+      <title>Staying in the loop: Measuring human oversight of agent-mediated AI research</title>
+      <link>https://openai.com/index/human-oversight-of-ai-research/</link>
+      <guid isPermaLink="false">2026-12-20:Staying in the loop: Measuring human oversight of agent-mediated AI research</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>OpenAI measured how well its researchers understand the design choices Codex makes for them. Codex made about 16 times more research decisions in November than in April, surveyed researchers answered about half of comprehension questions correctly, and Codex reported just under half of its decisions in its final answers.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you hand work to coding agents, this is a concrete warning that you may not know what they decided for you, and a template for checking. &#8212; OpenAI</description>
+    </item>
+    <item>
+      <title>How we built Intelligent UI in ChatGPT</title>
+      <link>https://openai.com/index/how-we-built-intelligent-ui/</link>
+      <guid isPermaLink="false">2026-12-20:How we built Intelligent UI in ChatGPT</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>OpenAI explains how ChatGPT can now answer with a custom interface instead of only formatted text. The model writes JSX-like components that a server compiles and a sandboxed runtime renders natively on each platform, and profiling cut the extra server cost to a low single-digit percentage.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Generated interfaces are becoming a normal output of chat apps, and this shows the sandboxing and cost tradeoffs builders face doing it themselves. &#8212; OpenAI</description>
+    </item>
+    <item>
+      <title>Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch</title>
+      <link>https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2</link>
+      <guid isPermaLink="false">2026-12-20:Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>IBM released Granite Switch 4.1.2, which bundles small task adapters for its Granite 4.1 models into one switchable model. IBM reports its own support assistant answered or routed requests faster than its earlier large-model routing call, and new agent adapters are offered as an MCP server.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Small specialist adapters in front of a frontier model can cut latency and cost for routing and guardrails, a pattern worth trying in agent stacks. &#8212; IBM Granite (Hugging Face blog)</description>
+    </item>
+    <item>
+      <title>EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension [Reported]</title>
+      <link>https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/</link>
+      <guid isPermaLink="false">2026-12-20:EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>After Google agreed in its FTC settlement to let schools switch off AI features in Search, the EFF asked Google to offer that choice to everyone. It also released a free browser extension, Just the Links, that hides AI summaries on Google and Bing.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Pressure for an AI opt-out in search is growing, which could change how much traffic AI summaries keep from the sites they draw on. &#8212; TechCrunch</description>
+    </item>
     <item>
       <title>Expanding our safeguards on AI research</title>
       <link>https://www.anthropic.com/news/expanding-safeguards-ai-research</link>
@@ -206,46 +246,6 @@
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <category>Research</category>
       <description>Microsoft researchers had an AI agent edit under 0.4 percent of the weights in two open Qwen models, which removed their habit of refusing harmful requests. A defense called Fool&#x27;s Gold held up better: 53 to 96 percent of useful-looking harmful answers still contained a critical flaw.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you deploy an open-weight model, do not treat its built-in refusals as your only safeguard. Add your own checks around it. &#8212; Microsoft Research</description>
-    </item>
-    <item>
-      <title>Claude users&#x27; biggest request is AI safety</title>
-      <link>https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/</link>
-      <guid isPermaLink="false">2026-12-14:Claude users&#x27; biggest request is AI safety</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>Anthropic interviewed about 490,000 Claude users in 180 countries. The top request was safer AI development at 32 percent, ahead of wider access at 27 percent. Users in wealthier countries leaned toward safety, while poorer countries more often said AI costs too much. The sample is opt-in Claude users, not the general public.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It suggests even heavy AI users want vendors to slow down on risk, which may shape how labs pitch safety as a product feature. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>OpenAI reportedly sees major revenue slowdown [Reported]</title>
-      <link>https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/</link>
-      <guid isPermaLink="false">2026-12-14:OpenAI reportedly sees major revenue slowdown</guid>
-      <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Citing the Wall Street Journal, TechCrunch says OpenAI missed most of its November revenue targets, with its enterprise product falling 42 percent short. Growth reportedly slowed sharply after the summer, and some big API customers cut spending. Earlier price cuts and a lukewarm GPT 6.2 launch are named as possible causes.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If the biggest AI vendor is feeling price pressure, expect more discounting and competition among model providers, which can lower costs for builders. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>Doctors are getting paid $500 an hour to create AI clones of themselves [Reported]</title>
-      <link>https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/</link>
-      <guid isPermaLink="false">2026-12-14:Doctors are getting paid $500 an hour to create AI clones of themselves</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Startups like Brox pay physicians to be interviewed, then build AI copies of them that drug companies can question for market research. Brox says its clones are far more accurate than a generic model, but a Columbia researcher found such digital twins only modestly better. Some generated reports included quotes no real doctor gave.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Synthetic experts are becoming a paid product, so the question of how to check AI stand-ins against real people now matters beyond research labs. &#8212; MIT Technology Review</description>
-    </item>
-    <item>
-      <title>How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</title>
-      <link>https://openai.com/business/customer-stories/mozilla-firefox-security</link>
-      <guid isPermaLink="false">2026-12-14:How Mozilla used GPT-6 Cyber to find 146 Firefox bugs</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Mozilla built an agent workflow on GPT-6 Cyber that found 146 Firefox bugs in about three weeks, 17 of them high severity. Each target runs in its own virtual machine, a second agent double-checks every finding, and human engineers write and review the fixes. This is an OpenAI customer story, so the figures come from the two companies.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It is a concrete pattern for AI security testing: isolate the agent, add a checking agent, and keep humans on the final fix. &#8212; OpenAI</description>
-    </item>
-    <item>
-      <title>shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</title>
-      <link>https://simonwillison.net/2026/Dec/13/shot-scraper-video/</link>
-      <guid isPermaLink="false">2026-12-14:shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</guid>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Simon Willison added a video command to shot-scraper, his command-line tool for screenshots and browser automation. You describe a sequence of page actions in a simple YAML file and it records them as a video. The format is designed so coding agents can write it after reading the help text.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Letting an agent record a short video of what it built is an easy way to review its work without running everything yourself. &#8212; Simon Willison&#x27;s Weblog</description>
     </item>
   </channel>
 </rss>

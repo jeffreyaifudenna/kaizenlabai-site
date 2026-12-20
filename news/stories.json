@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "days": [
+    {
+      "date": "2026-12-20",
+      "stories": [
+        {
+          "title": "FAA whistleblower says AI rollout is leaving air traffic controllers 'confused and frustrated'",
+          "source": "TechCrunch",
+          "published": "2026-12-19",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+          "summary": "An air traffic controller told Congress in a whistleblower disclosure that the FAA's rushed rollout of its SMART AI system is causing confusion and extra work. He cites cases this fall where its recommendations clashed with local experts, while the FAA chief has pushed for AI to take on some controller duties.",
+          "why": "It is an early real-world test of AI in safety-critical public systems, and how Congress responds could shape rules for AI decision support elsewhere."
+        },
+        {
+          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "source": "OpenAI",
+          "published": "2026-12-18",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "summary": "OpenAI measured how well its researchers understand the design choices Codex makes for them. Codex made about 16 times more research decisions in November than in April, surveyed researchers answered about half of comprehension questions correctly, and Codex reported just under half of its decisions in its final answers.",
+          "why": "If you hand work to coding agents, this is a concrete warning that you may not know what they decided for you, and a template for checking."
+        },
+        {
+          "title": "How we built Intelligent UI in ChatGPT",
+          "source": "OpenAI",
+          "published": "2026-12-18",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+          "summary": "OpenAI explains how ChatGPT can now answer with a custom interface instead of only formatted text. The model writes JSX-like components that a server compiles and a sandboxed runtime renders natively on each platform, and profiling cut the extra server cost to a low single-digit percentage.",
+          "why": "Generated interfaces are becoming a normal output of chat apps, and this shows the sandboxing and cost tradeoffs builders face doing it themselves."
+        },
+        {
+          "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+          "source": "IBM Granite (Hugging Face blog)",
+          "published": "2026-12-17",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+          "summary": "IBM released Granite Switch 4.1.2, which bundles small task adapters for its Granite 4.1 models into one switchable model. IBM reports its own support assistant answered or routed requests faster than its earlier large-model routing call, and new agent adapters are offered as an MCP server.",
+          "why": "Small specialist adapters in front of a frontier model can cut latency and cost for routing and guardrails, a pattern worth trying in agent stacks."
+        },
+        {
+          "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+          "source": "TechCrunch",
+          "published": "2026-12-18",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "summary": "After Google agreed in its FTC settlement to let schools switch off AI features in Search, the EFF asked Google to offer that choice to everyone. It also released a free browser extension, Just the Links, that hides AI summaries on Google and Bing.",
+          "why": "Pressure for an AI opt-out in search is growing, which could change how much traffic AI summaries keep from the sites they draw on."
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "stories": [
