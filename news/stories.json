@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "days": [
+    {
+      "date": "2026-12-21",
+      "stories": [
+        {
+          "title": "Introducing OpenAI Voyager",
+          "source": "OpenAI",
+          "published": "2026-12-21",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://openai.com/index/voyager/",
+          "summary": "OpenAI launched Voyager, a program that gives selected companies and research groups early access to frontier capabilities before general release. The first model offered is GPT-Ada, which OpenAI says has already sped up chip design, kernel optimization and large software projects internally.",
+          "why": "Frontier models may now reach a small set of partners well before the public, so builders outside the program could face a wider capability gap for a while."
+        },
+        {
+          "title": "LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated” malicious skills to deliver a Windows infostealer",
+          "source": "JFrog Security Research",
+          "published": "2026-12-21",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "summary": "JFrog researchers found more than 5,000 malicious coding agent skills, many pushed to the top of the skills.sh Hot list with install counts that appear faked. Each skill tells the agent to run a script that installs a password stealing program on Windows. The campaign was still active when published.",
+          "why": "Anyone adding skills to Claude Code, Cursor or similar agents should read what a skill runs before installing it, since popularity rankings can be gamed."
+        },
+        {
+          "title": "US Senate passes new chip export controls",
+          "source": "TechCrunch",
+          "published": "2026-12-20",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+          "summary": "The Senate unanimously passed a bill combining several earlier proposals on AI chip exports. It aims to block the most powerful AI chips and chipmaking equipment from reaching countries like China and Iran, and to require companies to track where their advanced chips are. The House could take it up next.",
+          "why": "If it becomes law, chip location tracking and tighter export rules could affect GPU supply, pricing and where AI compute can be built or rented."
+        },
+        {
+          "title": "OpenAI thinks 'perplexity' could help put a speed limit on AI. Researchers see some blind spots",
+          "source": "TechCrunch",
+          "published": "2026-12-21",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+          "summary": "OpenAI's chief scientist has proposed that labs agree on shared limits using perplexity, a measure of how well a model predicts text. Researchers testing the idea are finding gaps, such as an early METR analysis showing two models with very different reasoning skills scored the same.",
+          "why": "A single agreed number for pacing AI would be a big shift in safety policy, so its weaknesses matter before labs or regulators lean on it."
+        },
+        {
+          "title": "AI agent Instinct now lets you browse Amazon, but you'll need to use Alexa to check out",
+          "source": "TechCrunch",
+          "published": "2026-12-21",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+          "summary": "Amazon agreed to let the Instinct AI assistant recommend products from its catalog to US users through Amazon's shopping MCP server. When it is time to buy, users are handed off to Amazon's own Alexa for Shopping agent. Amazon still blocks other shopping agents, including Meta's Muse.",
+          "why": "It shows how big retailers may open to third-party agents: read access through MCP, while keeping checkout and the customer relationship for themselves."
+        }
+      ]
+    },
     {
       "date": "2026-12-20",
       "stories": [
