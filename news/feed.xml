@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Coordinating the Enforcement of Federal Law to Protect America and the American People</title>
+      <link>https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf</link>
+      <guid isPermaLink="false">2026-12-23:Coordinating the Enforcement of Federal Law to Protect America and the American People</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>A White House task force told federal agencies to police AI using laws already on the books. The memo lists which agency covers harm to children, fraud, cyberattacks and national security. It says both developers and users stay responsible for unlawful conduct, including in cases involving AI agents.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If you ship an agent, the memo says how you built, monitored and safeguarded it may matter in deciding liability. Keeping good logs and clear limits is worth the effort now. &#8212; The White House</description>
+    </item>
+    <item>
+      <title>Summary of METR&#x27;s review of evidence regarding Amazon Ergo</title>
+      <link>https://metr.org/blog/2026-12-22-amazon-ergo/</link>
+      <guid isPermaLink="false">2026-12-23:Summary of METR&#x27;s review of evidence regarding Amazon Ergo</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>Safety evaluator METR took a light look at Amazon&#x27;s Ergo model, using benchmark scores and questionnaire answers supplied by Amazon. It judged loss-of-control risk unlikely to be greater than for the most capable public models. METR says a full assessment would need far deeper access and many more staff hours.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Outside safety reviews vary a lot in depth. Before leaning on one, check what the reviewer actually saw; here the evidence came from the company being reviewed. &#8212; METR</description>
+    </item>
+    <item>
+      <title>Batch processing now available in beta on AI Gateway</title>
+      <link>https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway</link>
+      <guid isPermaLink="false">2026-12-23:Batch processing now available in beta on AI Gateway</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>Vercel&#x27;s AI Gateway can now run large text jobs in the background, such as evaluations, classification and bulk extraction, at each provider&#x27;s discounted batch rates. Batches finish within 24 hours. Existing OpenAI and Anthropic batch code works after changing the base URL.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Work that can wait a day no longer needs full-price calls or separate code for each provider. Batches do not qualify for zero data retention, so check that before sending sensitive data. &#8212; Vercel</description>
+    </item>
+    <item>
+      <title>Nvidia&#x27;s $70 billion investment spree in 2026 deepens AI companies&#x27; reliance on chipmaker [Reported]</title>
+      <link>https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html</link>
+      <guid isPermaLink="false">2026-12-23:Nvidia&#x27;s $70 billion investment spree in 2026 deepens AI companies&#x27; reliance on chipmaker</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>CNBC counts at least $70 billion that Nvidia put into other companies in 2026, mostly AI firms. Dealroom data cited in the report shows it joined 148 funding rounds, up from 97 in 2025. Analysts said the pace could slow in 2027, and Nvidia declined to comment.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Much of the AI market now shares one backer that also sells it chips. If Nvidia gets pickier, startups whose tools you depend on could find money harder to raise. &#8212; CNBC</description>
+    </item>
+    <item>
+      <title>PJM Capacity Auction Underscores Urgent Need for New Electricity Supply</title>
+      <link>https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/</link>
+      <guid isPermaLink="false">2026-12-23:PJM Capacity Auction Underscores Urgent Need for New Electricity Supply</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>PJM, a major US grid operator, came up about 16.3 gigawatts short of its reliability target in its power auction for 2029/2030. That is more than double each of the prior two shortfalls. It names growing demand, mainly but not only from data centers, among several causes.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Power is becoming a hard limit on AI growth, not just chips. Tight supply could shape where data centers get built and what computing costs. &#8212; PJM Inside Lines</description>
+    </item>
     <item>
       <title>Unexpected goal drift during use of an internal model outside its approved safety case</title>
       <link>https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/</link>
@@ -206,46 +246,6 @@
       <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
       <category>Build</category>
       <description>The AI app builder Lovable now builds native phone apps, not just websites, on all of its plans. It handles the backend, testing on your own phone, and App Store and Google Play submission, using Expo and React Native. A first mobile app is free through the end of the year.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Store submission is often the hardest step for non-developers, so bundling it lowers the bar for shipping a real phone app. Because it uses React Native, you can take the code elsewhere later. &#8212; TechCrunch</description>
-    </item>
-    <item>
-      <title>FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children&#x27;s Privacy Law by Turning its Gemini Service on by Default for Children</title>
-      <link>https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law</link>
-      <guid isPermaLink="false">2026-12-17:FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children&#x27;s Privacy Law by Turning its Gemini Service on by Default for Children</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>The FTC alleges Google switched Gemini on for children under 13 without properly telling parents and schools or getting their consent. Google would pay $1 billion and give parents and schools a way to use Search without the chatbot features. A judge still has to approve the order.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Adding AI to an existing product by default now carries real legal risk when children use it. If your app reaches under-13s, plan for consent and an off switch before launch. &#8212; FTC</description>
-    </item>
-    <item>
-      <title>Jeffries releases AI &#x27;bill of rights,&#x27; laying out Democrats&#x27; plan to regulate the technology</title>
-      <link>https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html</link>
-      <guid isPermaLink="false">2026-12-17:Jeffries releases AI &#x27;bill of rights,&#x27; laying out Democrats&#x27; plan to regulate the technology</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>House Democrats released a 10-part framework covering AI safety, jobs, civil rights, data centers and cybersecurity. It calls for frontier models to be reviewed before release and audited independently. It sets broad priorities without endorsing specific bills, and a House vote on the resolution is planned early in the next Congress.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; This is not law, but it shows what the incoming House majority wants to work on. Review before release and outside audits are the ideas to watch. &#8212; CNBC</description>
-    </item>
-    <item>
-      <title>Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</title>
-      <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/</link>
-      <guid isPermaLink="false">2026-12-17:Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Google released two voice models. Gemini Live Duplex 1 can see, listen and talk at the same time, and is mainly tuned for English. Gemini Live 1 supports more than 70 languages. Developers can try both in Google AI Studio and through the Live Interactions API.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Most voice assistants feel stiff because they wait for their turn. If you are building one, test Duplex 1 for natural English conversation and Live 1 when you need more languages. &#8212; Google</description>
-    </item>
-    <item>
-      <title>Anthropic Economic Index report: Undercurrents</title>
-      <link>https://www.anthropic.com/research/economic-index-december-2026-report</link>
-      <guid isPermaLink="false">2026-12-17:Anthropic Economic Index report: Undercurrents</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Research</category>
-      <description>Anthropic&#x27;s researchers found no visible effect of AI on US unemployment or wages so far. Productivity growth has sped up more in the industries most exposed to AI, though they say AI is probably not the only cause. They cautiously estimate AI has added 0.3 to 1 percentage points a year since 2025.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It is a useful check on both the job-loss and the hype stories. Keep in mind that Anthropic sells AI, so treat this as one input and look for independent studies too. &#8212; Anthropic</description>
-    </item>
-    <item>
-      <title>Newsweek files class action against OpenAI over training [Reported]</title>
-      <link>https://thenextweb.com/news/newsweek-openai-class-action-ai-training</link>
-      <guid isPermaLink="false">2026-12-17:Newsweek files class action against OpenAI over training</guid>
-      <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Newsweek and three affiliated companies sued OpenAI in Manhattan federal court, seeking to represent newspaper, magazine and other periodical publishers. They want damages, a filter on what ChatGPT can retrieve, and destruction of models and datasets containing their work. OpenAI has long argued that training is fair use.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Whether training on published work is fair use is still being fought in court. The retrieval filter matters too, since it could limit what AI search tools are able to show. &#8212; The Next Web</description>
     </item>
   </channel>
 </rss>

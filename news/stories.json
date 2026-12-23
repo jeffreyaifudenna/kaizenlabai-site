@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "days": [
+    {
+      "date": "2026-12-23",
+      "stories": [
+        {
+          "title": "Coordinating the Enforcement of Federal Law to Protect America and the American People",
+          "source": "The White House",
+          "published": "2026-12-22",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+          "summary": "A White House task force told federal agencies to police AI using laws already on the books. The memo lists which agency covers harm to children, fraud, cyberattacks and national security. It says both developers and users stay responsible for unlawful conduct, including in cases involving AI agents.",
+          "why": "If you ship an agent, the memo says how you built, monitored and safeguarded it may matter in deciding liability. Keeping good logs and clear limits is worth the effort now."
+        },
+        {
+          "title": "Summary of METR's review of evidence regarding Amazon Ergo",
+          "source": "METR",
+          "published": "2026-12-22",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://metr.org/blog/2026-12-22-amazon-ergo/",
+          "summary": "Safety evaluator METR took a light look at Amazon's Ergo model, using benchmark scores and questionnaire answers supplied by Amazon. It judged loss-of-control risk unlikely to be greater than for the most capable public models. METR says a full assessment would need far deeper access and many more staff hours.",
+          "why": "Outside safety reviews vary a lot in depth. Before leaning on one, check what the reviewer actually saw; here the evidence came from the company being reviewed."
+        },
+        {
+          "title": "Batch processing now available in beta on AI Gateway",
+          "source": "Vercel",
+          "published": "2026-12-22",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+          "summary": "Vercel's AI Gateway can now run large text jobs in the background, such as evaluations, classification and bulk extraction, at each provider's discounted batch rates. Batches finish within 24 hours. Existing OpenAI and Anthropic batch code works after changing the base URL.",
+          "why": "Work that can wait a day no longer needs full-price calls or separate code for each provider. Batches do not qualify for zero data retention, so check that before sending sensitive data."
+        },
+        {
+          "title": "Nvidia's $70 billion investment spree in 2026 deepens AI companies' reliance on chipmaker",
+          "source": "CNBC",
+          "published": "2026-12-23",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+          "summary": "CNBC counts at least $70 billion that Nvidia put into other companies in 2026, mostly AI firms. Dealroom data cited in the report shows it joined 148 funding rounds, up from 97 in 2025. Analysts said the pace could slow in 2027, and Nvidia declined to comment.",
+          "why": "Much of the AI market now shares one backer that also sells it chips. If Nvidia gets pickier, startups whose tools you depend on could find money harder to raise."
+        },
+        {
+          "title": "PJM Capacity Auction Underscores Urgent Need for New Electricity Supply",
+          "source": "PJM Inside Lines",
+          "published": "2026-12-22",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/",
+          "summary": "PJM, a major US grid operator, came up about 16.3 gigawatts short of its reliability target in its power auction for 2029/2030. That is more than double each of the prior two shortfalls. It names growing demand, mainly but not only from data centers, among several causes.",
+          "why": "Power is becoming a hard limit on AI growth, not just chips. Tight supply could shape where data centers get built and what computing costs."
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "stories": [
