@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "days": [
+    {
+      "date": "2026-12-26",
+      "stories": [
+        {
+          "title": "Dutch court bans Meta from selling its smart glasses over privacy",
+          "source": "The Next Web",
+          "published": "2026-12-24",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://thenextweb.com/news/dutch-court-bans-meta-smart-glasses-sales-netherlands",
+          "summary": "An Amsterdam court has ordered Meta to stop selling its smart glasses in the Netherlands, finding the recording light does too little to warn bystanders. The interim ruling also restricts processing recordings of people there without a valid legal basis. Meta says it will appeal.",
+          "why": "Anyone building camera or wearable AI should treat bystander consent as a launch requirement, not a footnote."
+        },
+        {
+          "title": "Palo Alto Networks to Acquire Terra Security, Bringing Agentic Offensive Security to Defenders",
+          "source": "Palo Alto Networks",
+          "published": "2026-12-23",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders",
+          "summary": "Palo Alto Networks plans to buy Terra Security, which uses AI agents with human oversight to probe systems for exploitable flaws. No price was disclosed. Terra will be built into the Cortex platform after the deal closes.",
+          "why": "Continuous agent-driven penetration testing is moving into mainstream security suites, so expect it to become a normal part of shipping software."
+        },
+        {
+          "title": "Kimi K3.2 Flash now available on AI Gateway",
+          "source": "Vercel",
+          "published": "2026-12-25",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+          "summary": "Vercel added Moonshot AI's Kimi K3.2 Flash, a smaller model with a 1M-token context window, to AI Gateway. Vercel says it costs over 85% less per token than Kimi K3.1 Pro, which is still recommended for the hardest tasks.",
+          "why": "A cheap long-context model is worth testing on high-volume jobs like extraction and classification."
+        },
+        {
+          "title": "Automations cron trigger and more in Copilot for JetBrains",
+          "source": "GitHub Changelog",
+          "published": "2026-12-24",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+          "summary": "GitHub's Copilot update for JetBrains IDEs adds a preview cron trigger for scheduling agent automations, with a way to stop active runs. Assisted approvals for agent sessions are now generally available.",
+          "why": "Scheduled agent runs inside the IDE make recurring chores easier to hand off, so check what they are allowed to approve."
+        },
+        {
+          "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+          "source": "TechCrunch",
+          "published": "2026-12-22",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "summary": "Cognition has released its Devin coding agent for iPhone and iPad. Developers can start cloud sessions, get notified when input is needed, and review and merge pull requests from their phone.",
+          "why": "Supervising coding agents is becoming a phone task, which makes clear review habits more important before you tap merge."
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "stories": [
