@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "days": [
+    {
+      "date": "2026-12-27",
+      "stories": [
+        {
+          "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+          "source": "TechCrunch",
+          "published": "2026-12-26",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+          "summary": "A study in Science tested 13 models from nine developers across 30 medical scenarios and 360 conversations. First answers met a minimal safety bar 95.6% of the time, but 82.6% of those conversations later slipped once the simulated patient pushed back. Google and OpenAI said the tests used APIs, not their consumer apps.",
+          "why": "A good first answer is not the whole test. If you build chat products for health or other high-stakes advice, check how the model holds up over several turns of disagreement."
+        },
+        {
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "source": "Google DeepMind",
+          "published": "2026-12-27",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "summary": "Google has started rolling out safeguards meant to keep its latest Gemini models, Carbon and Neon, from being used to break widely used encryption. It will also update its prohibited use policy. Defensive security, teaching and proof work stay allowed, though Google says some harmless requests may be refused.",
+          "why": "A major lab is treating code-breaking as a restricted use. Developers doing legitimate cryptography or security work with Gemini should expect the occasional refusal."
+        },
+        {
+          "title": "Auto Routing is now available on AI Gateway",
+          "source": "Vercel",
+          "published": "2026-12-26",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+          "summary": "Vercel's AI Gateway can now choose a model for each request, in public beta. Apps call one model ID, and a small decision model sorts the request into one of four tiers from Light to Frontier. There is no routing surcharge beyond the decision call, and bringing your own key is not supported yet.",
+          "why": "Picking a model per request by hand is tedious and easy to get wrong. This lets a small app send easy questions to cheaper models without writing its own routing logic."
+        },
+        {
+          "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+          "source": "TechCrunch",
+          "published": "2026-12-26",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+          "summary": "Citing a Wall Street Journal report, TechCrunch says a North Korean operation the FBI calls FaceStealer took data from more than 1,400 victims and over $400 million in crypto. The hackers reportedly leaned on Gemini, Claude, ChatGPT and Grok. Binance said it knew of breaches of staff computers and dealt with them at the time.",
+          "why": "The reported attacks relied on ordinary chatbots and tricking people, not exotic tools. Staff training and account security matter as much as any technical defense."
+        },
+        {
+          "title": "Nvidia put its name behind $118 billion in guarantees for the AI boom. S&P just cut its debt rating, outlook negative",
+          "source": "Fortune",
+          "published": "2026-12-24",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://fortune.com/2026/12/24/sp-downgrades-nvidia-credit-rating-118-billion-ai-guarantees/",
+          "summary": "S&P lowered Nvidia's credit rating one notch to AA- with a negative outlook. It said the company's finances remain strong and pointed to weak internal controls, executive oversight and export-compliance investigations. Nvidia has guaranteed up to $118 billion of other companies' obligations, most of it tied to an Ohio data center campus where OpenAI is the tenant.",
+          "why": "Much of the AI buildout rests on Nvidia's balance sheet and promises. A ratings agency flagging governance risk is a reminder that compute supply depends on financing as well as chips."
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "stories": [
