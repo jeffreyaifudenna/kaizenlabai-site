@@ -507,6 +507,7 @@
     </div>
     <nav class="fade" aria-label="Sections">
       <a href="https://zenthepetrock.com" data-sec="zen" aria-controls="panel" aria-expanded="false">Zen</a>
+      <a href="/where-ai-is-heading/">AI Tracker</a>
       <a href="/news/">News</a>
       <a href="/agents/" data-sec="agents" aria-controls="panel" aria-expanded="false">Agents</a>
       <a href="/open-source/" data-sec="open-source" aria-controls="panel" aria-expanded="false">Open Source</a>
@@ -543,7 +544,7 @@
   <section class="kwin devview" id="dev" role="dialog" aria-label="Terminal"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TERMINAL</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b txt" data-kw="close" id="devX" aria-label="Exit the terminal">Exit</button></div><div class="kw-body" id="devBody"><div>KaizenLabAI
 AI experiments. A little better every day.
 
-Sections<dl class="dsec"><dt>Zen</dt><dd><a href="https://zenthepetrock.com">Zen the Pet Rock Tries to Go to Space</a>: a pet rock learns to fly, one centimeter a day</dd><dt>Agents</dt><dd><a href="/agents/">Automations in the lab, going out and coming in</a>: Bot Radar and 8 agents, plus the bots that visit</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
+Sections<dl class="dsec"><dt>Zen</dt><dd><a href="https://zenthepetrock.com">Zen the Pet Rock Tries to Go to Space</a>: a pet rock learns to fly, one centimeter a day</dd><dt>AI Tracker</dt><dd><a href="/where-ai-is-heading/">Where AI is heading</a>: a monthly report on whether AI is speeding up, stalling or replacing jobs</dd><dt>Agents</dt><dd><a href="/agents/">Automations in the lab, going out and coming in</a>: Bot Radar and 8 agents, plus the bots that visit</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
 Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class="tout" id="tout" role="log" aria-live="polite">Type a command below. Esc or "exit" to leave.
 </div><form id="tf" autocomplete="off"><label for="tin">kaizen@lab:~$</label><input id="tin" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></form></div></div>
   </section>
@@ -1237,7 +1238,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       var CMD = {
         help: function () { return '<b>help</b>      list commands\n<b>about</b>     what KaizenLabAI is\n<b>sections</b>  list the sections\n<b>ping</b>      round trip to our server, in ms\n<b>uptime</b>    how long the site has been live\n<b>bots</b>      bots that visited (live counts)\n<b>draw</b> &middot; <b>kintsugi</b> &middot; <b>zen</b> &middot; <b>xray</b> &middot; <b>radar</b> &middot; <b>kaizen</b> &middot; <b>train</b> &middot; <b>stats</b>   same as the remote keys\n<b>clear</b>     clear this window\n<b>exit</b>      close the terminal'; },
         about: function () { return 'An AI lab applying kaizen, continuous improvement, to building with AI.\nA little better every day.'; },
-        sections: function () { return 'zen  news  agents  open-source  bots  contact'; },
+        sections: function () { return 'zen  ai-tracker  news  agents  open-source  bots  contact'; },
         ping: function () {
           var t0 = performance.now();
           fetch('/robots.txt?ping=' + Date.now(), { cache: 'no-store' }).then(function (r) {

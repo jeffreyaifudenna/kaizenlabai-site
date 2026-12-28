@@ -1,4 +1,5 @@
 // Contact form: POST /api/contact (form fields: topic, name, email, message, _gotcha)
+// Also used by the monthly report sign-up and consultation request on /where-ai-is-heading/ (topics "Monthly report" and "Consultation").
 // Emails the message to the lab's inbox through Resend (https://resend.com), from contact@kaizenlabai.com,
 // with Reply-To set to the visitor so a reply in Gmail goes straight back to them.
 // Settings (Vercel environment variables, never in code):
@@ -12,7 +13,7 @@ import { redisConfig, redisPipeline, visitorHash, day } from '../lib/bots.js';
 
 export const config = { runtime: 'edge' };
 
-const TOPICS = ['Paid project', 'Talk or podcast', 'Experiment idea', 'Just saying hi'];
+const TOPICS = ['Paid project', 'Talk or podcast', 'Experiment idea', 'Just saying hi', 'Monthly report', 'Consultation'];
 const EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
 const DAILY_CAP = 50; // Resend's free plan sends 100 a day
 // our own pages: the live site, this project's Vercel previews, and local testing
