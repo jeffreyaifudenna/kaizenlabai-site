@@ -121,7 +121,32 @@
   @media (hover:hover) { .panel .pbtn:hover { background:var(--gold); color:#050505; } }
   .panel .thumb { position:relative; display:block; width:min(400px,100%); margin:1rem auto 0; aspect-ratio:16/9; border:1px solid var(--gold); border-radius:12px; overflow:hidden; }
   .panel .thumb:focus-visible { outline-offset:-4px; }
-  .panel .zenart { flex:0 0 100%; } .panel .zenart .thumb { margin:0 auto .75rem; }
+  /* Zen tab: the self-improvement loop. A workflow graph; picking a loop lights its path in --hl, a color used for nothing else */
+  .zl { --hl:#4fd6e8; }
+  .panel-in:has(.zl) { padding:clamp(20px,3vw,40px) clamp(14px,4vw,48px); }
+  .panel .zl .zi { font-size:clamp(1.05rem,1.4vw,1.2rem); max-width:38em; }
+  .zt { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:720px; margin:1.4rem auto 0; }
+  .zt button { font:inherit; font-size:1.02rem; min-height:48px; display:flex; align-items:center; justify-content:center; gap:.6rem; background:#050505; color:#f2ead8; border:1px solid #6b5a30; border-radius:12px; cursor:pointer; }
+  .zt i { font-style:normal; font-size:.9rem; font-weight:700; width:26px; height:26px; line-height:23px; border:1.5px solid var(--gold); border-radius:50%; color:var(--gold); }
+  @media (hover:hover) { .zt button:hover { border-color:var(--hl); } }
+  .zt button[aria-pressed=true] { background:var(--hl); border-color:var(--hl); color:#050505; font-weight:600; }
+  .zt button[aria-pressed=true] i { border-color:#050505; color:#050505; }
+  .panel .zl .zd { font-size:1.1rem; color:#f2ead8; min-height:1.5em; max-width:44em; margin-top:1rem; }
+  .zg { display:block; width:100%; max-width:860px; margin:1.4rem auto 0; } .zg.tall { display:none; max-width:360px; }
+  .zg text { font-family:inherit; text-anchor:middle; fill:#b8a87c; font-size:12.5px; } .zg .t { fill:#f2ead8; font-size:15px; font-weight:600; }
+  .zg rect { fill:#14120d; stroke:#6b5a30; stroke-width:1.3; }
+  .zg .hu rect { fill:var(--gold); stroke:var(--gold); } .zg .hu text { fill:#2b210a; } .zg .hu .t { fill:#050505; }
+  .zg path { fill:none; stroke:#8d7f58; stroke-width:1.5; } .zg marker path { fill:#8d7f58; stroke:none; } .zg marker.h path { fill:var(--hl); }
+  .zg .lp path { stroke-width:2; stroke-dasharray:5 5; } .zg circle { fill:#0d0d0b; stroke:#8d7f58; stroke-width:1.5; } .zg .lp text { fill:#d9c08a; font-size:14px; font-weight:700; }
+  .zg [data-l] { opacity:.5; transition:opacity .25s; } .zg .on { opacity:1; }
+  .zg .nd.on rect { stroke:var(--hl); stroke-width:3.5; } .zg .nd.on:not(.hu) rect { fill:#0c2a2f; }
+  .zg .lp.on path { stroke:var(--hl); stroke-width:3.5; stroke-dasharray:none; } .wide .lp path { marker-end:url(#widen); } .tall .lp path { marker-end:url(#talln); } .wide .lp.on path { marker-end:url(#wideh); } .tall .lp.on path { marker-end:url(#tallh); } .zg .lp.on circle { fill:var(--hl); stroke:var(--hl); } .zg .lp.on text { fill:#050505; }
+  .panel .zl .zk { display:flex; justify-content:center; flex-wrap:wrap; gap:.3rem 1.3rem; font-size:.92rem; color:#b8a87c; margin-top:1rem; }
+  .zk span::before { content:""; display:inline-block; width:16px; height:11px; margin-right:.45rem; border:1px solid #6b5a30; border-radius:3px; background:#14120d; }
+  .zk .hu::before { background:var(--gold); border-color:var(--gold); } .zk .bk::before { width:20px; height:0; border:0; border-top:3px solid var(--hl); border-radius:0; vertical-align:4px; }
+  .panel .zl .zf { font-size:.95rem; color:#b8a87c; margin-top:1rem; } .zf a { color:var(--gold); text-underline-offset:3px; display:inline-block; padding:.6rem 0; }
+  @media (max-width:719px) { .zt { grid-template-columns:1fr 1fr; } .panel .zl .zd { min-height:4.5em; } .zg.wide { display:none; } .zg.tall { display:block; } }
+  @media (prefers-reduced-motion:reduce) { .zg [data-l] { transition:none; } }
   .panel .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .ytframe { display:block; width:100%; height:100%; border:0; }
   .panel .play { position:absolute; inset:0; margin:auto; width:60px; height:60px; border-radius:50%; background:rgba(5,5,5,.7); border:2px solid var(--gold); }
@@ -143,7 +168,7 @@
   .panel.playing .panel-in.media .vgrid .play { width:44px; height:44px; }
   .panel.playing .panel-in.media .vgrid .play::after { left:16px; top:10px; border-width:10px 0 10px 15px; }
   /* Wider screens: every section box opens big, with type sized to match */
-  .panel-in:not(.media):not(:has(.bp)) { min-height:clamp(240px, 40vh, 384px); display:flex; flex-flow:row wrap; justify-content:center; align-content:center; column-gap:.75rem; }
+  .panel-in:not(.media):not(:has(.bp, .zl)) { min-height:clamp(240px, 40vh, 384px); display:flex; flex-flow:row wrap; justify-content:center; align-content:center; column-gap:.75rem; }
   .panel-in:not(.media):not(:has(.bp)) > :is(h2, p) { flex:0 0 100%; }
   @media (min-width:720px) {
     .panel-in { padding:clamp(28px, 5.5vh, 56px) clamp(28px, 4vw, 56px); }
@@ -544,7 +569,7 @@
   <section class="kwin devview" id="dev" role="dialog" aria-label="Terminal"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TERMINAL</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b txt" data-kw="close" id="devX" aria-label="Exit the terminal">Exit</button></div><div class="kw-body" id="devBody"><div>KaizenLabAI
 AI experiments. A little better every day.
 
-Sections<dl class="dsec"><dt>Zen</dt><dd><a href="https://zenthepetrock.com">Zen the Pet Rock Tries to Go to Space</a>: a pet rock learns to fly, one centimeter a day</dd><dt>AI Tracker</dt><dd><a href="/where-ai-is-heading/">Where AI is heading</a>: a monthly report on whether AI is speeding up, stalling or replacing jobs</dd><dt>Agents</dt><dd><a href="/agents/">Automations in the lab, going out and coming in</a>: Bot Radar and 8 agents, plus the bots that visit</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
+Sections<dl class="dsec"><dt>Zen</dt><dd><a href="#zen">The self-improvement loop</a>: how AI agents make a daily Short, <a href="https://zenthepetrock.com">Zen the Pet Rock</a>, and improve it</dd><dt>AI Tracker</dt><dd><a href="/where-ai-is-heading/">Where AI is heading</a>: a monthly report on whether AI is speeding up, stalling or replacing jobs</dd><dt>Agents</dt><dd><a href="/agents/">Automations in the lab, going out and coming in</a>: Bot Radar and 8 agents, plus the bots that visit</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
 Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class="tout" id="tout" role="log" aria-live="polite">Type a command below. Esc or "exit" to leave.
 </div><form id="tf" autocomplete="off"><label for="tin">kaizen@lab:~$</label><input id="tin" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></form></div></div>
   </section>
@@ -1491,8 +1516,39 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   <script>
     // Sections open in a panel below the buttons, on the same page (links still work without JavaScript)
     (function () {
+      // Zen: the graph follows the lab's "Zen episode workflow" board (Dec 23, 2026). Each loop: [name, what it does]
+      var zenLoops = [
+        ['Fix', 'A failed check sends the rough video back. It is rebuilt and checked again until it passes.'],
+        ['Edit', 'A human watches the final cut and writes one list. One re-render answers it.'],
+        ['Learning', 'Each note is traced to a rule. The same note given twice becomes a new rule.'],
+        ['Audience', 'Viewer numbers steer the next outline, 2 to 3 days behind.']
+      ];
+      function zenHtml() {
+        // step: [title, note, loop it lights up with, human step?]
+        var N = { num: ['Viewer numbers', 'read every morning', 4], out: ['Week outline', 'a human OKs', 4, 1], scr: ['Script and shots', '3 openings tried', 3], rough: ['Rough video', 'built by AI', 1], chk: ['Checks', 'separate AI agents', 1], pick: ['Review', 'a human picks, OKs', 3, 1], fin: ['Final render', 'up to 3 fixes', 2], watch: ['Final watch', 'a human OKs', 2, 1], up: ['Upload', 'then it posts', 4], rule: ['Rulebook', 'notes to rules', 3] };
+        function on(l) { return (l === 1 ? ' on' : '') + '" data-l="' + l + '">'; }
+        function svg(id, w, h, flows, loops, nodes) {
+          function mk(k) { return '<marker id="' + id + k + '" class="' + k + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>'; }
+          return '<svg class="zg ' + id + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Workflow: viewer numbers, week outline, script and shots, rough video, checks, review, final render, final watch, upload. Loops send work back from checks to rough video, from final watch to final render, from review through the rulebook to the script, and from upload to viewer numbers."><defs>' + mk('n') + mk('h') + '</defs>' +
+            flows.map(function (d) { return '<path d="' + d + '" marker-end="url(#' + id + 'n)"/>'; }).join('') +
+            loops.map(function (l, i) { return '<g class="lp' + on(i + 1) + '<path d="' + l[0] + '"/><circle cx="' + l[1] + '" cy="' + l[2] + '" r="12"/><text x="' + l[1] + '" y="' + (l[2] + 5) + '">' + (i + 1) + '</text></g>'; }).join('') +
+            nodes.map(function (n) { var t = N[n[0]], x = n[1], y = n[2]; return '<g class="nd' + (t[3] ? ' hu' : '') + on(t[2]) + '<rect x="' + (x - n[3] / 2) + '" y="' + (y - n[4] / 2) + '" width="' + n[3] + '" height="' + n[4] + '" rx="11"/><text class="t" x="' + x + '" y="' + (y - 3) + '">' + t[0] + '</text><text x="' + x + '" y="' + (y + 14) + '">' + t[1] + '</text></g>'; }).join('') + '</svg>';
+        }
+        var wide = svg('wide', 756, 394,
+          ['M160 38H201', 'M356 38H397', 'M552 38H593', 'M646 66V287', 'M596 318H555', 'M400 318H359', 'M204 318H163', 'M84 290V209'],
+          [['M698 290V69', 698, 178], ['M84 346V378H280V349', 182, 378], ['M476 290V209M476 150V69', 476, 110], ['M84 150V69', 84, 110]],
+          [['num', 84, 38], ['out', 280, 38], ['scr', 476, 38], ['rough', 672, 38], ['up', 84, 178], ['rule', 476, 178], ['watch', 84, 318], ['fin', 280, 318], ['pick', 476, 318], ['chk', 672, 318]].map(function (n) { return n.concat(152, 56); }));
+        var col = ['num', 'out', 'scr', 'rough', 'chk', 'pick', 'fin', 'watch', 'up'];
+        var tall = svg('tall', 328, 584,
+          col.slice(1).map(function (k, i) { return 'M186 ' + (52 + i * 66) + 'V' + (67 + i * 66); }),
+          [['M259 292H279V226H262', 279, 259], ['M259 490H279V424H262', 279, 457], ['M113 358H54V286M54 235V160H110', 54, 184], ['M259 556H311V28H262', 311, 127]],
+          col.map(function (k, i) { return [k, 186, 28 + i * 66, 146, 48]; }).concat([['rule', 54, 259, 100, 48]]));
+        return '<div class="zl"><h2>The self\u2011improvement loop</h2><p class="zi">Zen the Pet Rock is a daily animated Short, built by AI agents with a human in charge. Four loops catch mistakes and improve the next episode.</p>' +
+          '<div class="zt" role="group" aria-label="Pick a loop to light it up">' + zenLoops.map(function (l, i) { return '<button type="button" data-zl="' + (i + 1) + '" aria-pressed="' + !i + '"><i>' + (i + 1) + '</i>' + l[0] + '</button>'; }).join('') + '</div><p class="zd" aria-live="polite">' + zenLoops[0][1] + '</p>' + wide + tall +
+          '<p class="zk"><span class="hu">Human</span><span>AI</span><span class="bk">Selected loop</span></p><p class="zf">Workflow as of Dec 23, 2026. See the result: <a href="https://zenthepetrock.com">zenthepetrock.com</a></p></div>';
+      }
       var S = {
-        'zen': '<div class="zenart"><a class="thumb" href="https://zenthepetrock.com" aria-label="Visit zenthepetrock.com"><img src="/videos/zen-pet-rock.jpg" alt="" loading="lazy"></a></div><h2>Zen the Pet Rock</h2><p>A pet rock learns to fly, one centimeter a day.</p><a class="pbtn" href="https://zenthepetrock.com">Visit zenthepetrock.com</a> <a class="pbtn" href="https://www.youtube.com/playlist?list=PLEYwBomKgABs">Watch on YouTube</a>',
+        'zen': zenHtml(),
         'agents': '<h2>Agents</h2><p>Automations in the lab, going out and coming in.</p><div class="bp" tabindex="0" aria-label="Agents and visiting bots"><h3>Working for the lab</h3><div class="ag"><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Bot Radar</span><span class="when">Every visit</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Counts every bot that visits this site, and checks the big ones are who they say they are.</p><p class="lnks"><button type="button" class="lnk" data-visit>See who&rsquo;s visiting</button> <button type="button" class="lnk" data-radar>Open the radar</button></p><p class="runs">Runs: on every visit</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Today Report</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>My daily dashboard: today&rsquo;s focus, to-dos and project status, refreshed each morning.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Daily Check-in</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Looks at how I&rsquo;m doing each morning and sets a simple green, yellow or red plan for the day.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Kaizen</span><span class="when">In Claude Code</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews yesterday, then proposes one small tweak and one focus for today.</p><p class="runs">Runs: inside my Claude Code</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Site Feedback</span><span class="when">On demand</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Reviews websites and drafts feedback. I read every note before anything is posted.</p><p class="runs">Runs: when I start it</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Email Scanners</span><span class="when">Daily</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Checks my email for updates on what I&rsquo;m focusing on, and summarizes what&rsquo;s new.</p><p class="runs">Runs: daily</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">AI Daily News</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Picks the top AI stories, checks every source link, and publishes a plain-English digest. <a href="/news/">Read it</a>.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Opportunity Finder</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Finds openings and projects that fit, checks they&rsquo;re still open, and keeps track of replies.</p><p class="runs">Runs: every morning</p></div></details><details><summary><span class="dot" role="img" aria-label="Running"></span><span class="name">Project Tracker</span><span class="when">Every morning</span><span class="chev" aria-hidden="true"></span></summary><div class="body"><p>Updates my project board from my notes and logs new messages from my website.</p><p class="runs">Runs: every morning</p></div></details></div><h3 id="visiting">Visiting the lab, last 7 days</h3><!--VISIT--></div>',
         'contact': '<h2>What should the lab try next?</h2><p>Paid AI builds, talks, or an idea worth testing. All welcome.</p><form class="cform" id="cform" action="/api/contact" method="POST"><fieldset class="chips"><legend>This is about</legend><label><input type="radio" name="topic" value="Paid project" data-ph="What are you trying to build or fix, and by when?" data-btn="Start a project"><span>Paid project</span></label><label><input type="radio" name="topic" value="Talk or podcast" data-ph="The event, the audience, the date, and the topic you have in mind." data-btn="Invite the lab"><span>Talk or podcast</span></label><label><input type="radio" name="topic" value="Experiment idea" data-ph="One thing AI should be 1% better at, or the test you want to see run." data-btn="Pitch the idea"><span>Experiment idea</span></label><label><input type="radio" name="topic" value="Just saying hi" data-ph="What brought you here?" data-btn="Say hi"><span>Just saying hi</span></label></fieldset><label><span>Name <em>(optional)</em></span><input name="name" autocomplete="name" maxlength="100"></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200" pattern="[^@\\s]+@[^@\\s]+\\.[^@\\s]+" title="An email like name@example.com"></label><label>Message<textarea name="message" required maxlength="4000" placeholder="One thing AI should be 1% better at, or the test you want to see run."></textarea></label><div class="hp" aria-hidden="true"><label>Website<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><button class="pbtn" type="submit">Send to the lab</button><p class="cnote">Read by a human. No mailing list. <a href="/privacy/">Privacy</a></p><p class="cerr" role="alert"></p></form>',
         'open-source': '<h2>Open Source</h2><p>Code from the lab, open for anyone to use and build on.</p><a class="pbtn" href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a> <a class="pbtn" href="https://github.com/jeffreyaifudenna">All projects on GitHub</a>'
@@ -1560,6 +1616,12 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       Array.prototype.forEach.call(links, function (a) { a.addEventListener('click', openSection); window.KZJS && KZJS.set(a, openSection); });
       window.kzCloseSection = function () { if (cur) show(null); };
       // The video plays right here in the panel (privacy-enhanced YouTube player), never on a new page
+      inner.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-zl]'); if (!b) return;
+        inner.querySelectorAll('[data-zl]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        inner.querySelectorAll('.zg [data-l]').forEach(function (g) { g.classList.toggle('on', g.dataset.l === b.dataset.zl); });
+        inner.querySelector('.zd').textContent = zenLoops[b.dataset.zl - 1][1]; setH(true);
+      });
       inner.addEventListener('click', function (e) {
         if (e.target.closest('[data-visit]')) { var v = document.getElementById('visiting'), bp = v.closest('.bp'); if (bp.scrollHeight > bp.clientHeight) bp.scrollTo({ top: v.offsetTop - bp.offsetTop, behavior: reduceMo ? 'auto' : 'smooth' }); else v.scrollIntoView({ behavior: reduceMo ? 'auto' : 'smooth', block: 'start' }); return; }
         if (e.target.closest('[data-radar]')) { if (window.KZ) KZ.radar(true); return; }
