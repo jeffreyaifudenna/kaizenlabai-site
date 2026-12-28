@@ -144,9 +144,15 @@
   .panel .zl .zk { display:flex; justify-content:center; flex-wrap:wrap; gap:.3rem 1.3rem; font-size:.92rem; color:#b8a87c; margin-top:1rem; }
   .zk span::before { content:""; display:inline-block; width:16px; height:11px; margin-right:.45rem; border:1px solid #6b5a30; border-radius:3px; background:#14120d; }
   .zk .hu::before { background:var(--gold); border-color:var(--gold); } .zk .bk::before { width:20px; height:0; border:0; border-top:3px solid var(--hl); border-radius:0; vertical-align:4px; }
+  .panel .zl .zh { font-size:1.25rem; color:var(--gold); text-align:center; margin:2rem 0 .9rem; }
+  .za { list-style:none; padding:0; margin:0 auto; max-width:860px; display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left; }
+  .za li { display:grid; grid-template-columns:1fr auto; align-content:start; gap:.3rem .8rem; padding:14px 16px; background:#14120d; border:1px solid #6b5a30; border-radius:12px; transition:border-color .25s, background .25s; }
+  .za li.on { border-color:var(--hl); background:#0c2a2f; box-shadow:0 0 0 1px var(--hl); }
+  .za b { color:#f2ead8; font-size:1.05rem; font-weight:600; } .panel .za p { grid-column:1/-1; margin:0; max-width:none; font-size:1rem; line-height:1.45; color:#d9d0b8; text-align:left; } .za small { grid-column:1/-1; font-size:.9rem; color:#b8a87c; }
+  .zn { display:flex; gap:4px; } .zn i { font-style:normal; font-size:.85rem; font-weight:700; width:24px; height:24px; line-height:22px; text-align:center; border:1px solid #8d7f58; border-radius:50%; color:#d9c08a; }
   .panel .zl .zf { font-size:.95rem; color:#b8a87c; margin-top:1rem; } .zf a { color:var(--gold); text-underline-offset:3px; display:inline-block; padding:.6rem 0; }
-  @media (max-width:719px) { .zt { grid-template-columns:1fr 1fr; } .panel .zl .zd { min-height:4.5em; } .zg.wide { display:none; } .zg.tall { display:block; } }
-  @media (prefers-reduced-motion:reduce) { .zg [data-l] { transition:none; } }
+  @media (max-width:719px) { .zt { grid-template-columns:1fr 1fr; } .panel .zl .zd { min-height:4.5em; } .za { grid-template-columns:1fr; } .zg.wide { display:none; } .zg.tall { display:block; } }
+  @media (prefers-reduced-motion:reduce) { .zg [data-l], .za li { transition:none; } }
   .panel .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .ytframe { display:block; width:100%; height:100%; border:0; }
   .panel .play { position:absolute; inset:0; margin:auto; width:60px; height:60px; border-radius:50%; background:rgba(5,5,5,.7); border:2px solid var(--gold); }
@@ -1523,6 +1529,15 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         ['Learning', 'Every human note is traced to the rule that should have caught it. A note given twice becomes a new rule.'],
         ['Audience', 'Viewer numbers steer the next outline, 2 to 3 days behind. Each change is judged by one number, then kept or dropped.']
       ];
+      // [agent, what it does, when it runs, loops it works in]
+      var zenAgents = [
+        ['Builder', 'Writes, draws and renders each episode, then applies the fixes and the notes.', 'Every episode', '1 2 3'],
+        ['Episode grader', 'Scores the first 2 seconds out of 6, then lists slow spots and safety problems.', 'Every rough video', '1'],
+        ['Shot checker', 'Looks for broken physics and anything that doesn\u2019t match the day before.', 'Every rough video', '1'],
+        ['Video watcher', 'Goes through the whole video, 6 pictures a second. A new one looks again after each round of fixes.', 'Every rough video', '1'],
+        ['Art director', 'Compares new scenes and props with the show\u2019s best art. Says pass or redo.', 'When something new is drawn', '1'],
+        ['Morning reader', 'Pulls the YouTube numbers and updates the scorecard for each change.', 'Every morning, 8:45 AM', '4']
+      ];
       function zenHtml() {
         // step: [title, note, loops it lights up with, human step?]
         var N = { num: ['Viewer numbers', 'read every morning', 4], out: ['Week outline', 'a human OKs', 4, 1], scr: ['Script and shots', '3 openings tried', 3], rough: ['Rough video', 'built by AI', 1], chk: ['Checks', 'separate AI agents', 1], pick: ['Review', 'a human picks, OKs', 3, 1], fin: ['Final render', 'up to 3 fixes', 2], watch: ['Final watch', 'a human OKs', '2 3', 1], up: ['Upload', 'then it posts', 4], rule: ['Rulebook', 'notes to rules', 3] };
@@ -1545,7 +1560,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
           col.map(function (k, i) { return [k, 186, 28 + i * 66, 146, 48]; }).concat([['rule', 54, 259, 100, 48]]));
         return '<div class="zl"><h2>The self\u2011improvement loop</h2><p class="zi">Zen the Pet Rock is a month of daily animated Shorts, built by AI with a human in charge. Four loops catch mistakes and improve the next episode.</p>' +
           '<div class="zt" role="group" aria-label="Pick a loop to light it up">' + zenLoops.map(function (l, i) { return '<button type="button" data-zl="' + (i + 1) + '" aria-pressed="' + !i + '"><i>' + (i + 1) + '</i>' + l[0] + '</button>'; }).join('') + '</div><p class="zd" aria-live="polite">' + zenLoops[0][1] + '</p>' + wide + tall +
-          '<p class="zk"><span class="hu">Human</span><span>AI</span><span class="bk">Selected loop</span></p><p class="zf">Workflow as of Dec 27, 2026. See the result: <a href="https://zenthepetrock.com">zenthepetrock.com</a></p></div>';
+          '<p class="zk"><span class="hu">Human</span><span>AI</span><span class="bk">Selected loop</span></p><h3 class="zh">Agents in the loop</h3><ul class="za">' + zenAgents.map(function (a) { return '<li data-l="' + a[3] + '"' + (a[3].indexOf('1') >= 0 ? ' class="on"' : '') + '><b>' + a[0] + '</b><span class="zn">' + a[3].split(' ').map(function (n) { return '<i aria-label="Loop ' + n + '">' + n + '</i>'; }).join('') + '</span><p>' + a[1] + '</p><small>' + a[2] + '</small></li>'; }).join('') + '</ul><p class="zf">Workflow as of Dec 27, 2026. See the result: <a href="https://zenthepetrock.com">zenthepetrock.com</a></p></div>';
       }
       var S = {
         'zen': zenHtml(),
@@ -1619,7 +1634,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       inner.addEventListener('click', function (e) {
         var b = e.target.closest('[data-zl]'); if (!b) return;
         inner.querySelectorAll('[data-zl]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        inner.querySelectorAll('.zg [data-l]').forEach(function (g) { g.classList.toggle('on', g.dataset.l.split(' ').indexOf(b.dataset.zl) >= 0); });
+        inner.querySelectorAll('.zl [data-l]').forEach(function (g) { g.classList.toggle('on', g.dataset.l.split(' ').indexOf(b.dataset.zl) >= 0); });
         inner.querySelector('.zd').textContent = zenLoops[b.dataset.zl - 1][1]; setH(true);
       });
       inner.addEventListener('click', function (e) {
