@@ -131,7 +131,7 @@
   @media (hover:hover) { .zt button:hover { border-color:var(--hl); } }
   .zt button[aria-pressed=true] { background:var(--hl); border-color:var(--hl); color:#050505; font-weight:600; }
   .zt button[aria-pressed=true] i { border-color:#050505; color:#050505; }
-  .panel .zl .zd { font-size:1.1rem; color:#f2ead8; min-height:1.5em; max-width:44em; margin-top:1rem; }
+  .panel .zl .zd { font-size:1.1rem; color:#f2ead8; min-height:3em; max-width:44em; margin-top:1rem; text-wrap:balance; }
   .zg { display:block; width:100%; max-width:860px; margin:1.4rem auto 0; } .zg.tall { display:none; max-width:360px; }
   .zg text { font-family:inherit; text-anchor:middle; fill:#b8a87c; font-size:12.5px; } .zg .t { fill:#f2ead8; font-size:15px; font-weight:600; }
   .zg rect { fill:#14120d; stroke:#6b5a30; stroke-width:1.3; }
@@ -569,7 +569,7 @@
   <section class="kwin devview" id="dev" role="dialog" aria-label="Terminal"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TERMINAL</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b txt" data-kw="close" id="devX" aria-label="Exit the terminal">Exit</button></div><div class="kw-body" id="devBody"><div>KaizenLabAI
 AI experiments. A little better every day.
 
-Sections<dl class="dsec"><dt>Zen</dt><dd><a href="#zen">The self-improvement loop</a>: how AI agents make a daily Short, <a href="https://zenthepetrock.com">Zen the Pet Rock</a>, and improve it</dd><dt>AI Tracker</dt><dd><a href="/where-ai-is-heading/">Where AI is heading</a>: a monthly report on whether AI is speeding up, stalling or replacing jobs</dd><dt>Agents</dt><dd><a href="/agents/">Automations in the lab, going out and coming in</a>: Bot Radar and 8 agents, plus the bots that visit</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
+Sections<dl class="dsec"><dt>Zen</dt><dd><a href="#zen">The self-improvement loop</a>: how AI makes the daily Shorts of <a href="https://zenthepetrock.com">Zen the Pet Rock</a>, and improve it</dd><dt>AI Tracker</dt><dd><a href="/where-ai-is-heading/">Where AI is heading</a>: a monthly report on whether AI is speeding up, stalling or replacing jobs</dd><dt>Agents</dt><dd><a href="/agents/">Automations in the lab, going out and coming in</a>: Bot Radar and 8 agents, plus the bots that visit</dd><dt>Open Source</dt><dd><a href="https://github.com/jeffreyaifudenna/kaizenlabai-site">This website&rsquo;s code</a><br><a href="https://github.com/jeffreyaifudenna">github.com/jeffreyaifudenna</a></dd><dt>Bots</dt><dd><a href="/bots/">Bots that visited this site</a> (live counts)</dd></dl>
 Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class="tout" id="tout" role="log" aria-live="polite">Type a command below. Esc or "exit" to leave.
 </div><form id="tf" autocomplete="off"><label for="tin">kaizen@lab:~$</label><input id="tin" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"></form></div></div>
   </section>
@@ -1516,36 +1516,36 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   <script>
     // Sections open in a panel below the buttons, on the same page (links still work without JavaScript)
     (function () {
-      // Zen: the graph follows the lab's "Zen episode workflow" board (Dec 23, 2026). Each loop: [name, what it does]
+      // Zen: the graph follows the lab's "Zen episode workflow" board, checked against the zen-remotion docs (Dec 27, 2026). Each loop: [name, what it does]
       var zenLoops = [
-        ['Fix', 'A failed check sends the rough video back. It is rebuilt and checked again until it passes.'],
+        ['Fix', 'A failed check sends the rough video back. Each finding is fixed, or a human is told why it stays.'],
         ['Edit', 'A human watches the final cut and writes one list. One re-render answers it.'],
-        ['Learning', 'Each note is traced to a rule. The same note given twice becomes a new rule.'],
-        ['Audience', 'Viewer numbers steer the next outline, 2 to 3 days behind.']
+        ['Learning', 'Every human note is traced to the rule that should have caught it. A note given twice becomes a new rule.'],
+        ['Audience', 'Viewer numbers steer the next outline, 2 to 3 days behind. Each change is judged by one number, then kept or dropped.']
       ];
       function zenHtml() {
-        // step: [title, note, loop it lights up with, human step?]
-        var N = { num: ['Viewer numbers', 'read every morning', 4], out: ['Week outline', 'a human OKs', 4, 1], scr: ['Script and shots', '3 openings tried', 3], rough: ['Rough video', 'built by AI', 1], chk: ['Checks', 'separate AI agents', 1], pick: ['Review', 'a human picks, OKs', 3, 1], fin: ['Final render', 'up to 3 fixes', 2], watch: ['Final watch', 'a human OKs', 2, 1], up: ['Upload', 'then it posts', 4], rule: ['Rulebook', 'notes to rules', 3] };
+        // step: [title, note, loops it lights up with, human step?]
+        var N = { num: ['Viewer numbers', 'read every morning', 4], out: ['Week outline', 'a human OKs', 4, 1], scr: ['Script and shots', '3 openings tried', 3], rough: ['Rough video', 'built by AI', 1], chk: ['Checks', 'separate AI agents', 1], pick: ['Review', 'a human picks, OKs', 3, 1], fin: ['Final render', 'up to 3 fixes', 2], watch: ['Final watch', 'a human OKs', '2 3', 1], up: ['Upload', 'then it posts', 4], rule: ['Rulebook', 'notes to rules', 3] };
         function on(l) { return (l === 1 ? ' on' : '') + '" data-l="' + l + '">'; }
         function svg(id, w, h, flows, loops, nodes) {
           function mk(k) { return '<marker id="' + id + k + '" class="' + k + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>'; }
-          return '<svg class="zg ' + id + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Workflow: viewer numbers, week outline, script and shots, rough video, checks, review, final render, final watch, upload. Loops send work back from checks to rough video, from final watch to final render, from review through the rulebook to the script, and from upload to viewer numbers."><defs>' + mk('n') + mk('h') + '</defs>' +
+          return '<svg class="zg ' + id + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Workflow: viewer numbers, week outline, script and shots, rough video, checks, review, final render, final watch, upload. Loops send work back from checks to rough video, from final watch to final render, from review and final watch through the rulebook to the script, and from upload to viewer numbers."><defs>' + mk('n') + mk('h') + '</defs>' +
             flows.map(function (d) { return '<path d="' + d + '" marker-end="url(#' + id + 'n)"/>'; }).join('') +
             loops.map(function (l, i) { return '<g class="lp' + on(i + 1) + '<path d="' + l[0] + '"/><circle cx="' + l[1] + '" cy="' + l[2] + '" r="12"/><text x="' + l[1] + '" y="' + (l[2] + 5) + '">' + (i + 1) + '</text></g>'; }).join('') +
             nodes.map(function (n) { var t = N[n[0]], x = n[1], y = n[2]; return '<g class="nd' + (t[3] ? ' hu' : '') + on(t[2]) + '<rect x="' + (x - n[3] / 2) + '" y="' + (y - n[4] / 2) + '" width="' + n[3] + '" height="' + n[4] + '" rx="11"/><text class="t" x="' + x + '" y="' + (y - 3) + '">' + t[0] + '</text><text x="' + x + '" y="' + (y + 14) + '">' + t[1] + '</text></g>'; }).join('') + '</svg>';
         }
         var wide = svg('wide', 756, 394,
           ['M160 38H201', 'M356 38H397', 'M552 38H593', 'M646 66V287', 'M596 318H555', 'M400 318H359', 'M204 318H163', 'M84 290V209'],
-          [['M698 290V69', 698, 178], ['M84 346V378H280V349', 182, 378], ['M476 290V209M476 150V69', 476, 110], ['M84 150V69', 84, 110]],
+          [['M698 290V69', 698, 178], ['M84 346V378H280V349', 182, 378], ['M148 290V248H440V206M476 290V206M476 150V69', 476, 110], ['M84 150V69', 84, 110]],
           [['num', 84, 38], ['out', 280, 38], ['scr', 476, 38], ['rough', 672, 38], ['up', 84, 178], ['rule', 476, 178], ['watch', 84, 318], ['fin', 280, 318], ['pick', 476, 318], ['chk', 672, 318]].map(function (n) { return n.concat(152, 56); }));
         var col = ['num', 'out', 'scr', 'rough', 'chk', 'pick', 'fin', 'watch', 'up'];
         var tall = svg('tall', 328, 584,
           col.slice(1).map(function (k, i) { return 'M186 ' + (52 + i * 66) + 'V' + (67 + i * 66); }),
-          [['M259 292H279V226H262', 279, 259], ['M259 490H279V424H262', 279, 457], ['M113 358H54V286M54 235V160H110', 54, 184], ['M259 556H311V28H262', 311, 127]],
+          [['M259 292H279V226H262', 279, 259], ['M259 490H279V424H262', 279, 457], ['M113 490H30V283M113 358H54V283M54 235V160H110', 54, 184], ['M259 556H311V28H262', 311, 127]],
           col.map(function (k, i) { return [k, 186, 28 + i * 66, 146, 48]; }).concat([['rule', 54, 259, 100, 48]]));
-        return '<div class="zl"><h2>The self\u2011improvement loop</h2><p class="zi">Zen the Pet Rock is a daily animated Short, built by AI agents with a human in charge. Four loops catch mistakes and improve the next episode.</p>' +
+        return '<div class="zl"><h2>The self\u2011improvement loop</h2><p class="zi">Zen the Pet Rock is a month of daily animated Shorts, built by AI with a human in charge. Four loops catch mistakes and improve the next episode.</p>' +
           '<div class="zt" role="group" aria-label="Pick a loop to light it up">' + zenLoops.map(function (l, i) { return '<button type="button" data-zl="' + (i + 1) + '" aria-pressed="' + !i + '"><i>' + (i + 1) + '</i>' + l[0] + '</button>'; }).join('') + '</div><p class="zd" aria-live="polite">' + zenLoops[0][1] + '</p>' + wide + tall +
-          '<p class="zk"><span class="hu">Human</span><span>AI</span><span class="bk">Selected loop</span></p><p class="zf">Workflow as of Dec 23, 2026. See the result: <a href="https://zenthepetrock.com">zenthepetrock.com</a></p></div>';
+          '<p class="zk"><span class="hu">Human</span><span>AI</span><span class="bk">Selected loop</span></p><p class="zf">Workflow as of Dec 27, 2026. See the result: <a href="https://zenthepetrock.com">zenthepetrock.com</a></p></div>';
       }
       var S = {
         'zen': zenHtml(),
@@ -1619,7 +1619,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       inner.addEventListener('click', function (e) {
         var b = e.target.closest('[data-zl]'); if (!b) return;
         inner.querySelectorAll('[data-zl]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        inner.querySelectorAll('.zg [data-l]').forEach(function (g) { g.classList.toggle('on', g.dataset.l === b.dataset.zl); });
+        inner.querySelectorAll('.zg [data-l]').forEach(function (g) { g.classList.toggle('on', g.dataset.l.split(' ').indexOf(b.dataset.zl) >= 0); });
         inner.querySelector('.zd').textContent = zenLoops[b.dataset.zl - 1][1]; setH(true);
       });
       inner.addEventListener('click', function (e) {
