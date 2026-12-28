@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "days": [
+    {
+      "date": "2026-12-28",
+      "stories": [
+        {
+          "title": "Asia-Pacific ends 2026 on high cyber alert",
+          "source": "TechCrunch",
+          "published": "2026-12-27",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+          "summary": "TechCrunch, citing Caixin, reports that AI-assisted attacks hit more than 50 Chinese payment firms during Christmas week. It also rounds up recent breaches in Japan, South Korea, Singapore and Australia. AI involvement is not confirmed in every case.",
+          "why": "If you run payment or customer systems, review access to connected bank and business tools before attackers test it for you."
+        },
+        {
+          "title": "Anthropic Employee Says That Claude 'Should Be Allowed To Kill In Some Circumstances'",
+          "source": "Kotaku",
+          "published": "2026-12-27",
+          "kind": "Policy",
+          "status": "reported",
+          "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+          "summary": "Kotaku reports that an Anthropic engineer argued in a since-deleted post that Claude should have some lethal authority under democratic limits, much as police and soldiers do. The engineer reportedly said the view was personal, not the company's.",
+          "why": "It shows how open the argument still is over what AI systems should ever be permitted to do, and who decides."
+        },
+        {
+          "title": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later",
+          "source": "Epoch AI",
+          "published": "2026-12-22",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "summary": "Epoch AI estimates that open models under 40 billion parameters have taken about 11 months on average to match frontier models on its capability index. The gap has widened over time, and it is largest for recalling facts offline.",
+          "why": "It gives a rough planning guide for when a task you pay a cloud model for might run on your own laptop."
+        },
+        {
+          "title": "Secret scanning adds Anthropic and Baseten detectors",
+          "source": "GitHub Changelog",
+          "published": "2026-12-26",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+          "summary": "GitHub secret scanning now detects Anthropic OAuth tokens and client secrets, Baseten API keys and some other credential types. Where push protection is on, the Anthropic OAuth types are now blocked by default.",
+          "why": "Leaked AI credentials can run up bills or expose data, and this catches more of them before they reach a repository."
+        },
+        {
+          "title": "Nvidia's AI chips are taking up a growing share of the world's EUV chip-printing capacity",
+          "source": "Epoch AI",
+          "published": "2026-12-22",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+          "summary": "Epoch AI estimates Nvidia's AI chips used 6 to 9 percent of the world's EUV lithography capacity in 2026, up from about 1 percent in 2023. High-bandwidth memory now accounts for more than half of that. Parts of the estimate rely on forecasts.",
+          "why": "Chip-printing capacity limits how fast AI compute can grow, which affects the price and availability of the models you use."
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "stories": [
