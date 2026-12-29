@@ -62,15 +62,11 @@
   body.secopen h1 { font-size:clamp(2.25rem, min(10vw, 8vh), 5.5rem); margin-top:1rem; }
   body.secopen nav { margin-top:clamp(.9rem, 2.5vh, 1.5rem); }
   .panel { width:min(1040px, 100%); overflow:hidden; height:0; }
-  .panel.wide { width:100%; }
-  @media (min-width:720px) { .panel.wide { width:min(1040px, 100%, calc((100dvh - 400px) * 3.56)); min-width:min(560px, 100%); } }
-  .panel.wide.playing { width:min(1040px, 100%, calc((100dvh - 130px) * 1.42)); min-width:min(320px, 100%); }
   .panel-in { margin-top:18px; padding:22px 24px; border:1px solid var(--gold); border-radius:16px; background:#0d0d0b; text-align:center; opacity:0; transform:translateY(10px); transition:opacity .36s ease .14s, transform .48s cubic-bezier(.22,1,.36,1) .14s; }
   .panel.open .panel-in { opacity:1; transform:none; }
   .panel h2 { color:var(--gold); font-size:1.6rem; }
   .panel p { color:var(--tan); font-size:1.1rem; line-height:1.5; margin:.5rem auto 0; max-width:34em; }
   .panel .big { display:block; color:var(--gold); font-size:2.6rem; line-height:1.1; margin-top:.4rem; font-variant-numeric:tabular-nums; }
-  .panel .tops { color:#f2ead8; } .panel .tops span { white-space:nowrap; }
   .panel .src { font-size:.92rem; color:#a8996f; }
   .panel button.pbtn { background:none; font:inherit; font-size:1rem; cursor:pointer; }
   /* Bots tab: the full set of bot stats, scrolling inside the panel so the page stays one screen */
@@ -80,11 +76,6 @@
   .bp-tot b { display:block; color:var(--gold); font-size:1.7rem; line-height:1.15; font-variant-numeric:tabular-nums; }
   .bp-tot span { color:#a8996f; font-size:.82rem; line-height:1.25; display:block; }
   .bp h3 { color:var(--tan); font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; margin:1.1rem 0 .4rem; }
-  .bp-trend { display:flex; align-items:flex-end; gap:6px; height:96px; padding-top:4px; border-bottom:1px solid #3a3222; }
-  .bp-trend div { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
-  .bp-trend i { display:block; width:100%; max-width:36px; min-height:2px; border-radius:4px 4px 0 0; background:linear-gradient(#f6dc95, #b8892c); }
-  .bp-trend em { font-style:normal; color:#f2ead8; font-size:.8rem; font-variant-numeric:tabular-nums; margin-bottom:2px; }
-  .bp-days { display:flex; gap:6px; } .bp-days span { flex:1; text-align:center; color:#a8996f; font-size:.74rem; padding-top:3px; }
   .bp table { width:100%; border-collapse:collapse; font-size:1rem; }
   .bp th { color:#a8996f; font-size:.74rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; text-align:left; padding:.25rem .2rem; border-bottom:1px solid #3a3222; }
   .bp td { color:#f2ead8; padding:.42rem .2rem; border-bottom:1px solid #1d1b16; overflow-wrap:anywhere; }
@@ -119,8 +110,6 @@
   .panel .pbtn { display:inline-flex; align-items:center; margin-top:1rem; padding:0 1.4rem; border:1px solid var(--gold); border-radius:999px; color:var(--gold); text-decoration:none; font-size:1rem; min-height:48px; }
   .panel .pbtn:focus-visible { background:var(--gold); color:#050505; }
   @media (hover:hover) { .panel .pbtn:hover { background:var(--gold); color:#050505; } }
-  .panel .thumb { position:relative; display:block; width:min(400px,100%); margin:1rem auto 0; aspect-ratio:16/9; border:1px solid var(--gold); border-radius:12px; overflow:hidden; }
-  .panel .thumb:focus-visible { outline-offset:-4px; }
   /* Zen tab: the self-improvement loop. A workflow graph; picking a loop lights its path in --hl, a color used for nothing else */
   .zl { --hl:#4fd6e8; }
   .panel-in:has(.zl) { padding:clamp(20px,3vw,40px) clamp(14px,4vw,48px); }
@@ -153,29 +142,9 @@
   .panel .zl .zf { font-size:.95rem; color:#b8a87c; margin-top:1rem; } .zf a { color:var(--gold); text-underline-offset:3px; display:inline-block; padding:.6rem 0; }
   @media (max-width:719px) { .zt { grid-template-columns:1fr 1fr; } .panel .zl .zd { min-height:4.5em; } .za { grid-template-columns:1fr; } .zg.wide { display:none; } .zg.tall { display:block; } }
   @media (prefers-reduced-motion:reduce) { .zg [data-l], .za li { transition:none; } }
-  .panel .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-  .ytframe { display:block; width:100%; height:100%; border:0; }
-  .panel .play { position:absolute; inset:0; margin:auto; width:60px; height:60px; border-radius:50%; background:rgba(5,5,5,.7); border:2px solid var(--gold); }
-  .panel .play::after { content:""; position:absolute; left:23px; top:17px; border-style:solid; border-width:12px 0 12px 19px; border-color:transparent transparent transparent var(--gold); }
-  .panel-in.media { padding:0; overflow:hidden; }
-  .panel-in.media .thumb { width:100%; margin:0; border:0; border-radius:0; }
-  .panel-in.media .play { width:76px; height:76px; }
-  .panel-in.media .play::after { left:29px; top:22px; border-width:15px 0 15px 24px; }
-  .panel-in.media .pbtn { margin:16px 0 18px; }
-  .panel-in.media .vgrid { display:grid; grid-template-columns:1fr; gap:2px; background:var(--gold); border-bottom:1px solid var(--gold); }
-  .panel-in.media .vgrid > :last-child:nth-child(odd) { grid-column:1 / -1; }
-  .panel-in.media .ystage { aspect-ratio:16/9; background:#000; border-bottom:1px solid var(--gold); }
-  .panel-in.media .thumb.on { opacity:.55; }
-  @media (min-width:720px) { .panel-in.media .vgrid { grid-template-columns:1fr 1fr; } }
-  /* once a video plays, the thumbnails shrink to a strip under the big player */
-  .panel.playing .panel-in.media .vgrid { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:8px; background:none; }
-  .panel.playing .panel-in.media .vgrid .thumb { width:calc(50% - 4px); border-radius:8px; }
-  @media (min-width:720px) { .panel.playing .panel-in.media .vgrid .thumb { width:calc(25% - 6px); } }
-  .panel.playing .panel-in.media .vgrid .play { width:44px; height:44px; }
-  .panel.playing .panel-in.media .vgrid .play::after { left:16px; top:10px; border-width:10px 0 10px 15px; }
   /* Wider screens: every section box opens big, with type sized to match */
-  .panel-in:not(.media):not(:has(.bp, .zl)) { min-height:clamp(240px, 40vh, 384px); display:flex; flex-flow:row wrap; justify-content:center; align-content:center; column-gap:.75rem; }
-  .panel-in:not(.media):not(:has(.bp)) > :is(h2, p) { flex:0 0 100%; }
+  .panel-in:not(:has(.bp, .zl)) { min-height:clamp(240px, 40vh, 384px); display:flex; flex-flow:row wrap; justify-content:center; align-content:center; column-gap:.75rem; }
+  .panel-in:not(:has(.bp)) > :is(h2, p) { flex:0 0 100%; }
   @media (min-width:720px) {
     .panel-in { padding:clamp(28px, 5.5vh, 56px) clamp(28px, 4vw, 56px); }
     .panel h2 { font-size:clamp(1.8rem, 2.6vw, 2.4rem); }
@@ -188,7 +157,6 @@
     .bp-tot { gap:14px; } .bp-tot div { padding:1rem .6rem; }
     .bp-tot b { font-size:2.4rem; } .bp-tot span { font-size:.95rem; }
     .bp h3 { font-size:.92rem; margin-top:1.5rem; }
-    .bp-trend em { font-size:.92rem; } .bp-days span { font-size:.85rem; }
     .bp table { font-size:1.1rem; } .bp th { font-size:.82rem; } .bp td { padding:.55rem .3rem; }
   }
   /* Contact: a short form that sends through Formspree; the hidden "website" field catches spam bots */
@@ -1591,13 +1559,13 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         // the panel content that is leaving fades out where it stood, so nothing blinks away
         var oldR = panel.classList.contains('open') ? inner.getBoundingClientRect() : null, ghost = null;
         if (oldR && oldR.height && !reduceMo && document.body.animate) {
-          ghost = inner.cloneNode(true); ghost.removeAttribute('id'); ghost.setAttribute('aria-hidden', 'true'); ghost.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); }); ghost.querySelectorAll('iframe').forEach(function (n) { var b = document.createElement('div'); b.style.cssText = 'background:#000;width:' + n.offsetWidth + 'px;height:' + n.offsetHeight + 'px'; n.replaceWith(b); }); // never copy a playing video
+          ghost = inner.cloneNode(true); ghost.removeAttribute('id'); ghost.setAttribute('aria-hidden', 'true'); ghost.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
           ghost.style.cssText = 'position:fixed;z-index:1;pointer-events:none;margin:0;opacity:1;transform:none;transition:none;left:' + oldR.left + 'px;top:' + oldR.top + 'px;width:' + oldR.width + 'px;height:' + oldR.height + 'px;overflow:hidden';
           document.body.appendChild(ghost);
         }
         // jump straight to the end layout...
-        document.body.classList.toggle('secopen', !!id); panel.classList.toggle('wide', id === 'videos'); panel.classList.remove('open', 'playing');
-        if (id) { cur = id; inner.innerHTML = secHtml(id); inner.classList.toggle('media', id === 'videos'); fitBp(); setH(true); history.replaceState(null, '', '#' + id); }
+        document.body.classList.toggle('secopen', !!id); panel.classList.remove('open');
+        if (id) { cur = id; inner.innerHTML = secHtml(id); fitBp(); setH(true); history.replaceState(null, '', '#' + id); }
         else { cur = null; setH(false); history.replaceState(null, '', location.pathname); }
         var last = rects();
         document.dispatchEvent(new Event('kz:secmoved'));
@@ -1630,7 +1598,6 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       }
       Array.prototype.forEach.call(links, function (a) { a.addEventListener('click', openSection); window.KZJS && KZJS.set(a, openSection); });
       window.kzCloseSection = function () { if (cur) show(null); };
-      // The video plays right here in the panel (privacy-enhanced YouTube player), never on a new page
       inner.addEventListener('click', function (e) {
         var b = e.target.closest('[data-zl]'); if (!b) return;
         inner.querySelectorAll('[data-zl]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
@@ -1640,17 +1607,6 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
       inner.addEventListener('click', function (e) {
         if (e.target.closest('[data-visit]')) { var v = document.getElementById('visiting'), bp = v.closest('.bp'); if (bp.scrollHeight > bp.clientHeight) bp.scrollTo({ top: v.offsetTop - bp.offsetTop, behavior: reduceMo ? 'auto' : 'smooth' }); else v.scrollIntoView({ behavior: reduceMo ? 'auto' : 'smooth', block: 'start' }); return; }
         if (e.target.closest('[data-radar]')) { if (window.KZ) KZ.radar(true); return; }
-        var t = e.target.closest('a[data-yt]'); if (!t || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        var f = document.createElement('iframe'); f.className = 'ytframe'; f.title = t.getAttribute('aria-label').replace(/^Watch /, '');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1' + (t.dataset.list ? '&list=' + t.dataset.list : '');
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-        // a big player above the thumbnails; the panel grows to fit it
-        var st = inner.querySelector('.ystage'); if (!st) { st = document.createElement('div'); st.className = 'ystage'; (t.closest('.vgrid') || t).before(st); }
-        st.replaceChildren(f);
-        Array.prototype.forEach.call(inner.querySelectorAll('.thumb.on'), function (x) { x.classList.remove('on'); }); t.classList.add('on');
-        panel.classList.add('playing'); setH(true);
-        panel.scrollIntoView({ behavior: reduceMo ? 'auto' : 'smooth', block: 'nearest' });
       });
       inner.addEventListener('toggle', function (e) {
         var d = e.target; if (!d.matches || !d.matches('.ag details')) return;
