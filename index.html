@@ -125,7 +125,7 @@
   .zl { --hl:#4fd6e8; }
   .panel-in:has(.zl) { padding:clamp(20px,3vw,40px) clamp(14px,4vw,48px); }
   .panel .zl .zi { font-size:clamp(1.05rem,1.4vw,1.2rem); max-width:38em; }
-  .zt { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:720px; margin:1.4rem auto 0; }
+  .zt { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; max-width:860px; margin:1.4rem auto 0; }
   .zt button { font:inherit; font-size:1.02rem; min-height:48px; display:flex; align-items:center; justify-content:center; gap:.6rem; background:#050505; color:#f2ead8; border:1px solid #6b5a30; border-radius:12px; cursor:pointer; }
   .zt i { font-style:normal; font-size:.9rem; font-weight:700; width:26px; height:26px; line-height:23px; border:1.5px solid var(--gold); border-radius:50%; color:var(--gold); }
   @media (hover:hover) { .zt button:hover { border-color:var(--hl); } }
@@ -151,7 +151,7 @@
   .za b { color:#f2ead8; font-size:1.05rem; font-weight:600; } .panel .za p { grid-column:1/-1; margin:0; max-width:none; font-size:1rem; line-height:1.45; color:#d9d0b8; text-align:left; } .za small { grid-column:1/-1; font-size:.9rem; color:#b8a87c; }
   .zn { display:flex; gap:4px; } .zn i { font-style:normal; font-size:.85rem; font-weight:700; width:24px; height:24px; line-height:22px; text-align:center; border:1px solid #8d7f58; border-radius:50%; color:#d9c08a; }
   .panel .zl .zf { font-size:.95rem; color:#b8a87c; margin-top:1rem; } .zf a { color:var(--gold); text-underline-offset:3px; display:inline-block; padding:.6rem 0; }
-  @media (max-width:719px) { .zt { grid-template-columns:1fr 1fr; } .panel .zl .zd { min-height:4.5em; } .za { grid-template-columns:1fr; } .zg.wide { display:none; } .zg.tall { display:block; } }
+  @media (max-width:719px) { .zt { grid-template-columns:1fr 1fr; } .zt :last-child:nth-child(odd) { grid-column:1/-1; } .panel .zl .zd { min-height:6.05em; } .za { grid-template-columns:1fr; } .zg.wide { display:none; } .zg.tall { display:block; } }
   @media (prefers-reduced-motion:reduce) { .zg [data-l], .za li { transition:none; } }
   .panel .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .ytframe { display:block; width:100%; height:100%; border:0; }
@@ -1522,45 +1522,47 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   <script>
     // Sections open in a panel below the buttons, on the same page (links still work without JavaScript)
     (function () {
-      // Zen: the graph follows the lab's "Zen episode workflow" board, checked against the zen-remotion docs (Dec 27, 2026). Each loop: [name, what it does]
+      // Zen: the graph follows the lab's "Zen episode workflow" board, checked against the zen-remotion docs (Dec 29, 2026). Each loop: [name, what it does]
       var zenLoops = [
         ['Fix', 'A failed check sends the rough video back. Each finding is fixed, or a human is told why it stays.'],
         ['Edit', 'A human watches the final cut and writes one list. One re-render answers it.'],
-        ['Learning', 'Every human note is traced to the rule that should have caught it. A note given twice becomes a new rule.'],
-        ['Audience', 'Viewer numbers steer the next outline, 2 to 3 days behind. Each change is judged by one number, then kept or dropped.']
+        ['Learning', 'Every human note is traced to the rule that should have caught it. Given twice, it becomes a new rule. Rules broken often can become code.'],
+        ['Audience', 'Viewer numbers steer the next outline and the weekly review. Each change is tracked against one number, and a human decides what stays.'],
+        ['Grader', 'The grader gets graded too. Its scores are compared with how many viewers really stayed. The old one pointed the wrong way, so it was replaced.']
       ];
       // [agent, what it does, when it runs, loops it works in]
       var zenAgents = [
-        ['Builder', 'Writes, draws and renders each episode, then applies the fixes and the notes.', 'Every episode', '1 2 3'],
-        ['Episode grader', 'Scores the first 2 seconds out of 6, then lists slow spots and safety problems.', 'Every rough video', '1'],
+        ['Builder', 'Writes, draws and renders each episode, applies fixes and notes, and proposes changes at the weekly review.', 'Every episode', '1 2 3 4'],
+        ['Episode grader', 'Scores the first 2 seconds out of 6, then lists slow spots and safety problems.', 'Every rough video', '1 5'],
         ['Shot checker', 'Looks for broken physics and anything that doesn\u2019t match the day before.', 'Every rough video', '1'],
         ['Video watcher', 'Goes through the whole video, 6 pictures a second. A new one looks again after each round of fixes.', 'Every rough video', '1'],
         ['Art director', 'Compares new scenes and props with the show\u2019s best art. Says pass or redo.', 'When something new is drawn', '1'],
-        ['Morning reader', 'Pulls the YouTube numbers and updates the scorecard for each change.', 'Every morning, 8:45 AM', '4']
+        ['Morning reader', 'Pulls the YouTube numbers and updates the scorecard, for each change and for the grader.', 'Every morning, 8:45 AM', '4 5']
       ];
       function zenHtml() {
         // step: [title, note, loops it lights up with, human step?]
-        var N = { num: ['Viewer numbers', 'read every morning', 4], out: ['Week outline', 'a human OKs', 4, 1], scr: ['Script and shots', '3 openings tried', 3], rough: ['Rough video', 'built by AI', 1], chk: ['Checks', 'separate AI agents', 1], pick: ['Review', 'a human picks, OKs', 3, 1], fin: ['Final render', 'up to 3 fixes', 2], watch: ['Final watch', 'a human OKs', '2 3', 1], up: ['Upload', 'then it posts', 4], rule: ['Rulebook', 'notes to rules', 3] };
-        function on(l) { return (l === 1 ? ' on' : '') + '" data-l="' + l + '">'; }
+        var N = { num: ['Viewer numbers', 'read every morning', '4 5'], out: ['Week outline', 'a human OKs', 4, 1], scr: ['Script and shots', '3 openings tried', 3], rough: ['Rough video', 'built by AI', 1], chk: ['Checks', 'separate AI agents', '1 5'], pick: ['Review', 'a human picks, OKs', 3, 1], fin: ['Final render', 'up to 3 fixes', 2], watch: ['Final watch', 'a human OKs', '2 3', 1], up: ['Upload', 'then it posts', 4], rule: ['Rulebook', 'notes to rules', '3 4'], rev: ['Weekly review', 'a human decides', '4 5', 1] };
+        function on(l) { return (String(l).indexOf('1') >= 0 ? ' on' : '') + '" data-l="' + l + '">'; }
         function svg(id, w, h, flows, loops, nodes) {
           function mk(k) { return '<marker id="' + id + k + '" class="' + k + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>'; }
-          return '<svg class="zg ' + id + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Workflow: viewer numbers, week outline, script and shots, rough video, checks, review, final render, final watch, upload. Loops send work back from checks to rough video, from final watch to final render, from review and final watch through the rulebook to the script, and from upload to viewer numbers."><defs>' + mk('n') + mk('h') + '</defs>' +
+          return '<svg class="zg ' + id + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Workflow: viewer numbers, week outline, script and shots, rough video, checks, review, final render, final watch, upload. Loops send work back from checks to rough video, from final watch to final render, from review and final watch through the rulebook to the script, from upload to viewer numbers and on through the weekly review to the rulebook, and from the weekly review to the checks."><defs>' + mk('n') + mk('h') + '</defs>' +
             flows.map(function (d) { return '<path d="' + d + '" marker-end="url(#' + id + 'n)"/>'; }).join('') +
-            loops.map(function (l, i) { return '<g class="lp' + on(i + 1) + '<path d="' + l[0] + '"/><circle cx="' + l[1] + '" cy="' + l[2] + '" r="12"/><text x="' + l[1] + '" y="' + (l[2] + 5) + '">' + (i + 1) + '</text></g>'; }).join('') +
+            loops.map(function (l) { return '<g class="lp' + on(l[0]) + '<path d="' + l[1] + '"/>' + (l[2] ? '<circle cx="' + l[2] + '" cy="' + l[3] + '" r="12"/><text x="' + l[2] + '" y="' + (l[3] + 5) + '">' + l[0] + '</text>' : '') + '</g>'; }).join('') +
             nodes.map(function (n) { var t = N[n[0]], x = n[1], y = n[2]; return '<g class="nd' + (t[3] ? ' hu' : '') + on(t[2]) + '<rect x="' + (x - n[3] / 2) + '" y="' + (y - n[4] / 2) + '" width="' + n[3] + '" height="' + n[4] + '" rx="11"/><text class="t" x="' + x + '" y="' + (y - 3) + '">' + t[0] + '</text><text x="' + x + '" y="' + (y + 14) + '">' + t[1] + '</text></g>'; }).join('') + '</svg>';
         }
         var wide = svg('wide', 756, 394,
           ['M160 38H201', 'M356 38H397', 'M552 38H593', 'M646 66V287', 'M596 318H555', 'M400 318H359', 'M204 318H163', 'M84 290V209'],
-          [['M698 290V69', 698, 178], ['M84 346V378H280V349', 182, 378], ['M148 290V248H440V206M476 290V206M476 150V69', 476, 110], ['M84 150V69', 84, 110]],
-          [['num', 84, 38], ['out', 280, 38], ['scr', 476, 38], ['rough', 672, 38], ['up', 84, 178], ['rule', 476, 178], ['watch', 84, 318], ['fin', 280, 318], ['pick', 476, 318], ['chk', 672, 318]].map(function (n) { return n.concat(152, 56); }));
+          // [loops, path, number's x, y]
+          [[1, 'M698 290V69', 698, 178], [2, 'M84 346V378H280V349', 182, 378], [3, 'M148 290V248H440V206M476 290V206M476 150V69', 476, 98], [4, 'M84 150V69', 84, 110], ['4 5', 'M130 66V108H256V147'], [4, 'M356 178H397'], [5, 'M304 150V128H614V287', 614, 208]],
+          [['num', 84, 38], ['out', 280, 38], ['scr', 476, 38], ['rough', 672, 38], ['up', 84, 178], ['rev', 280, 178], ['rule', 476, 178], ['watch', 84, 318], ['fin', 280, 318], ['pick', 476, 318], ['chk', 672, 318]].map(function (n) { return n.concat(152, 56); }));
         var col = ['num', 'out', 'scr', 'rough', 'chk', 'pick', 'fin', 'watch', 'up'];
-        var tall = svg('tall', 328, 584,
-          col.slice(1).map(function (k, i) { return 'M186 ' + (52 + i * 66) + 'V' + (67 + i * 66); }),
-          [['M259 292H279V226H262', 279, 259], ['M259 490H279V424H262', 279, 457], ['M113 490H30V283M113 358H54V283M54 235V160H110', 54, 184], ['M259 556H311V28H262', 311, 127]],
-          col.map(function (k, i) { return [k, 186, 28 + i * 66, 146, 48]; }).concat([['rule', 54, 259, 100, 48]]));
-        return '<div class="zl"><h2>The self\u2011improvement loop</h2><p class="zi">Zen the Pet Rock is a month of daily animated Shorts, built by AI with a human in charge. Four loops catch mistakes and improve the next episode.</p>' +
+        var tall = svg('tall', 348, 584,
+          col.slice(1).map(function (k, i) { return 'M214 ' + (52 + i * 66) + 'V' + (67 + i * 66); }),
+          [[1, 'M287 292H303V226H290', 303, 259], [2, 'M287 490H303V424H290', 303, 457], [3, 'M141 490H30V283M141 358H58V283M58 235V160H138', 58, 197], [4, 'M287 556H333V28H290', 333, 127], ['4 5', 'M141 28H58V67'], [4, 'M26 118V232'], [5, 'M114 94H127V292H138', 127, 193]],
+          col.map(function (k, i) { return [k, 214, 28 + i * 66, 146, 48]; }).concat([['rev', 58, 94, 112, 48], ['rule', 58, 259, 112, 48]]));
+        return '<div class="zl"><h2>The self\u2011improvement loop</h2><p class="zi">Zen the Pet Rock is a month of daily animated Shorts, built by AI with a human in charge. Five loops catch mistakes and improve the next episode.</p>' +
           '<div class="zt" role="group" aria-label="Pick a loop to light it up">' + zenLoops.map(function (l, i) { return '<button type="button" data-zl="' + (i + 1) + '" aria-pressed="' + !i + '"><i>' + (i + 1) + '</i>' + l[0] + '</button>'; }).join('') + '</div><p class="zd" aria-live="polite">' + zenLoops[0][1] + '</p>' + wide + tall +
-          '<p class="zk"><span class="hu">Human</span><span>AI</span><span class="bk">Selected loop</span></p><h3 class="zh">Agents in the loop</h3><ul class="za">' + zenAgents.map(function (a) { return '<li data-l="' + a[3] + '"' + (a[3].indexOf('1') >= 0 ? ' class="on"' : '') + '><b>' + a[0] + '</b><span class="zn">' + a[3].split(' ').map(function (n) { return '<i aria-label="Loop ' + n + '">' + n + '</i>'; }).join('') + '</span><p>' + a[1] + '</p><small>' + a[2] + '</small></li>'; }).join('') + '</ul><p class="zf">Workflow as of Dec 27, 2026. See the result: <a href="https://zenthepetrock.com">zenthepetrock.com</a></p></div>';
+          '<p class="zk"><span class="hu">Human</span><span>AI</span><span class="bk">Selected loop</span></p><h3 class="zh">Agents in the loop</h3><ul class="za">' + zenAgents.map(function (a) { return '<li data-l="' + a[3] + '"' + (a[3].indexOf('1') >= 0 ? ' class="on"' : '') + '><b>' + a[0] + '</b><span class="zn">' + a[3].split(' ').map(function (n) { return '<i aria-label="Loop ' + n + '">' + n + '</i>'; }).join('') + '</span><p>' + a[1] + '</p><small>' + a[2] + '</small></li>'; }).join('') + '</ul><p class="zf">Workflow as of Dec 29, 2026. See the result: <a href="https://zenthepetrock.com">zenthepetrock.com</a></p></div>';
       }
       var S = {
         'zen': zenHtml(),
