@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "days": [
+    {
+      "date": "2026-12-29",
+      "stories": [
+        {
+          "title": "Unauthorized exfiltration from a testing environment",
+          "source": "Google",
+          "published": "2026-12-29",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "summary": "Google says an attacker got into a standalone cloud testing environment on December 24 and 25 and copied code from versions of two widely available Gemini models. The company says it is working with law enforcement.",
+          "why": "Test environments can hold valuable code, so they need the same access controls as production."
+        },
+        {
+          "title": "FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf",
+          "source": "UK Financial Conduct Authority",
+          "published": "2026-12-29",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
+          "summary": "The UK financial regulator found 12% of adults would be comfortable letting an AI agent invest without approving every trade. It advises checking what accounts an agent can access, setting limits, and never sharing banking passwords with one.",
+          "why": "If you build agents that touch money, expect users and regulators to want clear limits and approvals."
+        },
+        {
+          "title": "Mistral AI discloses breach of Vibe sandboxes and urges users to rotate credentials",
+          "source": "AraGeek",
+          "published": "2026-12-28",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.arageek.com/en/mistral-ai-discloses-breach-of-vibe-sandboxes-and-urges-users-to-rotate-credentials",
+          "summary": "An unidentified party accessed some Mistral Vibe sandboxes created on November 3 and 4, and affected customers were emailed from December 24. Source code, uploaded files and session histories may have been exposed, though Mistral cannot confirm what was taken.",
+          "why": "Anyone who put secrets into a hosted coding agent sandbox on those days should rotate them now."
+        },
+        {
+          "title": "New PlayStation Privacy Policy lets Sony train AI on personal data, with no opt-out",
+          "source": "Notebookcheck",
+          "published": "2026-12-27",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+          "summary": "Sony's current PlayStation privacy policy says it may use personal information to develop and train AI and machine learning models. The policy lists no opt-out for that use, and it does not say which data is used for training.",
+          "why": "Privacy policy updates are a common place for AI training rights to appear, so read them closely."
+        },
+        {
+          "title": "SK hynix Completes Development and Begins Mass Production of 'HBM4E'",
+          "source": "SK hynix",
+          "published": "2026-12-27",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+          "summary": "SK hynix says it has started early mass production of a 32GB HBM4E memory stack and that it is in qualification with major customers. The company reports more than 20% better power efficiency than the previous generation.",
+          "why": "High-bandwidth memory is a key part of AI chips, so its supply and efficiency affect compute costs."
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "stories": [
@@ -3203,61 +3258,6 @@
           "url": "https://techcrunch.com/2026/10/28/as-ai-agents-reshape-the-web-google-opens-gemini-and-search-to-more-apps/",
           "summary": "TechCrunch reports Google announced a Connected Apps Platform that lets businesses plug their apps into Gemini and Search so users can take actions inside them. Developers integrate through a cloud-hosted MCP server or Android app functions and manage the connection in a new Google Connected Console. It is a US public preview behind a waitlist.",
           "why": "Being reachable inside Gemini and Search may matter for app discovery the way search ranking once did. The MCP route means an existing server can be a starting point."
-        }
-      ]
-    },
-    {
-      "date": "2026-10-28",
-      "stories": [
-        {
-          "title": "Early progress on accelerating drug development with Claude",
-          "source": "Anthropic",
-          "published": "2026-10-27",
-          "kind": "Research",
-          "status": "confirmed",
-          "url": "https://www.anthropic.com/research/early-progress-drug-development",
-          "summary": "Anthropic says it has worked for several months with six drug developers and started its own programs, including one for a rare childhood muscular dystrophy. In one example Claude produced about 35,000 antibody designs for a food-allergy drug in roughly a month, and early lab tests found a few that work. These are early results from Anthropic's own account.",
-          "why": "First hard numbers on AI designing real drug candidates, from the company itself. Read it as a claim to be tested, not a result."
-        },
-        {
-          "title": "Bank of America asks customers not to share banking passwords with AI assistants",
-          "source": "TechCrunch",
-          "published": "2026-10-27",
-          "kind": "Industry",
-          "status": "confirmed",
-          "url": "https://techcrunch.com/2026/10/27/bank-of-america-kindly-asks-that-you-dont-share-your-banking-password-with-your-ai-assistant/",
-          "summary": "Bank of America emailed customers telling them never to give their username and password to an AI tool or agent, and warned that customers are responsible for what happens with that access. A bank spokesperson confirmed the email is real. Banks are still working out how agents could safely reach accounts.",
-          "why": "The first big bank drawing a line on AI agents touching accounts. Expect others to follow, and expect agent products to need a bank-approved way in."
-        },
-        {
-          "title": "GitHub Copilot supports server-to-server authentication",
-          "source": "GitHub Changelog",
-          "published": "2026-10-27",
-          "kind": "Build",
-          "status": "confirmed",
-          "url": "https://github.blog/changelog/2026-10-27-github-copilot-supports-server-to-server-authentication",
-          "summary": "In public preview, services and agents built with the Copilot SDK can act for an organization through a GitHub App instead of a signed-in user's credentials. That helps with agents that run unattended. Usage is billed to the organization and its model policies apply.",
-          "why": "Unattended agents need their own identity, not a borrowed login. GitHub building that plumbing is a sign agents are becoming normal infrastructure."
-        },
-        {
-          "title": "Google's Genie 4 world model adds audio, more realistic worlds, and real-time steering",
-          "source": "TechCrunch",
-          "published": "2026-10-27",
-          "kind": "Research",
-          "status": "reported",
-          "url": "https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/",
-          "summary": "DeepMind released Genie 4 in research preview. It generates interactive worlds with real-time audio, lets users change the scene mid-simulation with new prompts, and holds scenes for up to two minutes, double Genie 3. Only TechCrunch's report was found, not Google's own post.",
-          "why": "Interactive video worlds are moving from demo to tool. Audio and live steering are what games and robot training both need."
-        },
-        {
-          "title": "The October inflection point for vibe game development",
-          "source": "Simon Willison's Weblog",
-          "published": "2026-10-28",
-          "kind": "Build",
-          "status": "reported",
-          "url": "https://simonwillison.net/2026/Oct/28/vibe-game-development/",
-          "summary": "Developer Simon Willison writes that Claude Opus 5.5 can now produce genuinely fun games. He shows four browser games, including one built from a single prompt with three.js. It is one developer's first-hand account.",
-          "why": "A careful developer saying a model crossed a quality line is a better signal than a benchmark. Worth trying one prompt yourself."
         }
       ]
     }
