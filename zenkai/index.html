@@ -17,8 +17,7 @@
 :root{
   /* Layout: one black-lacquer handheld with gold trim on a near-black page. Portrait = tall deck, landscape = deck left, controls right. */
   --void:#050505;
-  --lacquer:#0e0e10; --lacquer-hi:#1d1d21;
-  --gold:#d9b25a; --gold-hi:#f7e7b0; --gold-lo:#8a6a1f;
+  --gold:#d9b25a; --gold-hi:#f7e7b0;
   --g:linear-gradient(135deg,#f7e7b0 0%,#dcb65c 28%,#a67c24 60%,#e8cd84 100%);
   --ivory:#efe7d2; --dim:#948a70;
   --seal:#cf3a22;
@@ -191,7 +190,6 @@ body{
 /* shared black-lacquer key with a gold hairline */
 .key{border:0;cursor:pointer;touch-action:none;background:linear-gradient(180deg,#26262a,#111113);color:var(--ivory);
   box-shadow:var(--hair),inset 0 1px 0 rgba(255,255,255,.1),0 3px 0 #000}
-.key.lit{color:#0a0906;background:var(--g);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 #000,0 0 16px rgba(217,178,90,.55)}
 
 /* ---------- effects: three you hold, one you switch ---------- */
 .fx{grid-area:fx;display:grid;grid-template-columns:auto repeat(4,1fr);gap:6px;align-items:center;color:var(--gold);font:700 12px/1 var(--f-label);letter-spacing:.14em}
