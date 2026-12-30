@@ -59,6 +59,7 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
 #bpmVal{min-width:80px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;font-size:14px}
 #bpmVal b{font-size:24px;color:var(--ivory);letter-spacing:.02em}
 .main{flex:1;padding:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+#len{flex:0 1 auto;min-width:0;padding:13px 8px;text-align:center}
 #go{background:var(--g);color:#1a1305;box-shadow:0 0 18px rgba(217,178,90,.25)}
 </style>
 <div class="row r-bpm">
@@ -67,6 +68,9 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
 </div>
 <div class="row r-btn">
   <button class="main" id="listen">Listen</button>
+  <select id="len" aria-label="Practice length">
+    <option value="0">Level run</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option>
+  </select>
   <button class="main" id="go">Start</button>
 </div>
 
@@ -112,9 +116,6 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
   </select></label>
   <label><input type="checkbox" id="strumOn"> Sound on tap</label>
   <label><input type="checkbox" id="autoOn" checked> Auto-advance</label>
-  <label><select id="len" aria-label="Practice length">
-    <option value="0">Level run</option><option value="5">5 min session</option><option value="10">10 min session</option><option value="15">15 min session</option>
-  </select></label>
   <span class="row"><button id="calVal" title="Clear calibration">offset auto</button><button id="cal">Calibrate</button></span>
 </div>
 <div class="brand"><a href="/" target="_top">KaizenLabAI</a> &middot; a little better every day</div>
@@ -130,7 +131,7 @@ const LEVELS = [
   {name:'5 · Dotted quarters', bpm:76, bars:['q. e h','q. e q q','q. e q. e','q q q. e','q. e e e q']},
   {name:'6 · Eighth syncopation', bpm:72, bars:['e q e q q','e q e e q e','q e e~ e e q','e e e e~ e e q','q. e~ e e q','e q e~ e q e']},
   {name:'7 · Sixteenth notes', bpm:66, bars:['s s s s q s s s s q','q s s s s q s s s s','s s s s s s s s q q','s s s s e e s s s s e e','s s s s s s s s s s s s s s s s']},
-  {name:'8 · Sixteenth and eighth mixes', bpm:66, bars:['e s s e s s q q','s s e s s e q q','e s s s s e e s s q','s s e e s s s s e q','e. s e. s q q']},
+  {name:'8 · Sixteenth mixes, dotted eighths', bpm:66, bars:['e s s e s s q q','s s e s s e q q','e s s s s e e s s q','s s e e s s s s e q','e. s e. s q q']},
   {name:'9 · Sixteenth rests, off-beats', bpm:62, bars:['sr s s s q sr s s s q','s s sr s s s sr s q q','sr s e sr s e q q','sr s sr s q sr s sr s q','er s s sr s e q q']},
   {name:'10 · Sixteenth syncopation', bpm:60, bars:['s e s s e s q q','s e s~ s e s q q','e. s~ s s e q q','s s e~ s s e e. s q','e s s~ s s e s e s q','e. s~ e e er e q']}
 ];
