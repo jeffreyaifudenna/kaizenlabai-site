@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>In the Pocket</title>
-<meta name="description" content="In the Pocket: tap out written rhythms against a metronome and see how early or late each tap was. A KaizenLabAI experiment for guitarists.">
+<title>Tapzen</title>
+<meta name="description" content="Tapzen: tap out written rhythms against a metronome and see how early or late each tap was. A KaizenLabAI experiment for guitarists.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -33,7 +33,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .logo b{font:800 20px/1 var(--f-logo);letter-spacing:.14em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;text-align:right}
 </style>
-<header><div class="logo"><img class="mark" src="/logo.webp" alt="KaizenLabAI" draggable="false"><b>IN THE POCKET</b></div><small>Rhythm tapping<br>for guitar</small></header>
+<header><div class="logo"><img class="mark" src="/logo.webp" alt="KaizenLabAI" draggable="false"><b>TAPZEN</b></div><small>Rhythm tapping<br>for guitar</small></header>
 
 <style>
 #level{flex:1;min-width:0;padding:10px}
@@ -104,7 +104,7 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
 </div>
 <div class="brand"><a href="/" target="_top">KaizenLabAI</a> &middot; a little better every day</div>
 
-<script src="/pocket/vexflow.js"></script>
+<script src="/tapzen/vexflow.js"></script>
 <script>
 // ---------- Levels: tokens are w h q e s (+ "." dotted, "r" rest, "~" tied to next). Each bar sums to 16 sixteenths.
 const LEVELS = [
@@ -352,7 +352,7 @@ $('pad').addEventListener('pointerdown', tap);
 addEventListener('keydown', e => { if (e.repeat || /INPUT|SELECT|BUTTON/.test(e.target.tagName) && e.code !== 'Space') return; if (e.code === 'Space' || e.key.length === 1){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); tap(e); } });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!ses) render(); }, 150); });
 syncUI();
-if (window.parent !== window) addEventListener('keydown', function (e) { if (e.key === 'Escape') parent.postMessage('pocket:esc', location.origin); }, true);
+if (window.parent !== window) addEventListener('keydown', function (e) { if (e.key === 'Escape') parent.postMessage('tapzen:esc', location.origin); }, true);
 </script>
 </body>
 </html>

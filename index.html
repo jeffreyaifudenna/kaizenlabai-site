@@ -455,9 +455,9 @@
   /* Zenkai: the pocket sampler (/zenkai/), shown in a window. It scales itself to fit, portrait or landscape. */
   #labWin .kw-body { overflow:hidden; background:#050505; }
   #labFrame { display:block; width:100%; height:100%; border:0; background:#050505; }
-  /* Pocket: the rhythm tapper (/pocket/), shown in a window the same way. */
-  #pocketWin .kw-body { overflow:hidden; background:#050505; }
-  #pocketFrame { display:block; width:100%; height:100%; border:0; background:#050505; }
+  /* Tapzen: the rhythm tapper (/tapzen/), shown in a window the same way. */
+  #tapzenWin .kw-body { overflow:hidden; background:#050505; }
+  #tapzenFrame { display:block; width:100%; height:100%; border:0; background:#050505; }
   #radar .kw-body { display:flex; flex-direction:column; align-items:center; gap:10px; padding:12px 16px 16px; }
   #radar canvas { display:block; width:min(100%, 52vh); height:auto; aspect-ratio:1 / 1; }
   #radar.max canvas { width:min(100%, calc(100dvh - 200px)); }
@@ -564,7 +564,7 @@
       <button type="button" class="k" data-a="kaizen"><i>&#25913;</i>Kaizen</button>
       <button type="button" class="k" data-a="dev"><i class="mono">&gt;_</i>Terminal</button>
       <button type="button" class="k" data-a="lab"><i>&#20840;</i>Zenkai</button>
-      <button type="button" class="k" data-a="pocket"><i>&#25293;</i>Pocket</button>
+      <button type="button" class="k" data-a="tapzen"><i>&#25293;</i>Tapzen</button>
       <button type="button" class="k" data-a="train"><i>&#23398;</i>Train</button>
       <button type="button" class="k" data-a="stats"><i>&#35336;</i>Stats</button>
     </div>
@@ -617,7 +617,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
   </div></section>
   <section id="radar" class="kwin" role="dialog" aria-label="Bot radar"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">BOT RADAR</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="radarX" aria-label="Close bot radar">&times;</button></div><div class="kw-body"><canvas id="radarC" role="img" aria-label="Radar of bots that visited in the last 7 days"></canvas><p class="rnote" id="radarNote"></p></div></section>
   <section id="labWin" class="kwin" role="dialog" aria-label="Zenkai pocket sampler"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">ZENKAI</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="labX" aria-label="Close Zenkai">&times;</button></div><div class="kw-body" id="lab"><iframe id="labFrame" title="Zenkai pocket sampler" allow="microphone; autoplay" src="about:blank"></iframe></div></section>
-  <section id="pocketWin" class="kwin" role="dialog" aria-label="Pocket rhythm tapper"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">POCKET</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="pocketX" aria-label="Close Pocket">&times;</button></div><div class="kw-body" id="pocket"><iframe id="pocketFrame" title="Pocket rhythm tapper" allow="autoplay" src="about:blank"></iframe></div></section>
+  <section id="tapzenWin" class="kwin" role="dialog" aria-label="Tapzen rhythm tapper"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TAPZEN</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="tapzenX" aria-label="Close Tapzen">&times;</button></div><div class="kw-body" id="tapzen"><iframe id="tapzenFrame" title="Tapzen rhythm tapper" allow="autoplay" src="about:blank"></iframe></div></section>
   <section id="trainWin" class="kwin" role="dialog" aria-label="Train: a dot learns a maze"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">TRAIN</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="trainX" aria-label="Close Train">&times;</button></div><div class="kw-body"><canvas id="trainC" role="img" aria-label="A maze. A dot learns the way from the top left to the gold ring at the bottom right. Pick Wall, Mud or Hole, then tap squares to build the maze."></canvas><canvas id="trainG" role="img" aria-label="Steps per run, falling as the dot learns"></canvas><p class="tnote" id="trainNote" role="status" aria-live="off"></p><div class="tr-row" role="group" aria-label="Obstacle to place"><button type="button" class="tr-b" data-tool="1" aria-pressed="true"><i class="tw" aria-hidden="true"></i>Wall</button><button type="button" class="tr-b" data-tool="2" aria-pressed="false"><i class="tm" aria-hidden="true"></i>Mud</button><button type="button" class="tr-b" data-tool="3" aria-pressed="false"><i class="th" aria-hidden="true"></i>Hole</button></div><div class="tr-row"><button type="button" class="tr-b go" id="trGo">Start</button><button type="button" class="tr-b" id="trNew">New maze</button><button type="button" class="tr-b" id="trClear">Clear</button></div></div></section>
   <section id="statsWin" class="kwin" role="dialog" aria-label="Lab stats"><div class="kw-bar"><button type="button" class="kw-back" data-kw="back" aria-label="Back to the remote" title="Back to the remote"><img src="logo.webp" alt="" draggable="false"></button><span class="kw-t">STATS</span><button type="button" class="kw-b" data-kw="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13h12"/></svg></button><button type="button" class="kw-b" data-kw="max" aria-label="Expand" title="Expand"><svg viewBox="0 0 18 18" aria-hidden="true"><rect class="r1" x="3" y="3" width="12" height="12" rx="1"/><path class="r2" d="M6 3h9v9M3 6h9v9H3z"/></svg></button><button type="button" class="kw-b" data-kw="close" id="statsX" aria-label="Close stats">&times;</button></div><div class="kw-body"><div class="screen" role="group" aria-label="Lab stats"><div id="grpBots" hidden><div class="r"><span>BOTS 7D</span><b id="stBots"></b></div><div class="bars" id="stDays" role="img"></div><div class="r"><span>ALL TIME</span><b id="stAll"></b></div><div class="r" id="rowTop"><span>TOP BOT</span><b id="stTop"></b></div><div class="r"><span>AI BOTS 7D</span><b id="stAi"></b></div><hr></div><div class="r"><span>THIS LOAD</span><b id="stLoad">&ndash;</b></div><div class="r"><span>PAGE WEIGHT</span><b id="stKb">&ndash;</b></div><div class="r"><span>PING</span><b id="stPing">&ndash;</b></div><hr><div class="r"><span>UPTIME</span><b id="stUp"></b></div><div class="since">live since Nov 22, 2026 (UTC)</div><div class="r"><span>LAB TIME</span><b id="stClock">--:--:--</b></div><div class="r"><span>TODAY</span><b id="stPct">0%</b></div><div class="meter"><i id="stBar"></i></div></div></div></section>
   <div class="toast" id="toast" role="status"></div>
@@ -1036,7 +1036,7 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         else if (a === 'radar') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZ.radar(true); }
         else if (a === 'dev') { if (!body.classList.contains('xray')) closeRemote(); startDev(); }
         else if (a === 'lab') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZLab.open(); }
-        else if (a === 'pocket') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZPocket.open(); }
+        else if (a === 'tapzen') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZTapzen.open(); }
         else if (a === 'stats') { if (!body.classList.contains('xray')) closeRemote(); openStats(); }
         else if (a === 'train') { if (!body.classList.contains('xray')) closeRemote(); setMode(null); KZTrain.open(); }
       }
@@ -1709,10 +1709,10 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
     })();
   </script>
   <script>
-    // Pocket (remote key): the rhythm tapper at /pocket/, loaded into a window only when opened,
+    // Tapzen (remote key): the rhythm tapper at /tapzen/, loaded into a window only when opened,
     // and unloaded on close so its metronome stops. Esc inside it closes the window too.
-    window.KZPocket = (function () {
-      var win = document.getElementById('pocketWin'), fr = document.getElementById('pocketFrame');
+    window.KZTapzen = (function () {
+      var win = document.getElementById('tapzenWin'), fr = document.getElementById('tapzenFrame');
       KW.make(win, {
         place: function (rm) {
           var w = rm.phone ? innerWidth - 16 : Math.min(620, rm.w), h = Math.round(rm.phone ? innerHeight - 16 : Math.min(760, innerHeight - 16));
@@ -1720,10 +1720,10 @@ Commands<div class="tout" id="devHelp"></div></div><div class="term"><div class=
         },
         onClose: function () { close(); var l = document.getElementById('logoBtn'); if (l) l.focus({ preventScroll: true }); }
       });
-      function open() { if (fr.getAttribute('src') !== '/pocket/') fr.src = '/pocket/'; KW.open(win); setTimeout(function () { fr.focus(); }, 80); }
+      function open() { if (fr.getAttribute('src') !== '/tapzen/') fr.src = '/tapzen/'; KW.open(win); setTimeout(function () { fr.focus(); }, 80); }
       function close() { if (win.classList.contains('show')) KW.close(win); setTimeout(function () { if (!win.classList.contains('show')) fr.src = 'about:blank'; }, 260); }
       function isOpen() { return win.classList.contains('show'); }
-      addEventListener('message', function (e) { if (e.origin === location.origin && e.data === 'pocket:esc' && isOpen()) win.querySelector('[data-kw="close"]').click(); });
+      addEventListener('message', function (e) { if (e.origin === location.origin && e.data === 'tapzen:esc' && isOpen()) win.querySelector('[data-kw="close"]').click(); });
       return { open: open, close: close, isOpen: isOpen };
     })();
   </script>

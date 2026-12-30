@@ -22,7 +22,7 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 - Zen: a calm view of the page
 - X-ray: shows the HTML and CSS behind each part of the page, in plain English
 - Bot radar: the visits from the Bots page, drawn as a radar
-- Pocket: a rhythm tapper for guitarists. Read a bar of standard notation, tap it against a metronome, and see how many milliseconds early or late each tap was; ten levels from quarter notes to sixteenth-note syncopation, adjustable tempo
+- Tapzen: a rhythm tapper for guitarists. Read a bar of standard notation, tap it against a metronome, and see how many milliseconds early or late each tap was; ten levels from quarter notes to sixteenth-note syncopation, adjustable tempo
 - Train: build a maze from walls, mud and holes, press Start, and watch a dot learn its way through by trial and error (reinforcement learning, run live in your browser), getting faster as it learns
 - Stats: live site numbers: bots in the last 7 days (with daily bars), all-time bots, top bot, AI bots, this page's load time, page weight and ping (measured in your browser), days online, lab time and how much of today has passed
 - Terminal: the site as plain text, with commands (help, about, ping, uptime, bots)
