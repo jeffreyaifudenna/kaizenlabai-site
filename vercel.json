@@ -1,7 +1,7 @@
 {
   "routes": [
     {
-      "src": "/(?!zenkai(?:/|$))(.*)",
+      "src": "/(?!(?:zenkai|pocket)(?:/|$))(.*)",
       "headers": {
         "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
         "X-Frame-Options": "DENY",
@@ -12,7 +12,7 @@
       "continue": true
     },
     {
-      "src": "/zenkai(/.*)?",
+      "src": "/(?:zenkai|pocket)(/.*)?",
       "headers": {
         "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
         "X-Frame-Options": "SAMEORIGIN",
