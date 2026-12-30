@@ -110,7 +110,7 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
   <label><select id="sound" aria-label="Rhythm sound">
     <option value="muted">Muted strum</option><option value="open">Open chord</option><option value="pick">Single note</option><option value="clap">Clap</option><option value="block">Woodblock</option>
   </select></label>
-  <label><input type="checkbox" id="strumOn" checked> Sound on tap</label>
+  <label><input type="checkbox" id="strumOn"> Sound on tap</label>
   <span class="row"><button id="calVal" title="Clear calibration">offset auto</button><button id="cal">Calibrate</button></span>
 </div>
 <div class="brand"><a href="/" target="_top">KaizenLabAI</a> &middot; a little better every day</div>
@@ -145,9 +145,10 @@ function parseBar(str){
 // ---------- State and saved settings
 const $ = id => document.getElementById(id);
 const KEY = 'pocket.v1';
-let S = {level:0, ex:0, bpm:{}, strum:true, cal:null, sound:'muted'};
+let S = {level:0, ex:0, bpm:{}, strum:false, strumSet:false, cal:null, sound:'muted'};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+if (!S.strumSet) S.strum = false; // off unless this player switched it on themselves
 if (!LEVELS[S.level]) S.level = 0;
 if (!LEVELS[S.level].bars[S.ex]) S.ex = 0;
 
@@ -368,7 +369,7 @@ $('listen').onclick = () => start('listen');
 $('cal').onclick = () => start('cal');
 $('calVal').onclick = () => { if (ses || S.cal == null) return; S.cal = null; save(); showCal(); $('result').innerHTML = 'Calibration cleared. Timing is back to automatic.'; };
 $('sound').onchange = e => { S.sound = e.target.value; save(); audio(); strum(0, 0.7); e.target.blur(); };
-$('strumOn').onchange = e => { S.strum = e.target.checked; save(); };
+$('strumOn').onchange = e => { S.strum = e.target.checked; S.strumSet = true; save(); };
 $('pad').addEventListener('pointerdown', tap);
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.repeat) return; const tg = e.target.tagName; if (/INPUT|SELECT|BUTTON/.test(tg) && !(ses && e.code === 'Space' && tg === 'BUTTON')) return; if (e.code === 'Space' || e.key.length === 1){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); tap(e); } });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!ses && ($('sheet').clientWidth || 340) !== lastW) render(); }, 150); });
