@@ -112,6 +112,9 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
   </select></label>
   <label><input type="checkbox" id="strumOn"> Sound on tap</label>
   <label><input type="checkbox" id="autoOn" checked> Auto-advance</label>
+  <label><select id="len" aria-label="Practice length">
+    <option value="0">Level run</option><option value="5">5 min session</option><option value="10">10 min session</option><option value="15">15 min session</option>
+  </select></label>
   <span class="row"><button id="calVal" title="Clear calibration">offset auto</button><button id="cal">Calibrate</button></span>
 </div>
 <div class="brand"><a href="/" target="_top">KaizenLabAI</a> &middot; a little better every day</div>
@@ -146,7 +149,7 @@ function parseBar(str){
 // ---------- State and saved settings
 const $ = id => document.getElementById(id);
 const KEY = 'pocket.v1';
-let S = {level:0, ex:0, bpm:{}, strum:false, strumSet:false, auto:true, cal:null, sound:'muted'};
+let S = {level:0, ex:0, bpm:{}, strum:false, strumSet:false, auto:true, len:0, cal:null, sound:'muted'};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 if (!S.strumSet) S.strum = false; // off unless this player switched it on themselves
@@ -159,7 +162,7 @@ const curBpm = () => S.bpm[S.level] || LEVELS[S.level].bpm;
 // ---------- Notation
 function render(){
   const host = $('sheet'); host.innerHTML = '';
-  items = parseBar(LEVELS[S.level].bars[S.ex]);
+  items = parseBar(showBar || LEVELS[S.level].bars[S.ex]);
   onsets = items.filter(i => i.onset);
   if (!window.Vex){ host.innerHTML = '<div id="loadErr">The notation library did not load. Check your connection and reload.</div>'; return; }
   const VF = Vex.Flow;
@@ -254,42 +257,91 @@ const calSec = () => S.cal != null ? S.cal / 1000 : Math.min(0.2, (ac && (ac.out
 
 // ---------- Session engine
 const LOOPS = 4, AUTO_LOOPS = 2;
-let ses = null, timer = null;
+let ses = null, timer = null, showBar = null, wake = null;
+// A segment is one rhythm: a one-bar count (the bar is on screen to read), then the bar looped.
+function addSeg(level, ex, bpm, loops, tag){
+  const beat = 60 / bpm, six = beat / 4, bar = beat * 4, str = LEVELS[level].bars[ex];
+  const t = ses.segs.length ? ses.segs[ses.segs.length - 1].end : ses.t0;
+  const us = parseBar(str).filter(it => it.onset).map(it => it.u);
+  const gaps = us.map((u, i) => (i + 1 < us.length ? us[i+1] : us[0] + 16) - u);
+  const sg = {level, ex, str, bpm, beat, six, bar, loops, us, tag, tStart:t + bar, end:t + bar + loops * bar, win:Math.min(0.16, 0.45 * six * Math.min(...gaps))};
+  const si = ses.segs.push(sg) - 1, ev = [];
+  for (let i = 0; i < 4 * (loops + 1); i++) ev.push({t:t + i * beat, k:'c', a:i % 4 === 0});
+  for (let l = 0; l < loops; l++) us.forEach((u, i) => {
+    const tt = sg.tStart + l * bar + u * six;
+    if (ses.mode === 'listen') ev.push({t:tt, k:'s'}); else ses.exp.push({t:tt, i, loop:l, seg:si, win:sg.win, done:false});
+  });
+  ev.sort((a, b) => a.t - b.t); ses.events.push(...ev); ses.end = sg.end;
+}
+function barStats(exp){ // per rhythm: notes resolved, notes hit, total error
+  const m = {};
+  for (const e of exp){ if (!e.done) continue; const sg = ses.segs[e.seg]; const k = sg.level + '.' + sg.ex, o = m[k] || (m[k] = {level:sg.level, ex:sg.ex, n:0, hit:0, abs:0}); o.n++; if (e.ms != null){ o.hit++; o.abs += Math.abs(e.ms); } }
+  return m;
+}
+// Timed session: two warm-up rhythms, a shuffled mix with a review rhythm every fourth turn, a short breather
+// every three minutes, the weakest rhythms again near the end, and a tempo that follows how cleanly it is going.
+function planNext(){
+  const q = ses.session, n = ses.segs.length, last = n ? ses.segs[n - 1] : null, tNow = last ? last.end : ses.t0, elapsed = tNow - ses.t0;
+  if (last && !last.rest){
+    const es = ses.exp.filter(e => e.seg === n - 1 && e.done), hits = es.filter(e => e.ms != null);
+    const rate = es.length ? hits.length / es.length : 0, mae = hits.length ? hits.reduce((a, e) => a + Math.abs(e.ms), 0) / hits.length : 999;
+    if (rate >= 0.9 && mae <= 35){ if (++q.streak >= 2){ q.bpm = Math.min(q.bpm + 4, q.max); q.streak = 0; } }
+    else { q.streak = 0; if (rate < 0.7) q.bpm = Math.max(q.bpm - 4, q.min); }
+    q.top = Math.max(q.top, last.bpm);
+  }
+  const left = q.budget - elapsed;
+  if (left <= 0){ q.done = true; return; }
+  if (last && !last.rest && tNow - q.lastBreak >= 180 && left > 75){ ses.segs.push({rest:true, tStart:tNow, end:tNow + 20, us:[], loops:0}); ses.end = tNow + 20; q.lastBreak = tNow + 20; return; }
+  let pick = null, tag = '';
+  if (q.warm.length){ pick = q.warm.shift(); tag = 'warm-up'; }
+  else if (left <= Math.max(60, 0.2 * q.budget)){
+    if (!q.trouble) q.trouble = Object.values(barStats(ses.exp)).filter(o => o.level === S.level && o.n).sort((a, b) => a.hit / a.n - b.hit / b.n || b.abs / (b.hit || 1) - a.abs / (a.hit || 1)).slice(0, 3).map(o => [o.level, o.ex]);
+    if (q.trouble.length){ pick = q.trouble.shift(); tag = 'trouble spot'; }
+  }
+  if (!pick){
+    q.count++;
+    if (S.level > 0 && q.count % 4 === 0){ const lv = Math.random() < 0.6 ? S.level - 1 : Math.floor(Math.random() * S.level); pick = [lv, Math.floor(Math.random() * LEVELS[lv].bars.length)]; tag = 'review'; }
+    else {
+      if (!q.queue.length){ q.queue = LEVELS[S.level].bars.map((b, i) => i); for (let i = q.queue.length - 1; i > 0; i--){ const r = Math.floor(Math.random() * (i + 1)); [q.queue[i], q.queue[r]] = [q.queue[r], q.queue[i]]; } if (q.queue.length > 1 && q.queue[0] === q.lastEx) q.queue.push(q.queue.shift()); }
+      q.lastEx = q.queue.shift(); pick = [S.level, q.lastEx];
+    }
+  }
+  addSeg(pick[0], pick[1], q.bpm, AUTO_LOOPS, tag);
+}
 function start(mode){
-  stop(true); audio(); render(); clockOff = -Infinity;
-  const bpm = mode === 'cal' ? 90 : curBpm(), beat = 60 / bpm, six = beat / 4, bar = beat * 4;
-  const t0 = ac.currentTime + 0.2, events = [];
-  ses = {mode, beat, six, bar, events, next:0, exp:[], extra:0, raw:[], lastCount:'', segs:[], cur:-1, startEx:S.ex};
+  stop(true); audio(); showBar = null; render(); clockOff = -Infinity;
+  const t0 = ac.currentTime + 0.2;
+  ses = {mode, t0, events:[], next:0, exp:[], extra:0, raw:[], lastCount:'', segs:[], cur:-1, startEx:S.ex};
   if (mode === 'cal'){
-    ses.clicks = []; for (let i = 0; i < 12; i++){ events.push({t:t0 + i * beat, k:'c', a:i % 4 === 0}); ses.clicks.push(t0 + i * beat); }
+    const beat = 60 / 90;
+    ses.clicks = []; for (let i = 0; i < 12; i++){ ses.events.push({t:t0 + i * beat, k:'c', a:i % 4 === 0}); ses.clicks.push(t0 + i * beat); }
     ses.tStart = t0; ses.end = t0 + 12 * beat;
   } else {
-    // One segment per rhythm: a one-bar count (the new bar is on screen to read), then the bar looped.
-    const bars = LEVELS[S.level].bars, auto = mode === 'play' && S.auto; ses.auto = auto;
-    const exs = auto ? bars.map((b, i) => i).slice(S.ex) : [S.ex], loops = mode === 'listen' ? 2 : auto ? AUTO_LOOPS : LOOPS;
-    let t = t0;
-    for (const ex of exs){
-      const us = parseBar(bars[ex]).filter(it => it.onset).map(it => it.u);
-      const gaps = us.map((u, i) => (i + 1 < us.length ? us[i+1] : us[0] + 16) - u);
-      const sg = {ex, tStart:t + bar, end:t + bar + loops * bar, loops, us, win:Math.min(0.16, 0.45 * six * Math.min(...gaps))};
-      ses.segs.push(sg); t = sg.end;
+    const bars = LEVELS[S.level].bars, bpm = curBpm();
+    if (mode === 'play' && S.len){
+      const wl = Math.max(0, S.level - 1);
+      ses.session = {budget:S.len * 60, bpm, bpm0:bpm, top:bpm, min:Math.max(40, bpm - 16), max:Math.min(140, bpm + 24), streak:0, count:0, lastBreak:t0, queue:[], lastEx:-1, trouble:null,
+        warm:S.level ? [[wl, 0], [wl, Math.min(2, LEVELS[wl].bars.length - 1)]] : [[0, 0], [0, 1]]};
+      planNext();
+      try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wake = w; if (!ses) releaseWake(); }).catch(() => {}); } catch (e){}
+    } else {
+      const auto = mode === 'play' && S.auto; ses.auto = auto;
+      const exs = auto ? bars.map((b, i) => i).slice(S.ex) : [S.ex], loops = mode === 'listen' ? 2 : auto ? AUTO_LOOPS : LOOPS;
+      for (const ex of exs) addSeg(S.level, ex, bpm, loops, '');
     }
-    ses.tStart = ses.segs[0].tStart; ses.end = t;
-    for (let i = 0; t0 + i * beat < ses.end - 1e-6; i++) events.push({t:t0 + i * beat, k:'c', a:i % 4 === 0});
-    ses.segs.forEach((sg, si) => { for (let l = 0; l < loops; l++) sg.us.forEach((u, i) => {
-      const tt = sg.tStart + l * bar + u * six;
-      if (mode === 'listen') events.push({t:tt, k:'s'}); else ses.exp.push({t:tt, i, loop:l, seg:si, win:sg.win, done:false});
-    }); });
-    events.sort((a, b) => a.t - b.t);
+    ses.tStart = ses.segs[0].tStart;
   }
   $('go').textContent = 'Stop'; $('listen').disabled = true; $('cal').disabled = true; $('pad').className = 'live';
   $('result').innerHTML = mode === 'cal' ? 'Calibrating: tap on <b>every click</b>, as evenly as you can.' : mode === 'listen' ? 'Listen to how it sounds against the click.'
+    : ses.session ? '<b>' + S.len + '-minute session:</b> warm-up, a shuffled mix with review, then your trouble spots. The tempo follows how cleanly you play.'
     : ses.auto && ses.segs.length > 1 ? 'Each rhythm twice, with a one-bar count before the next one.' : 'Count-in, then ' + ses.segs[0].loops + ' times through.';
   pump(); timer = setInterval(pump, 25); requestAnimationFrame(frame);
 }
+function releaseWake(){ try { if (wake) wake.release(); } catch (e){} wake = null; }
 function pump(){
   if (!ses) return;
   tick();
+  if (ses.session && !ses.session.done && ac.currentTime + 0.25 >= ses.end) planNext();
   const horizon = ac.currentTime + 0.12;
   while (ses.next < ses.events.length && ses.events[ses.next].t < horizon){ const e = ses.events[ses.next++]; e.k === 'c' ? click(e.t, e.a) : strum(e.t, 0.8); }
 }
@@ -297,20 +349,31 @@ function frame(){
   if (!ses) return;
   tick(); const now = nowA() - calSec();
   if (ses.mode !== 'cal' && now < ses.end){
-    let si = ses.segs.findIndex(g => now < g.end); const sg = ses.segs[si]; let loop = -9;
-    if (si !== ses.cur){ ses.cur = si; ses.loopShown = -1; ses.lastCount = ''; if (S.ex !== sg.ex){ S.ex = sg.ex; render(); } }
-    if (now < sg.tStart){
-      const c = String(Math.max(1, Math.min(4, 4 - Math.floor((sg.tStart - now) / ses.beat))));
-      if (now >= sg.tStart - ses.bar && c !== ses.lastCount){ ses.lastCount = c; setBig(c, si ? 'next rhythm: read it now' : 'count-in'); }
+    const si = ses.segs.findIndex(g => now < g.end), sg = ses.segs[si], q = ses.session; let loop = -9;
+    if (si !== ses.cur){ ses.cur = si; ses.loopShown = -1; ses.lastCount = '';
+      if (!sg.rest){
+        if (ses.auto) S.ex = sg.ex;
+        if ((showBar || LEVELS[S.level].bars[S.ex]) !== sg.str || ses.auto){ showBar = sg.str; render(); }
+        if (q){ $('exLabel').textContent = 'L' + (sg.level + 1) + '·' + (sg.ex + 1); $('bpm').value = sg.bpm; $('bpmVal').innerHTML = '<b>' + sg.bpm + '</b> bpm'; }
+      } }
+    if (sg.rest){
+      const left = Math.ceil(sg.end - now);
+      if (left !== ses.lastCount){ ses.lastCount = left; setBig('Breathe', 'shake out your hands · back in ' + left + ' s'); }
+      playhead.setAttribute('opacity', 0);
+    } else if (now < sg.tStart){
+      const c = String(Math.max(1, Math.min(4, 4 - Math.floor((sg.tStart - now) / sg.beat))));
+      if (now >= sg.tStart - sg.bar && c !== ses.lastCount){ ses.lastCount = c; setBig(c, sg.tag ? sg.tag + ': read it now' : si ? 'next rhythm: read it now' : 'count-in'); }
       playhead.setAttribute('opacity', 0);
     } else {
       if (ses.lastCount){ ses.lastCount = ''; setBig(ses.mode === 'listen' ? 'Listen' : 'Go', ''); }
-      const u = ((now - sg.tStart) % ses.bar) / ses.six, x = xAt(u);
+      const u = ((now - sg.tStart) % sg.bar) / sg.six, x = xAt(u);
       playhead.setAttribute('x1', x); playhead.setAttribute('x2', x); playhead.setAttribute('opacity', .8);
-      loop = Math.floor((now - sg.tStart) / ses.bar);
+      loop = Math.floor((now - sg.tStart) / sg.bar);
       if (loop !== ses.loopShown){ ses.loopShown = loop; if (ses.mode === 'play'){
         if (loop > 0) markers.forEach((m, i) => { const e = ses.exp.find(e => e.seg === si && e.loop === loop && e.i === i); if (!(e && e.ms != null)) mark(i, null); });
-        $('sub').textContent = (ses.segs.length > 1 ? 'Rhythm ' + (sg.ex + 1) + ' of ' + LEVELS[S.level].bars.length + ' · ' : '') + 'round ' + (loop + 1) + ' of ' + sg.loops; } }
+        const left = q ? Math.max(0, Math.round(q.budget - (now - ses.t0))) : 0;
+        $('sub').textContent = q ? (sg.tag || 'mix') + ' · ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + ' left'
+          : (ses.segs.length > 1 ? 'Rhythm ' + (sg.ex + 1) + ' of ' + LEVELS[S.level].bars.length + ' · ' : '') + 'round ' + (loop + 1) + ' of ' + sg.loops; } }
     }
     for (const e of ses.exp) if (!e.done && now > e.t + e.win){ e.done = true; e.miss = true; if (e.seg === si && (e.loop === loop || e.loop === loop - 1 && e.i === sg.us.length - 1)) mark(e.i, 'miss'); }
   }
@@ -336,7 +399,9 @@ function tap(ev){
   setBig((ms > 0 ? '+' : '') + ms + ' ms', a <= 12 ? 'dead on' : ms < 0 ? 'early' : 'late', rating);
 }
 function finish(){
-  const s = ses; stop(true); if (!s) return;
+  const s = ses, segs = s ? s.segs : []; if (s && s.session) s.exp = s.exp.filter(e => e.done);
+  const perBar = s && s.session ? barStats(s.exp) : null;
+  stop(true); if (!s) return;
   $('big').textContent = 'Tap here'; $('sub').textContent = 'Press Start when you are ready.';
   if (s.mode === 'listen'){ $('result').innerHTML = 'Your turn: press <b>Start</b>.'; return; }
   if (s.mode === 'cal'){
@@ -354,6 +419,13 @@ function finish(){
     if (pct >= 0.8 && LEVELS[S.level + 1]){ S.level++; S.ex = 0; nextMsg = ' <b>Next up: level ' + LEVELS[S.level].name + '.</b>'; }
     else { S.ex = s.startEx; if (pct >= 0.8) nextMsg = ' <b>That was the last level.</b>'; }
     save(); syncUI();
+  } else if (s.session && n){
+    const q = s.session, mine = Object.values(perBar).filter(o => o.level === S.level && o.n).sort((a, b) => a.hit / a.n - b.hit / b.n || b.abs / (b.hit || 1) - a.abs / (a.hit || 1));
+    S.top = S.top || {}; S.top[S.level] = Math.max(S.top[S.level] || 0, q.top);
+    nextMsg = ' Tempo <b>' + q.bpm0 + ' to ' + q.top + ' bpm</b> (your best at this level: ' + S.top[S.level] + ').';
+    if (mine.length){ S.ex = mine[0].ex; nextMsg += ' Weakest: <b>rhythm ' + (mine[0].ex + 1) + '</b> at ' + Math.round(100 * mine[0].hit / mine[0].n) + '%, now on screen to drill.'; }
+    if (pct >= 0.85 && q.top >= q.bpm0 + 8 && LEVELS[S.level + 1]) nextMsg += ' <b>You look ready for level ' + (S.level + 2) + '.</b>';
+    save(); syncUI();
   }
   if (!hits.length){ $('result').innerHTML = 'No taps landed. Try <b>Listen</b> first, or slow the tempo down.'; return; }
   const mean = hits.reduce((a, e) => a + e.ms, 0) / hits.length;
@@ -366,7 +438,8 @@ function finish(){
   $('pad').className = '';
 }
 function stop(quiet){
-  const was = !!ses; clearInterval(timer); timer = null; ses = null;
+  const was = !!ses, wasSession = was && ses.session; clearInterval(timer); timer = null; ses = null; releaseWake();
+  showBar = null; if (wasSession) syncUI();
   $('go').textContent = 'Start'; $('listen').disabled = false; $('cal').disabled = false; $('pad').className = '';
   if (playhead) playhead.setAttribute('opacity', 0);
   if (!quiet && was){ $('big').textContent = 'Tap here'; $('sub').textContent = 'Stopped.'; }
@@ -375,7 +448,7 @@ function stop(quiet){
 // ---------- Controls
 function showCal(){ $('calVal').textContent = S.cal != null ? 'offset ' + S.cal + ' ms \u00d7' : 'offset auto'; $('calVal').disabled = S.cal == null; }
 function syncUI(){
-  $('level').value = S.level; $('bpm').value = curBpm(); $('bpmVal').innerHTML = '<b>' + curBpm() + '</b> bpm'; $('strumOn').checked = S.strum; $('autoOn').checked = S.auto; $('sound').value = SOUNDS[S.sound] ? S.sound : 'muted'; showCal(); render();
+  $('level').value = S.level; $('bpm').value = curBpm(); $('bpmVal').innerHTML = '<b>' + curBpm() + '</b> bpm'; $('strumOn').checked = S.strum; $('autoOn').checked = S.auto; $('len').value = [0, 5, 10, 15].includes(S.len) ? S.len : 0; $('sound').value = SOUNDS[S.sound] ? S.sound : 'muted'; showCal(); render();
 }
 LEVELS.forEach((l, i) => { const o = document.createElement('option'); o.value = i; o.textContent = l.name; $('level').appendChild(o); });
 $('level').onchange = e => { stop(); S.level = +e.target.value; S.ex = 0; save(); syncUI(); };
@@ -383,11 +456,12 @@ $('prev').onclick = () => { stop(); const n = LEVELS[S.level].bars.length; S.ex 
 $('next').onclick = () => { stop(); S.ex = (S.ex + 1) % LEVELS[S.level].bars.length; save(); render(); };
 $('bpm').oninput = e => { S.bpm[S.level] = +e.target.value; $('bpmVal').innerHTML = '<b>' + e.target.value + '</b> bpm'; };
 $('bpm').onchange = () => { stop(); save(); };
-$('go').onclick = () => ses ? stop() : start('play');
+$('go').onclick = () => ses ? (ses.session ? finish() : stop()) : start('play');
 $('listen').onclick = () => start('listen');
 $('cal').onclick = () => start('cal');
 $('calVal').onclick = () => { if (ses || S.cal == null) return; S.cal = null; save(); showCal(); $('result').innerHTML = 'Calibration cleared. Timing is back to automatic.'; };
 $('sound').onchange = e => { S.sound = e.target.value; save(); audio(); strum(0, 0.7); e.target.blur(); };
+$('len').onchange = e => { if (ses) stop(); S.len = +e.target.value; save(); e.target.blur(); $('result').innerHTML = S.len ? 'A <b>' + S.len + '-minute session</b> mixes this level with review, adjusts the tempo and brings back your weakest rhythms. Press Start.' : 'Level run: each rhythm in this level, in order.'; };
 $('autoOn').onchange = e => { S.auto = e.target.checked; save(); };
 $('strumOn').onchange = e => { S.strum = e.target.checked; S.strumSet = true; save(); };
 $('pad').addEventListener('pointerdown', tap);
