@@ -80,7 +80,7 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
 </style>
 <div id="pad" role="button" aria-label="Tap pad">
   <div id="big">Tap here</div>
-  <div id="sub">Press Start, wait for the 4-click count-in, then tap the rhythm. Space bar works too.</div>
+  <div id="sub">Press Start, wait for the 4-click count-in, then tap the rhythm. It moves on to the next one by itself. Space bar works too.</div>
 </div>
 
 <style>
@@ -111,6 +111,7 @@ header small{font:600 11px/1 var(--f-label);letter-spacing:.2em;color:var(--dim)
     <option value="muted">Muted strum</option><option value="open">Open chord</option><option value="pick">Single note</option><option value="clap">Clap</option><option value="block">Woodblock</option>
   </select></label>
   <label><input type="checkbox" id="strumOn"> Sound on tap</label>
+  <label><input type="checkbox" id="autoOn" checked> Auto-advance</label>
   <span class="row"><button id="calVal" title="Clear calibration">offset auto</button><button id="cal">Calibrate</button></span>
 </div>
 <div class="brand"><a href="/" target="_top">KaizenLabAI</a> &middot; a little better every day</div>
@@ -145,7 +146,7 @@ function parseBar(str){
 // ---------- State and saved settings
 const $ = id => document.getElementById(id);
 const KEY = 'pocket.v1';
-let S = {level:0, ex:0, bpm:{}, strum:false, strumSet:false, cal:null, sound:'muted'};
+let S = {level:0, ex:0, bpm:{}, strum:false, strumSet:false, auto:true, cal:null, sound:'muted'};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 if (!S.strumSet) S.strum = false; // off unless this player switched it on themselves
@@ -252,30 +253,38 @@ const nowA = () => isFinite(clockOff) ? performance.now() / 1000 + clockOff : ac
 const calSec = () => S.cal != null ? S.cal / 1000 : Math.min(0.2, (ac && (ac.outputLatency || ac.baseLatency)) || 0);
 
 // ---------- Session engine
-const LOOPS = 4;
+const LOOPS = 4, AUTO_LOOPS = 2;
 let ses = null, timer = null;
 function start(mode){
   stop(true); audio(); render(); clockOff = -Infinity;
   const bpm = mode === 'cal' ? 90 : curBpm(), beat = 60 / bpm, six = beat / 4, bar = beat * 4;
   const t0 = ac.currentTime + 0.2, events = [];
-  ses = {mode, beat, six, bar, events, next:0, exp:[], extra:0, raw:[], lastCount:''};
+  ses = {mode, beat, six, bar, events, next:0, exp:[], extra:0, raw:[], lastCount:'', segs:[], cur:-1, startEx:S.ex};
   if (mode === 'cal'){
     ses.clicks = []; for (let i = 0; i < 12; i++){ events.push({t:t0 + i * beat, k:'c', a:i % 4 === 0}); ses.clicks.push(t0 + i * beat); }
     ses.tStart = t0; ses.end = t0 + 12 * beat;
   } else {
-    const loops = mode === 'listen' ? 2 : LOOPS;
-    ses.tStart = t0 + bar; ses.end = ses.tStart + loops * bar; ses.loops = loops;
-    for (let i = 0; i < 4 * (loops + 1); i++) events.push({t:t0 + i * beat, k:'c', a:i % 4 === 0});
-    const gaps = onsets.map((o, i) => (i + 1 < onsets.length ? onsets[i+1].u : onsets[0].u + 16) - o.u);
-    ses.win = Math.min(0.16, 0.45 * six * Math.min(...gaps));
-    for (let l = 0; l < loops; l++) onsets.forEach((o, i) => {
-      const t = ses.tStart + l * bar + o.u * six;
-      if (mode === 'listen') events.push({t, k:'s'}); else ses.exp.push({t, i, loop:l, done:false});
-    });
+    // One segment per rhythm: a one-bar count (the new bar is on screen to read), then the bar looped.
+    const bars = LEVELS[S.level].bars, auto = mode === 'play' && S.auto; ses.auto = auto;
+    const exs = auto ? bars.map((b, i) => i).slice(S.ex) : [S.ex], loops = mode === 'listen' ? 2 : auto ? AUTO_LOOPS : LOOPS;
+    let t = t0;
+    for (const ex of exs){
+      const us = parseBar(bars[ex]).filter(it => it.onset).map(it => it.u);
+      const gaps = us.map((u, i) => (i + 1 < us.length ? us[i+1] : us[0] + 16) - u);
+      const sg = {ex, tStart:t + bar, end:t + bar + loops * bar, loops, us, win:Math.min(0.16, 0.45 * six * Math.min(...gaps))};
+      ses.segs.push(sg); t = sg.end;
+    }
+    ses.tStart = ses.segs[0].tStart; ses.end = t;
+    for (let i = 0; t0 + i * beat < ses.end - 1e-6; i++) events.push({t:t0 + i * beat, k:'c', a:i % 4 === 0});
+    ses.segs.forEach((sg, si) => { for (let l = 0; l < loops; l++) sg.us.forEach((u, i) => {
+      const tt = sg.tStart + l * bar + u * six;
+      if (mode === 'listen') events.push({t:tt, k:'s'}); else ses.exp.push({t:tt, i, loop:l, seg:si, win:sg.win, done:false});
+    }); });
     events.sort((a, b) => a.t - b.t);
   }
   $('go').textContent = 'Stop'; $('listen').disabled = true; $('cal').disabled = true; $('pad').className = 'live';
-  $('result').innerHTML = mode === 'cal' ? 'Calibrating: tap on <b>every click</b>, as evenly as you can.' : mode === 'listen' ? 'Listen to how it sounds against the click.' : 'Count-in, then ' + LOOPS + ' times through.';
+  $('result').innerHTML = mode === 'cal' ? 'Calibrating: tap on <b>every click</b>, as evenly as you can.' : mode === 'listen' ? 'Listen to how it sounds against the click.'
+    : ses.auto && ses.segs.length > 1 ? 'Each rhythm twice, with a one-bar count before the next one.' : 'Count-in, then ' + ses.segs[0].loops + ' times through.';
   pump(); timer = setInterval(pump, 25); requestAnimationFrame(frame);
 }
 function pump(){
@@ -287,19 +296,23 @@ function pump(){
 function frame(){
   if (!ses) return;
   tick(); const now = nowA() - calSec();
-  if (ses.mode !== 'cal'){
-    if (now < ses.tStart){
-      const c = String(Math.max(1, Math.min(4, 4 - Math.floor((ses.tStart - now) / ses.beat))));
-      if (now >= ses.tStart - ses.bar && c !== ses.lastCount){ ses.lastCount = c; setBig(c, 'count-in'); }
+  if (ses.mode !== 'cal' && now < ses.end){
+    let si = ses.segs.findIndex(g => now < g.end); const sg = ses.segs[si]; let loop = -9;
+    if (si !== ses.cur){ ses.cur = si; ses.loopShown = -1; ses.lastCount = ''; if (S.ex !== sg.ex){ S.ex = sg.ex; render(); } }
+    if (now < sg.tStart){
+      const c = String(Math.max(1, Math.min(4, 4 - Math.floor((sg.tStart - now) / ses.beat))));
+      if (now >= sg.tStart - ses.bar && c !== ses.lastCount){ ses.lastCount = c; setBig(c, si ? 'next rhythm: read it now' : 'count-in'); }
       playhead.setAttribute('opacity', 0);
-    } else if (now < ses.end){
+    } else {
       if (ses.lastCount){ ses.lastCount = ''; setBig(ses.mode === 'listen' ? 'Listen' : 'Go', ''); }
-      const u = ((now - ses.tStart) % ses.bar) / ses.six, x = xAt(u);
+      const u = ((now - sg.tStart) % ses.bar) / ses.six, x = xAt(u);
       playhead.setAttribute('x1', x); playhead.setAttribute('x2', x); playhead.setAttribute('opacity', .8);
-      const loop = Math.floor((now - ses.tStart) / ses.bar);
-      if (loop !== ses.loopShown){ ses.loopShown = loop; if (ses.mode === 'play'){ if (loop > 0) markers.forEach((m, i) => { const e = ses.exp.find(e => e.loop === loop && e.i === i); if (!(e && e.ms != null)) mark(i, null); }); $('sub').textContent = 'Round ' + (loop + 1) + ' of ' + ses.loops; } }
-      for (const e of ses.exp) if (!e.done && now > e.t + ses.win){ e.done = true; e.miss = true; if (e.loop === loop || e.loop === loop - 1 && e.i === onsets.length - 1) mark(e.i, 'miss'); }
+      loop = Math.floor((now - sg.tStart) / ses.bar);
+      if (loop !== ses.loopShown){ ses.loopShown = loop; if (ses.mode === 'play'){
+        if (loop > 0) markers.forEach((m, i) => { const e = ses.exp.find(e => e.seg === si && e.loop === loop && e.i === i); if (!(e && e.ms != null)) mark(i, null); });
+        $('sub').textContent = (ses.segs.length > 1 ? 'Rhythm ' + (sg.ex + 1) + ' of ' + LEVELS[S.level].bars.length + ' · ' : '') + 'round ' + (loop + 1) + ' of ' + sg.loops; } }
     }
+    for (const e of ses.exp) if (!e.done && now > e.t + e.win){ e.done = true; e.miss = true; if (e.seg === si && (e.loop === loop || e.loop === loop - 1 && e.i === sg.us.length - 1)) mark(e.i, 'miss'); }
   }
   if (now > ses.end + 0.25) return finish();
   requestAnimationFrame(frame);
@@ -314,12 +327,12 @@ function tap(ev){
   if (!ses || ses.mode === 'listen') return;
   if (ses.mode === 'cal'){ ses.raw.push(raw); setBig('•', 'keep tapping on the click'); return; }
   const t = raw - calSec();
-  if (t < ses.tStart - ses.win) return;
+  if (t < ses.tStart - ses.segs[0].win) return;
   let best = null, bd = 1e9;
   for (const e of ses.exp){ if (e.done) continue; const d = Math.abs(t - e.t); if (d < bd){ bd = d; best = e; } }
-  if (!best || bd > ses.win){ ses.extra++; setBig('extra', 'no note there', 'off'); return; }
+  if (!best || bd > best.win){ ses.extra++; setBig('extra', 'no note there', 'off'); return; }
   const ms = Math.round((t - best.t) * 1000), a = Math.abs(ms), rating = a <= 30 ? 'good' : a <= 70 ? 'ok' : 'off';
-  best.done = true; best.ms = ms; mark(best.i, rating, ms);
+  best.done = true; best.ms = ms; if (best.seg === ses.cur) mark(best.i, rating, ms);
   setBig((ms > 0 ? '+' : '') + ms + ' ms', a <= 12 ? 'dead on' : ms < 0 ? 'early' : 'late', rating);
 }
 function finish(){
@@ -336,13 +349,19 @@ function finish(){
     $('result').innerHTML = 'Calibrated: your taps are shifted by <b>' + S.cal + ' ms</b> to match this device.'; return;
   }
   const hits = s.exp.filter(e => e.ms != null), n = s.exp.length;
+  const pct = hits.length / n; let nextMsg = '';
+  if (s.auto){ // finished the run of rhythms: move up a level on a solid score, otherwise line the same run up again
+    if (pct >= 0.8 && LEVELS[S.level + 1]){ S.level++; S.ex = 0; nextMsg = ' <b>Next up: level ' + LEVELS[S.level].name + '.</b>'; }
+    else { S.ex = s.startEx; if (pct >= 0.8) nextMsg = ' <b>That was the last level.</b>'; }
+    save(); syncUI();
+  }
   if (!hits.length){ $('result').innerHTML = 'No taps landed. Try <b>Listen</b> first, or slow the tempo down.'; return; }
   const mean = hits.reduce((a, e) => a + e.ms, 0) / hits.length;
   const spread = Math.sqrt(hits.reduce((a, e) => a + (e.ms - mean) ** 2, 0) / hits.length);
   const tight = hits.filter(e => Math.abs(e.ms) <= 30).length;
   const feel = mean < -15 ? 'You are rushing: sit back on the click.' : mean > 15 ? 'You are dragging: lean into the click.' : spread > 40 ? 'Centred on the beat but uneven: aim for the same feel on every note.' : 'Right in the pocket.';
   $('result').innerHTML = '<b>' + hits.length + '/' + n + '</b> notes hit, <b>' + tight + '</b> within 30 ms' + (s.extra ? ', ' + s.extra + ' extra' : '') +
-    '. Average <b>' + Math.abs(Math.round(mean)) + ' ms ' + (mean < 0 ? 'early' : 'late') + '</b>, spread ±' + Math.round(spread) + ' ms. ' + feel;
+    '. Average <b>' + Math.abs(Math.round(mean)) + ' ms ' + (mean < 0 ? 'early' : 'late') + '</b>, spread ±' + Math.round(spread) + ' ms. ' + feel + nextMsg;
   setBig(Math.round(100 * hits.length / n) + '%', 'tap Start to go again');
   $('pad').className = '';
 }
@@ -356,7 +375,7 @@ function stop(quiet){
 // ---------- Controls
 function showCal(){ $('calVal').textContent = S.cal != null ? 'offset ' + S.cal + ' ms \u00d7' : 'offset auto'; $('calVal').disabled = S.cal == null; }
 function syncUI(){
-  $('level').value = S.level; $('bpm').value = curBpm(); $('bpmVal').innerHTML = '<b>' + curBpm() + '</b> bpm'; $('strumOn').checked = S.strum; $('sound').value = SOUNDS[S.sound] ? S.sound : 'muted'; showCal(); render();
+  $('level').value = S.level; $('bpm').value = curBpm(); $('bpmVal').innerHTML = '<b>' + curBpm() + '</b> bpm'; $('strumOn').checked = S.strum; $('autoOn').checked = S.auto; $('sound').value = SOUNDS[S.sound] ? S.sound : 'muted'; showCal(); render();
 }
 LEVELS.forEach((l, i) => { const o = document.createElement('option'); o.value = i; o.textContent = l.name; $('level').appendChild(o); });
 $('level').onchange = e => { stop(); S.level = +e.target.value; S.ex = 0; save(); syncUI(); };
@@ -369,6 +388,7 @@ $('listen').onclick = () => start('listen');
 $('cal').onclick = () => start('cal');
 $('calVal').onclick = () => { if (ses || S.cal == null) return; S.cal = null; save(); showCal(); $('result').innerHTML = 'Calibration cleared. Timing is back to automatic.'; };
 $('sound').onchange = e => { S.sound = e.target.value; save(); audio(); strum(0, 0.7); e.target.blur(); };
+$('autoOn').onchange = e => { S.auto = e.target.checked; save(); };
 $('strumOn').onchange = e => { S.strum = e.target.checked; S.strumSet = true; save(); };
 $('pad').addEventListener('pointerdown', tap);
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.repeat) return; const tg = e.target.tagName; if (/INPUT|SELECT|BUTTON/.test(tg) && !(ses && e.code === 'Space' && tg === 'BUTTON')) return; if (e.code === 'Space' || e.key.length === 1){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); tap(e); } });
