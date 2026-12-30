@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "days": [
+    {
+      "date": "2026-12-30",
+      "stories": [
+        {
+          "title": "Trump says he will let export control bill become law without his signature",
+          "source": "CNBC",
+          "published": "2026-12-27",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+          "summary": "President Trump said he will not sign the Export Controls Modernization Act but will let it become law. CNBC says the bill bans sales of Nvidia's Blackwell chips to China and requires exported advanced AI chips to carry location checks or other safeguards against diversion.",
+          "why": "Export rules shape who can buy the most capable AI hardware, and China has threatened to retaliate, so chip supply is worth watching."
+        },
+        {
+          "title": "Wyoming governor declares state of emergency, deploys National Guard after string of cyberattacks",
+          "source": "ABC News",
+          "published": "2026-12-29",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://abcnews.com/Politics/wyoming-governor-declares-state-emergency-deploys-national-guard/story?id=139237884",
+          "summary": "Wyoming declared an emergency after December cyberattacks on state systems that exposed some residents' personal information and delayed vendor payments. The state's technology director said AI tools assisted the December 25 breach. The investigation is still in its early stages.",
+          "why": "The latest attack went through web servers and application flaws, so routine patching matters for anyone running a public site."
+        },
+        {
+          "title": "Removing a fraud prevention test from Claude",
+          "source": "Anthropic",
+          "published": "2026-12-29",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "summary": "Anthropic ended a device-checking test in Claude Desktop that ran December 15 to 27 on fewer than 10% of personal-plan accounts. It says the code was broader than needed, chats and documents were not read, and collected data is being deleted unless the law requires keeping it.",
+          "why": "Desktop AI apps can see a lot of your machine. Update the app, and if you ship software yourself, disclose device checks before users find them."
+        },
+        {
+          "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+          "source": "AWS",
+          "published": "2026-12-28",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+          "summary": "AWS is previewing a service that runs OpenAI's Codex agent loop for you on Amazon Bedrock. It keeps session history on Bedrock, while commands and tools run on computing resources you control, using your existing AWS permissions.",
+          "why": "It removes much of the plumbing behind long-running agents, but it is a preview, so test it before relying on it in production."
+        },
+        {
+          "title": "Transforming raw NMR spectra into precise molecular structures",
+          "source": "Google Research",
+          "published": "2026-12-23",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+          "summary": "Google researchers built a team of AI agents that works out a molecule's structure from raw lab scan data, combining chemistry rules with machine learning. In Google's own test of 20 problems, its first answer was right 19 times.",
+          "why": "It shows agents doing better when paired with hard rule checks, a pattern builders can borrow. The test was small and run by Google itself."
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "stories": [
@@ -3203,61 +3258,6 @@
           "url": "https://epoch.ai/data-insights/biorxiv-llms-vs-ai-tools",
           "summary": "Epoch AI found that about 17% of bioRxiv biology preprints now acknowledge using large language models, close to the 19% that cite specialized AI tools such as AlphaFold. Use of LLMs for the analysis itself, not just writing, rose to about 4% by September.",
           "why": "General chat models are quietly becoming part of the scientific workflow, not just a writing aid, which raises the stakes for their accuracy in research settings."
-        }
-      ]
-    },
-    {
-      "date": "2026-10-29",
-      "stories": [
-        {
-          "title": "Governor Hochul Signs Nation-Leading Legislation to Protect Kids from AI Chatbots",
-          "source": "Governor of New York",
-          "published": "2026-10-28",
-          "kind": "Policy",
-          "status": "confirmed",
-          "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby",
-          "summary": "New York's governor signed a law requiring chatbot companies to block certain features for users under 18 and for anyone not confirmed as an adult, such as bots posing as human, claiming romantic ties, or promoting self-harm. Age checks must offer more than one method, and the attorney general can seek civil penalties of up to $25,000 per violation.",
-          "why": "If you ship a consumer chatbot, age assurance and behavior limits are now a legal requirement in a large state, not a design choice. Expect other states to copy this template."
-        },
-        {
-          "title": "Microsoft recorded $10 billion in revenue from OpenAI last quarter",
-          "source": "TechCrunch",
-          "published": "2026-10-28",
-          "kind": "Industry",
-          "status": "reported",
-          "url": "https://techcrunch.com/2026/10/28/microsoft-recorded-10-billion-in-revenue-from-openai/",
-          "summary": "TechCrunch reports that Microsoft's quarterly filing shows $10 billion in revenue from its commercial arrangements with OpenAI, close to 11 percent of Microsoft's total for the quarter. Amounts OpenAI owed Microsoft rose to $7.2 billion, and Microsoft's stake in OpenAI slipped to 24 percent. The filing does not separate revenue sharing from Azure usage.",
-          "why": "The two companies compete for enterprise customers yet remain deeply tied financially. That dependence shapes pricing, model access, and how long the partnership holds."
-        },
-        {
-          "title": "NVIDIA Nemotron 3.5 Transcribe and Granary v2: open speech model and dataset",
-          "source": "Hugging Face blog (NVIDIA)",
-          "published": "2026-10-28",
-          "kind": "Build",
-          "status": "confirmed",
-          "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-granary",
-          "summary": "NVIDIA released an open-weight speech model that transcribes 40 languages, translates to and from English in 31, labels up to 8 speakers, and answers questions about audio up to an hour long. It serves with vLLM or SGLang-Omni on a single GPU. The companion Granary v2 dataset adds about 463,000 hours of speech across 48 languages.",
-          "why": "A single open checkpoint covering transcription, translation, and speaker labeling lowers the cost of building voice features without a paid API. Note it handles recorded audio only, not live streams."
-        },
-        {
-          "title": "Octoverse: Commits, pushes reach new highs in 2026 as developers build with agents",
-          "source": "GitHub",
-          "published": "2026-10-28",
-          "kind": "Industry",
-          "status": "confirmed",
-          "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
-          "summary": "GitHub's annual Octoverse report counts 17.9 billion pushes and 1.3 billion merged pull requests in the year to September 30. Agents opened more than 40 percent of pull requests in September, up from 17 percent in March. Paying Copilot users spread their requests across 47 different models, with no single model above 25 percent.",
-          "why": "Agent-written code is now a large share of real work on the biggest code host, so review practices and CI need to assume it. The model mix shows developers are not locking into one vendor."
-        },
-        {
-          "title": "As AI agents reshape the web, Google opens Gemini and Search to more apps",
-          "source": "TechCrunch",
-          "published": "2026-10-28",
-          "kind": "Build",
-          "status": "reported",
-          "url": "https://techcrunch.com/2026/10/28/as-ai-agents-reshape-the-web-google-opens-gemini-and-search-to-more-apps/",
-          "summary": "TechCrunch reports Google announced a Connected Apps Platform that lets businesses plug their apps into Gemini and Search so users can take actions inside them. Developers integrate through a cloud-hosted MCP server or Android app functions and manage the connection in a new Google Connected Console. It is a US public preview behind a waitlist.",
-          "why": "Being reachable inside Gemini and Search may matter for app discovery the way search ranking once did. The MCP route means an existing server can be a starting point."
         }
       ]
     }
