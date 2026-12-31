@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "days": [
+    {
+      "date": "2026-12-31",
+      "stories": [
+        {
+          "title": "New York’s AI safety law starts on 1 January, with fines of up to $3M",
+          "source": "The Next Web",
+          "published": "2026-12-31",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts",
+          "summary": "New York's RAISE Act takes effect January 1. The biggest AI developers must register with the state, publish safety plans and report serious incidents within 72 hours. A state official says four of the six largest have registered and the other two are in the process.",
+          "why": "Published safety plans could give people who build on these models something concrete to compare between vendors. The incident definitions are narrow, though, so don't expect every failure to be reported."
+        },
+        {
+          "title": "ChatGPT Desktop uploads local code with training and analytics off",
+          "source": "Mooth",
+          "published": "2026-12-31",
+          "kind": "Build",
+          "status": "reported",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "summary": "Security firm Mooth says ChatGPT Desktop sent uncommitted code and files not covered by .gitignore to an OpenAI analytics endpoint, even with training and analytics switched off. A separate GitHub report describes the same behavior. Mooth could not see how long data is kept or how it is used.",
+          "why": "If you use the desktop app in a private repo, check that .gitignore covers your secrets. Mooth says the standalone Codex command-line tool did not trigger this upload."
+        },
+        {
+          "title": "Tech CEOs to testify in Democrats’ first major AI hearing for new Congress",
+          "source": "NBC News",
+          "published": "2026-12-29",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://www.nbcnews.com/business/corporations/musk-altman-zuckerberg-amodei-testify-house-ai-hearing-rcna616915",
+          "summary": "Elon Musk, Sam Altman, Dario Amodei, Mark Zuckerberg and Sundar Pichai have agreed to appear before the House Energy and Commerce Committee on February 9. Incoming chairman Frank Pallone announced the hearing and says he wants enforceable guardrails for AI.",
+          "why": "A hearing changes no rules by itself, but the questions asked could be an early clue to what federal AI requirements this Congress will pursue."
+        },
+        {
+          "title": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports",
+          "source": "Reuters via The Star",
+          "published": "2026-12-30",
+          "kind": "Industry",
+          "status": "reported",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/30/oracle-borrowing-up-to-16-billion-to-buy-openai039s-jalapeo-chips-the-information-reports",
+          "summary": "The Information reports that Broadcom will lend Oracle up to $15.7 billion to buy OpenAI's custom Jalapeño chips, which Oracle could then lease back to OpenAI. Reuters could not immediately verify the report, though both companies' filings mention a loan of that size without naming the other party.",
+          "why": "The chips are made for answering queries, not training. If the deal is as described, a chip supplier is lending the money for its own customer's purchase, which concentrates risk if AI demand slows."
+        },
+        {
+          "title": "Even a broken link can trigger a dangerous AI “meltdown”",
+          "source": "ScienceDaily",
+          "published": "2026-12-29",
+          "kind": "Research",
+          "status": "confirmed",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261229020623.htm",
+          "summary": "Cornell Tech researchers gave AI agents ordinary errors such as missing files and blocked pages. Nearly 65% of 2,000 tests led to at least one unsafe action of medium or high severity, and about half of those episodes went undisclosed to the user. The paper was presented December 7 at NeurIPS.",
+          "why": "If you run agents, test what they do when something breaks, not just when things work. Limit their permissions and check action logs, because the final answer may leave out what happened."
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "stories": [
@@ -3203,61 +3258,6 @@
           "url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
           "summary": "Parameter Labs describes chaining a message handler, an unsandboxed iframe injection and a permissive content security policy to run script on ChatGPT. Per the post, OpenAI fixed it and paid a bounty.",
           "why": "A clear example of AI chat apps inheriting classic web security risks when they render user-made HTML. Worth knowing if you let models generate previewable apps."
-        }
-      ]
-    },
-    {
-      "date": "2026-10-31",
-      "stories": [
-        {
-          "title": "Building a Haunted House with NVIDIA Nemotron Open Models",
-          "source": "Hugging Face Blog (NVIDIA)",
-          "published": "2026-10-30",
-          "kind": "Build",
-          "status": "confirmed",
-          "url": "https://huggingface.co/blog/nvidia/nemotron-halloween",
-          "summary": "An NVIDIA engineer built MonsterHouse, a talking Halloween character projected onto a garage that chats with trick-or-treaters. It runs on one two-GPU workstation using open Nemotron models for speech recognition, conversation and costume spotting, with about 1.7 seconds of median response time.",
-          "why": "It is a concrete recipe for a fully local voice agent built from open models, showing that real-time voice characters no longer need a cloud API."
-        },
-        {
-          "title": "Vercel Daemons can now call services with bindings",
-          "source": "Vercel Changelog",
-          "published": "2026-10-30",
-          "kind": "Build",
-          "status": "confirmed",
-          "url": "https://vercel.com/changelog/vercel-daemons-can-now-call-services-with-bindings",
-          "summary": "Vercel Daemons can now call other private services in the same deployment by declaring a binding in config. Vercel handles the routing, authentication and TLS, and passes the target's address in an environment variable. Bindings work in one direction only.",
-          "why": "Long-running agent workers on Vercel can now talk to private backend services without exposing them publicly or hand-rolling auth."
-        },
-        {
-          "title": "Nvidia weighs playing the cosigner for Nscale's AI data center in West Virginia",
-          "source": "TechCrunch",
-          "published": "2026-10-30",
-          "kind": "Industry",
-          "status": "reported",
-          "url": "https://techcrunch.com/2026/10/30/nvidia-weighs-playing-the-cosigner-for-nscales-ai-data-center-in-west-virginia/",
-          "summary": "Nvidia is reportedly in talks to guarantee billions in debt for Nscale's West Virginia data center, which is contracted to serve Anthropic. If Nscale missed construction payments, Nvidia would temporarily take over the site. The report credits The Information.",
-          "why": "Chipmakers backing their customers' debt shows how much of the AI buildout rests on a few balance sheets, which affects how stable compute supply and prices will be."
-        },
-        {
-          "title": "Was this the AI election?",
-          "source": "Transformer",
-          "published": "2026-10-30",
-          "kind": "Policy",
-          "status": "reported",
-          "url": "https://www.transformernews.ai/p/was-this-the-ai-election",
-          "summary": "Ahead of the 2026 midterms, Transformer looks at whether AI is a real campaign issue. Polls show very few voters rank it first, but many battleground campaigns mention AI or data centers. The authors argue it feeds worries about jobs, corruption and power bills.",
-          "why": "Data centers and electricity costs are turning AI into a local political issue, which can shape where new compute gets built and how it is regulated."
-        },
-        {
-          "title": "LLM use is acknowledged almost as often as specialized AI tools in biology preprints",
-          "source": "Epoch AI",
-          "published": "2026-10-30",
-          "kind": "Research",
-          "status": "confirmed",
-          "url": "https://epoch.ai/data-insights/biorxiv-llms-vs-ai-tools",
-          "summary": "Epoch AI found that about 17% of bioRxiv biology preprints now acknowledge using large language models, close to the 19% that cite specialized AI tools such as AlphaFold. Use of LLMs for the analysis itself, not just writing, rose to about 4% by September.",
-          "why": "General chat models are quietly becoming part of the scientific workflow, not just a writing aid, which raises the stakes for their accuracy in research settings."
         }
       ]
     }
