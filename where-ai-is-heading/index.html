@@ -38,8 +38,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
 
 <style>
 .m>summary{list-style:none;position:relative}.m>summary::-webkit-details-marker{display:none}
-@media(min-width:761px){.m>summary{pointer-events:none}}
-@media(max-width:760px){.m>summary{padding-right:34px;min-height:44px}.m>summary::after{content:"+";position:absolute;right:4px;top:0;font-size:26px;line-height:1.1;color:var(--soft)}.m[open]>summary::after{transform:rotate(45deg)}.jobs .m>summary::after{color:#c9bfa6}}
+.m>summary{padding-right:34px;min-height:44px}.m>summary::after{content:"+";position:absolute;right:4px;top:0;font-size:26px;line-height:1.1;color:var(--soft)}.m[open]>summary::after{transform:rotate(45deg)}.jobs .m>summary::after{color:#c9bfa6}
 .hero{background:var(--blk);color:#f7f1e0;padding-block:clamp(22px,3vw,40px) clamp(26px,3.4vw,44px)}
 .topbar{position:sticky;top:0;z-index:10;padding:6px max(5vw,16px);background:var(--blk);border-bottom:1px solid #363126}
 .top{display:flex;gap:18px;justify-content:space-between;font-size:15px;line-height:1.25;color:#c9bfa6}
@@ -59,7 +58,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
   <div class="hg">
     <div>
       <h1>AI is moving fast.<br>Most jobs haven’t felt it yet.</h1>
-      <p>The tools improve every few months, and a quarter of US businesses now use them. The job losses we can see are among workers under 35, and AI doesn’t look like the only cause.</p>
+      <p>A quarter of US businesses now use AI. The job losses we can see are among workers under 35, and AI is probably only part of the cause.</p>
     </div>
     <svg class="dial" viewBox="0 0 600 330" role="img" aria-label="Dial with three zones: stall, steady spread and take-off. The needle is in steady spread, leaning toward take-off.">
       <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a87a12"/><stop offset=".6" stop-color="#f3d579"/><stop offset="1" stop-color="#dfae2f"/></linearGradient></defs>
@@ -114,20 +113,20 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
   <h2>The story in three charts</h2>
   <div class="ch">
     <div><h3>AI can handle far longer tasks</h3>
-      <p class="sub">Longest task the best AI gets right about half the time, measured by how long a skilled person needs</p>
+      <p class="sub">Longest task the best AI gets right half the time, in hours a skilled person needs</p>
       <div class="hb" id="hb"></div>
-      <p class="cap">27 hours is more than three workdays. These are mostly software tasks with a clear right answer, and the 2026 test is harder, so the comparison is rough.</p>
+      <p class="cap">A rough comparison: these are mostly software tasks, and the 2026 test is harder.</p>
       <p class="src">METR: <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Nov 2026</a>, <a href="https://metr.org/time-horizons/">GPT-5 result</a></p></div>
     <div><h3>Business use climbed, then went flat</h3>
-      <p class="sub">Share of US businesses using AI in the past two weeks</p>
+      <p class="sub">US businesses using AI in the past two weeks</p>
       <div class="lc" id="lc"><svg id="ls" role="img" aria-label="Line chart. Business use of AI rose from 17.3% in November 2025 to 24.6% in early October 2026, then stayed between 24.2% and 25.0% through late November."></svg><div id="tip" hidden></div></div>
-      <p class="cap">The flat stretch began about when the government reworded the question in October, swapping “AI” for “Super Intelligence.” It could be a real slowdown or only the new wording.</p>
+      <p class="cap">It went flat about when the survey swapped “AI” for “Super Intelligence.” That could be a real slowdown or only the wording.</p>
       <p class="src">Census survey: <a href="https://paloren.ai/research/us-business-ai-adoption-2026">data by date</a>, <a href="https://grayreserve.com/research/us-business-ai-adoption">Oct 18</a>, <a href="https://gravity.fast/blog/small-business-ai-adoption-statistics-2026/">Nov 1</a>, <a href="https://remotelaws.com/statistics/ai-use-by-businesses/">latest</a>, <a href="https://www.census.gov/hfp/btos/about">wording change</a></p>
       <details class="tb"><summary>See every number</summary><ul id="tb"></ul></details></div>
     <div><h3>The job drop is steepest for the young</h3>
       <p class="sub">Change in number of jobs, Nov 2025 to Nov 2026</p>
       <div class="ag" id="ag"></div>
-      <p class="cap">Young workers are losing ground even in the jobs AI touches least, so AI is probably only part of the story. “AI-exposed” means AI could speed up many of the job’s tasks.</p>
+      <p class="cap">Young workers are losing ground even in jobs AI barely touches. “Exposed” means AI could speed up many of the job’s tasks.</p>
       <p class="src"><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf">Stanford and ADP payroll data, Nov 2026</a></p></div>
   </div>
 </div></section>
@@ -137,20 +136,18 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
 .jh{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
 .dots{display:flex;gap:8px}.dots i{width:28px;height:28px;border-radius:50%;border:3px solid #7d745f}
 .dots .f{background:#e8693f;border-color:#e8693f}.dots .w{background:linear-gradient(90deg,#e8b93a 50%,transparent 50%);border-color:#e8b93a}
-.jl{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.jl{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}
 .jl>details{border-top:1px solid #3a3427;padding:15px 0}
 .jl .r{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
 .jl b{flex:none;font-size:24px;font-weight:800;white-space:nowrap}
 .jl p{font-size:16px;color:#d8cfba;margin-top:3px}
 .jl em{font-style:normal;font-weight:700;font-size:16px}.jl .f{color:#ff9470}.jl .w{color:#f0c34c}.jl .c{color:#b9d9a5}
-.note{margin-top:14px;background:#1f1b12;border-radius:6px;padding:16px 18px;font-size:16px}
 @media(max-width:700px){.jl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band jobs" id="jobs-now"><div class="in">
   <div class="jh"><h2>Is AI replacing jobs yet?</h2><div class="dots" id="dots" role="img" aria-label="Six signals: one flagged, one close to its line, four clear"></div></div>
-  <p class="lead">Mostly not yet. One of six warning signals is flagged (young workers) and one is close (ages 35–40). Three or more flags would mean it’s spreading.</p>
+  <p class="lead">Mostly not yet. One of six warning signs is flagged. Three would mean it’s spreading.</p>
   <div class="jl" id="jobs"></div>
-  <p class="note"><b>Why “layoffs blamed on AI” isn’t one of the six:</b> it swings too much to trust. It went from 1,265 cuts in October to 20,992 in November. If a company mentions AI at all, its whole layoff can be counted. <a href="https://xenospectrum.com/en/ai-job-cut-plans-challenger-november/">How it’s counted</a></p>
 </div></section>
 
 <style>
@@ -174,7 +171,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
 </style>
 <section class="band"><div class="in">
   <h2>Five questions behind the dial</h2>
-  <p class="lead">Each one can point forward or back, so a slowdown shows up as clearly as a boom. Tap a question for its numbers.</p>
+  <p class="lead">Tap a question for its numbers.</p>
   <div class="ends" aria-hidden="true"><span><i style="font-style:normal">Back</i><i style="font-style:normal">Ahead</i></span></div>
   <div class="gs" id="gauges"></div>
 </div></section>
@@ -196,12 +193,12 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
 </style>
 <section class="band y27" id="y27"><div class="in">
   <h2>What to expect in 2027</h2>
-  <p class="lead">These are other people’s forecasts, and forecasts miss. Each one gets checked here as the year goes on.</p>
+  <p class="lead">These are other people’s forecasts, and forecasts miss.</p>
   <table class="ft"><thead><tr><th>What</th><th>Now</th><th>2027 forecast</th><th>Whose guess</th></tr></thead><tbody id="ft"></tbody></table>
-  <p style="margin-top:16px">Total US jobs in 2027 are expected to be about level with 2025 (+0.2%), according to <a href="https://www.metaculus.com/labor-hub/">the same Metaculus forecasters</a>.</p>
+  <p style="margin-top:16px">Total US jobs are expected to stay about level with 2025 (+0.2%). <a href="https://www.metaculus.com/labor-hub/">Metaculus</a></p>
   <h3>Dates to watch</h3>
   <ul class="dt" id="dt"></ul>
-  <p class="src" style="margin-top:14px"><a href="https://www.bls.gov/schedule/2027/">Government release dates</a>. Company earnings dates are the usual timing, not confirmed.</p>
+  <p class="src" style="margin-top:14px"><a href="https://www.bls.gov/schedule/2027/">Government release dates</a>. Earnings timing isn’t confirmed.</p>
 </div></section>
 
 <style>
@@ -218,36 +215,36 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
 </style>
 <section class="band"><div class="in">
   <h2>Three ways it could go</h2>
-  <p class="lead">When 69 economists were asked how fast AI will progress by 2030, they gave these odds. Their “slow” still has AI improving, so it’s milder than a stall.</p>
+  <p class="lead">How fast will AI progress by 2030? 69 economists gave these odds. Their “slow” is milder than a stall.</p>
   <div class="odds" role="img" aria-label="Economists' odds for AI progress by 2030: slow 39%, moderate 47%, rapid 14%"><span style="flex:39;background:#8cbcf0">Slow 39%</span><span style="flex:47;background:#dfae2f">Moderate 47%</span><span style="flex:14;background:#f2a88f"><span class="w">Rapid </span>14%</span></div>
   <p class="src" style="margin-top:8px"><span class="k">Left to right: slow, moderate, rapid. </span><a href="https://forecastingresearch.substack.com/p/forecasting-the-economic-effects-of-ai">Forecasting Research Institute, Mar 2026</a></p>
   <div class="road" id="road">
     <details style="--c:#4d86c6"><summary><h3>Stall</h3><i aria-hidden="true">+</i></summary>
-      <p>Investors pull back, companies stop rolling AI out, and today’s tools stay useful but stop changing much.</p>
-      <p class="h">You’d see</p><ul><li>Big Tech cutting its spending plans</li><li>Business use flat or falling for months</li><li>New models that feel like the old ones</li></ul>
-      <p class="h">Already visible</p><p>Business use has barely moved since October, and cash is tight at the biggest spenders.</p></details>
+      <p>Investors pull back, and today’s tools stop changing much.</p>
+      <p class="h">You’d see</p><ul><li>Big Tech cutting its spending plans</li><li>Business use flat for months</li></ul>
+      <p class="h">Already visible</p><p>Flat business use since October, and tight cash at the biggest spenders.</p></details>
     <details open style="--c:#dfae2f"><summary><h3>Steady spread</h3><span class="here">We are here</span><i aria-hidden="true">+</i></summary>
-      <p>AI keeps improving, and work changes task by task. Fewer beginners get hired, but there are no mass layoffs.</p>
-      <p class="h">You’d see</p><ul><li>Business use climbing a few points at a time</li><li>Unemployment staying near 4–4.5%</li><li>Experienced workers keeping their jobs</li></ul>
-      <p class="h">Already visible</p><p>Unemployment is 4.0%, and jobs for ages 35–40 are still growing slightly. Big banks expect the US economy to grow 1.9% to 2.5% in 2027. <a href="https://news.bgov.com/artificial-intelligence/wall-street-sees-us-growth-slowing-in-2027-as-ai-boom-fades">Source</a></p></details>
+      <p>Work changes task by task. Fewer beginners get hired, but there are no mass layoffs.</p>
+      <p class="h">You’d see</p><ul><li>Unemployment staying near 4–4.5%</li><li>Experienced workers keeping their jobs</li></ul>
+      <p class="h">Already visible</p><p>Unemployment is 4.0%, and jobs for ages 35–40 are still growing slightly.</p></details>
     <details style="--c:#c9512e"><summary><h3>Take-off</h3><i aria-hidden="true">+</i></summary>
-      <p>AI starts finishing whole jobs, not only tasks. Ordinary companies grow without hiring, and cuts reach experienced staff.</p>
-      <p class="h">You’d see</p><ul><li>Job losses spreading to people over 35</li><li>Sales per worker jumping outside Big Tech</li><li>Three or more job signals flagged</li></ul>
-      <p class="h">Already visible</p><p>The length of task AI can handle is doubling about every four months.</p></details>
+      <p>AI finishes whole jobs, not only tasks, and cuts reach experienced staff.</p>
+      <p class="h">You’d see</p><ul><li>Job losses spreading to people over 35</li><li>Sales per worker jumping outside Big Tech</li></ul>
+      <p class="h">Already visible</p><p>The length of task AI can handle doubles about every four months.</p></details>
   </div>
 </div></section>
 
 <style>
 .brk{background:var(--pale)}.bl{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 44px}
-.bl p{margin-top:4px}@media(max-width:760px){.bl{grid-template-columns:minmax(0,1fr);gap:0}.bl details{border-top:1px solid var(--line);padding:11px 0}}
+.bl p{margin-top:4px}@media(max-width:760px){.bl{grid-template-columns:minmax(0,1fr);gap:18px}}
 </style>
 <section class="band brk"><div class="in">
   <h2>What could slow it down</h2>
   <div class="bl">
-    <details class="m"><summary><h3>Neighbors saying no</h3></summary><p>232 US data center projects were paused, canceled or withdrawn from January to November. Local opposition was behind 62% of them; power shortages, 3%. <a href="https://modoenergy.com/research/us-data-center-cancellations-local-opposition-2026">Source</a></p></details>
-    <details class="m"><summary><h3>Money running short</h3></summary><p>The biggest AI spenders have little cash left over after building, and their borrowing costs are rising. <a href="https://finimize.com/content/ai-bubble-dashboard-december-2026-update">Source</a></p></details>
-    <details class="m"><summary><h3>Rules still unsettled</h3></summary><p>In late November, Congress was still arguing over whether federal AI rules should override state ones. <a href="https://news.bgov.com/artificial-intelligence/democrats-push-to-shield-state-ai-rules-turning-tables-on-gop">Source</a></p></details>
-    <details class="m"><summary><h3>AI’s weak spot: judgment</h3></summary><p>In one test of judging written arguments, every public AI model trailed experts who had spent 15 minutes on it. Much of real work has no clear right answer either. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Source</a></p></details>
+    <div><h3>Neighbors saying no</h3><p>232 US data center projects were paused or dropped from January to November, 62% over local opposition. <a href="https://modoenergy.com/research/us-data-center-cancellations-local-opposition-2026">Source</a></p></div>
+    <div><h3>Money running short</h3><p>The biggest spenders have little cash left, and borrowing costs are rising. <a href="https://finimize.com/content/ai-bubble-dashboard-december-2026-update">Source</a></p></div>
+    <div><h3>Rules still unsettled</h3><p>In late November, Congress was still arguing over federal versus state AI rules. <a href="https://news.bgov.com/artificial-intelligence/democrats-push-to-shield-state-ai-rules-turning-tables-on-gop">Source</a></p></div>
+    <div><h3>AI’s weak spot: judgment</h3><p>In one test of judging written arguments, every public AI model trailed experts. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">Source</a></p></div>
   </div>
 </div></section>
 
@@ -262,7 +259,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}.src a{white-space:nowrap}
 </style>
 <section class="band" id="you"><div class="in">
   <h2>What this means for you</h2>
-  <p class="lead">Pick what fits. The steps are our suggestions, and they make sense on any of the three paths.</p>
+  <p class="lead">Pick what fits. The steps are our suggestions.</p>
   <div class="pick" id="pick" role="group" aria-label="Your situation"></div>
   <div aria-live="polite"><p id="fact"></p><ul id="tips"></ul></div>
 </div></section>
@@ -275,10 +272,10 @@ footer{background:var(--blk);color:#c9bfa6;font-size:15px}
 <section class="band how"><div class="in">
   <details class="m"><summary><h2>How the dial works</h2></summary>
   <div class="c">
-    <div><p>Each of the five questions has two signals. A signal scores +1 past its “ahead” line, −1 past its “back” line, and 0 in between, so each question lands between −2 and +2.</p>
-    <p>The five are added up. +6 or more is take-off, −6 or less is a stall, and anything between is steady spread. <b>December’s total is <span id="tot"></span>.</b></p></div>
-    <div><p><b>What to keep in mind.</b> The numbers come from the linked sources. The lines are our own judgment. They stay fixed from month to month, so the dial can’t be nudged.</p>
-    <p>Some sources update monthly and some every three months. An older number stays, with its date, until a new one comes out.</p></div>
+    <div><p>Each question has two signals. Each scores +1 past its “ahead” line, −1 past its “back” line, and 0 in between.</p>
+    <p>+6 or more in total is take-off, −6 or less is a stall, and anything between is steady spread. <b>December’s total is <span id="tot"></span>.</b></p></div>
+    <div><p>The numbers come from the linked sources. The lines are our own judgment, and they stay fixed from month to month.</p>
+    <p>An older number stays, with its date, until a new one comes out.</p></div>
   </div></details>
 </div></section>
 
@@ -306,7 +303,7 @@ footer{background:var(--blk);color:#c9bfa6;font-size:15px}
       <button type="submit">Subscribe</button><p class="err" role="alert"></p>
     </form></div>
   <div id="consultation"><h2>Ask for a consultation</h2>
-    <p>Want help using AI at work or in your business? Tell us what you’re trying to do, and we’ll reply by email to set up a time.</p>
+    <p>Tell us what you’re trying to do with AI. We’ll reply by email to set up a time.</p>
     <form action="/api/contact" method="POST" data-done="Request sent. We’ll reply by email.">
       <input type="hidden" name="topic" value="Consultation">
       <label>Name (optional)<input id="conName" name="name" autocomplete="name" maxlength="100"></label>
@@ -325,9 +322,9 @@ const $=i=>document.getElementById(i),L=(h,t)=>`<a href="${h}">${t}</a>`,
 ST='https://digitaleconomy.stanford.edu/app/uploads/2026/12/AIEI_MU_Dec26.pdf',ME='https://metr.org/blog/2026-11-20-q4-2026-capability-update/',CE='https://remotelaws.com/statistics/ai-use-by-businesses/',MC='https://www.metaculus.com/labor-hub/',NY='https://www.newyorkfed.org/research/college-labor-market',CB='https://cbsnews.com/news/ai-spending-growth-2027-economy-401k';
 
 $('new').innerHTML=[
-['Business use of AI','25.0% → 24.7%','Flat over the past month. It had climbed most of the year.',CE,'Census, Nov'],
-['Young workers in AI-exposed jobs','−4.0% → −4.2%','Slightly worse. This compares each month with a year before.',ST,'Stanford and ADP, Nov'],
-['Layoffs blamed on AI','1,265 → 20,992','A big jump, but this count swings wildly, so it isn’t scored here.','https://xenospectrum.com/en/ai-job-cut-plans-challenger-november/','Challenger, Nov']
+['Business use of AI','25.0% → 24.7%','Flat, after climbing most of the year.',CE,'Census, Nov'],
+['Young workers in AI-exposed jobs','−4.0% → −4.2%','Slightly worse. Change from a year before.',ST,'Stanford and ADP, Nov'],
+['Layoffs blamed on AI','1,265 → 20,992','Too jumpy to trust: if a company mentions AI, its whole layoff can count.','https://xenospectrum.com/en/ai-job-cut-plans-challenger-november/','Challenger, Nov']
 ].map(n=>`<div><p class="n">${n[0]}</p><b>${n[1]}</b><p>${n[2]}</p><p class="src" style="margin-top:6px">${L(n[3],n[4])}</p></div>`).join('');
 
 $('hb').innerHTML=[['Mar 2025',1,'1 hour'],['Aug 2025',2.28,'2¼ hours'],['Nov 2026',27,'27 hours']].map(b=>`<div class="r"><span>${b[0]}</span><span class="t"><i style="width:calc((100% - 78px)*${b[1]/27})"></i>${b[2]}</span></div>`).join('');
@@ -352,53 +349,53 @@ sv.onpointerleave=()=>{tip.hidden=true;$('hd').setAttribute('visibility','hidden
 const ro=new ResizeObserver(()=>{if(sv.clientWidth!==W)draw()});ro.observe(sv);draw();
 
 const J=[
-['f','Flagged','Young workers in AI-exposed jobs','−4.2%','Ages 22–25, compared with a year ago. Flag: a drop of 3% or more.',ST,'Stanford and ADP, Nov'],
-['w','Close','Workers aged 35–40','+0.2%','Barely growing. Flag: any drop, because that means it’s moving up the ladder.',ST,'Stanford and ADP, Nov'],
-['c','Clear','Hiring in office-type services','4.4%','New hires as a share of staff, same as a year ago and up from 4.0% in July. Flag: below 4%.','https://www.bls.gov/news.release/archives/jolts_12012026.htm','BLS, Oct'],
-['c','Clear','The mix of jobs people do','No AI effect','Yale’s researchers can’t yet see AI in it. Flag: they say they can.','https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market','Yale Budget Lab, Dec 1'],
-['c','Clear','Recent college grads out of work','5.2%','About 1 point above everyone else. Flag: a gap of 2 points.',NY,'NY Fed, Q3'],
-['c','Clear','Everyone out of work','4.0%','Down from 4.5% a year ago, partly because some people stopped looking. Flag: up half a point from its low.','https://www.bls.gov/news.release/empsit.htm','BLS, Nov']];
+['f','Flagged','Young workers in AI-exposed jobs','−4.2%','Ages 22–25, over a year. Flag: a drop of 3% or more.',ST,'Stanford and ADP, Nov'],
+['w','Close','Workers aged 35–40','+0.2%','Barely growing over a year. Flag: any drop.',ST,'Stanford and ADP, Nov'],
+['c','Clear','Hiring in office-type services','4.4%','New hires as a share of staff, same as a year ago. Flag: below 4%.','https://www.bls.gov/news.release/archives/jolts_12012026.htm','BLS, Oct'],
+['c','Clear','The mix of jobs people do','No AI effect','Yale researchers can’t see AI in it yet. Flag: they can.','https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market','Yale Budget Lab, Dec 1'],
+['c','Clear','Recent college grads out of work','5.2%','About 1 point above everyone else. Flag: 2 points.',NY,'NY Fed, Q3'],
+['c','Clear','Everyone out of work','4.0%','Down from 4.5% a year ago, partly because some people stopped looking. Flag: half a point above its low.','https://www.bls.gov/news.release/empsit.htm','BLS, Nov']];
 $('dots').innerHTML=J.map(j=>`<i class="${j[0]}"></i>`).join('');
 $('jobs').innerHTML=J.map(j=>`<details class="m"><summary><div class="r"><h3>${j[2]}</h3><b>${j[3]}</b></div><em class="${j[0]}">${j[1]}</em></summary><p>${j[4]}</p><p class="src">${L(j[5],j[6])}</p></details>`).join('');
 
 const P={1:['up','▲ Ahead'],0:['mx','◆ In between'],'-1':['dn','▼ Back']},N={2:'Pushing ahead',1:'Leaning ahead',0:'Pulled both ways','-1':'Leaning back','-2':'Pulling back'};
 const G=[
-{q:'Is AI getting better?',a:'Yes, and quickly. It’s also getting much cheaper.',w:'This is the engine. If it slows, everything below it slows later.',x:[
- {n:'Speed of improvement',v:'Doubling every 3.6 months',t:'That’s how fast the length of task AI can finish is growing. METR sees no clear speeding up or slowing down across its wider set of tests.',l:'Ahead under 5 months. Back over 9.',p:1,h:ME,o:'METR, Nov 2026'},
- {n:'Cost of the same quality',v:'About 13× cheaper a year',t:'An average since 2023. Prices fall fastest right after a breakthrough and slow to about 5× a year two years later.',l:'Ahead above 10×. Back below 3×.',p:1,h:'https://epoch.ai/publications/the-plunging-price-of-thought',o:'Epoch AI, Sep 2026'}]},
-{q:'Are people really using it?',a:'More businesses are, though growth went flat in October. Worker surveys disagree.',w:'AI only changes daily life if people use it.',x:[
- {n:'US businesses using AI',v:'24.7%',t:'Up from 20.6% six months earlier. Three more flat months would drop this to “in between.”',l:'Ahead if up 2+ points in six months. Back if flat or down.',p:1,h:CE,o:'Census survey, Dec 17'},
- {n:'Workers using AI on the job',v:'40.5% or 53%',t:'One survey of generative AI fell from 45% in May to 40.5% in August. Gallup, which counts any AI tool, rose from 52% to 53%.',l:'Ahead if both rise. Back if both fall.',p:0,h:ST,o:'Both in Stanford’s Dec update'}]},
-{q:'Is the money still flowing?',a:'Yes, in huge amounts, but the spenders are running low on cash.',w:'If the money dries up, a stall gets much more likely.',x:[
- {n:'Big Tech spending planned for 2027',v:'$1.2 trillion',t:'A Goldman Sachs estimate, up 54% from about $800 billion in 2026.',l:'Ahead if up 20%+. Back if flat or cut.',p:1,h:CB,o:'CBS News, Dec 17'},
- {n:'Cash left after building',v:'3.6% of sales',t:'The lowest for the big spenders since these records began in 2011.',l:'Ahead above 15%. Back below 5%.',p:-1,h:'https://www.mobileworldlive.com/ai-cloud/ai-spending-spree-closes-in-on-1-trillion/',o:'MTN data, Q3 2026'}]},
-{q:'Is it paying off?',a:'Maybe. The economy looks more productive, but most companies can’t show it yet.',z:'No clear sign',w:'This is the difference between a boom and a bubble.',x:[
- {n:'US output per hour worked',v:'+2.4% in a year',t:'The latest quarter was the strongest since 2020. The data can’t say how much of that is AI.',l:'Ahead above 2.5%. Back below 1.5%.',p:0,h:'https://www.bls.gov/news.release/prod2.htm',o:'BLS, Q3 2026'},
- {n:'Sales per worker outside Big Tech',v:'Flat',t:'About $525,000 at the other 493 companies in the S&P 500. It’s rising at the seven tech giants.',l:'Ahead if up 3%+ in a year. Back if falling.',p:0,h:'https://www.apollo.com/institutional/insights-news/insights/daily-spark/no-signs-of-ai-payoff-outside-the-tech-sector',o:'Apollo, Oct 2026'}]},
-{q:'Is it changing jobs?',a:'For people starting out, it looks that way. For most others, not clearly.',w:'“Ahead” here means more disruption, not better news. These two also sit in the jobs tracker above.',x:[
- {n:'Ages 22–25 in the most AI-exposed jobs',v:'−4.2% in a year',t:'It was −3.9% six months ago. In the least exposed jobs the drop is 1.3%, so the gap is about 3 points.',l:'Ahead at −3% or worse. Back if growing.',p:1,h:ST,o:'Stanford and ADP, Nov 2026'},
- {n:'Ages 35–40',v:'+0.2% in a year',t:'Still growing, but only just. A drop here would mean the damage is spreading.',l:'Ahead below 0%. Back above 1%.',p:0,h:ST,o:'Stanford and ADP, Nov 2026'}]}];
+{q:'Is AI getting better?',a:'Yes, quickly. It’s also much cheaper.',x:[
+ {n:'Speed of improvement',v:'Doubling every 3.6 months',t:'How fast the length of task AI can finish is growing.',l:'Ahead under 5 months. Back over 9.',p:1,h:ME,o:'METR, Nov 2026'},
+ {n:'Cost of the same quality',v:'About 13× cheaper a year',t:'An average since 2023.',l:'Ahead above 10×. Back below 3×.',p:1,h:'https://epoch.ai/publications/the-plunging-price-of-thought',o:'Epoch AI, Sep 2026'}]},
+{q:'Are people really using it?',a:'More businesses are, but growth went flat in October.',x:[
+ {n:'US businesses using AI',v:'24.7%',t:'Up from 20.6% six months earlier.',l:'Ahead if up 2+ points in six months. Back if flat or down.',p:1,h:CE,o:'Census survey, Dec 17'},
+ {n:'Workers using AI on the job',v:'40.5% or 53%',t:'Surveys disagree. Generative AI use fell from 45% to 40.5%. Gallup, which counts any AI tool, rose from 52% to 53%.',l:'Ahead if both rise. Back if both fall.',p:0,h:ST,o:'Both in Stanford’s Dec update'}]},
+{q:'Is the money still flowing?',a:'Yes, but the big spenders are running low on cash.',x:[
+ {n:'Big Tech spending planned for 2027',v:'$1.2 trillion',t:'A Goldman Sachs estimate, up from about $800 billion in 2026.',l:'Ahead if up 20%+. Back if flat or cut.',p:1,h:CB,o:'CBS News, Dec 17'},
+ {n:'Cash left after building',v:'3.6% of sales',t:'The big spenders’ lowest since records began in 2011.',l:'Ahead above 15%. Back below 5%.',p:-1,h:'https://www.mobileworldlive.com/ai-cloud/ai-spending-spree-closes-in-on-1-trillion/',o:'MTN data, Q3 2026'}]},
+{q:'Is it paying off?',a:'Maybe. Most companies can’t show it yet.',z:'No clear sign',x:[
+ {n:'US output per hour worked',v:'+2.4% in a year',t:'The data can’t say how much of that is AI.',l:'Ahead above 2.5%. Back below 1.5%.',p:0,h:'https://www.bls.gov/news.release/prod2.htm',o:'BLS, Q3 2026'},
+ {n:'Sales per worker outside Big Tech',v:'Flat',t:'It’s rising only at the seven tech giants.',l:'Ahead if up 3%+ in a year. Back if falling.',p:0,h:'https://www.apollo.com/institutional/insights-news/insights/daily-spark/no-signs-of-ai-payoff-outside-the-tech-sector',o:'Apollo, Oct 2026'}]},
+{q:'Is it changing jobs?',a:'For people starting out, it looks that way. For most others, not clearly.',w:'“Ahead” here means more disruption, not better news.',x:[
+ {n:'Ages 22–25 in the most AI-exposed jobs',v:'−4.2% in a year',t:'In the least exposed jobs, the drop is 1.3%.',l:'Ahead at −3% or worse. Back if growing.',p:1,h:ST,o:'Stanford and ADP, Nov 2026'},
+ {n:'Ages 35–40',v:'+0.2% in a year',t:'A drop here would mean the damage is spreading.',l:'Ahead below 0%. Back above 1%.',p:0,h:ST,o:'Stanford and ADP, Nov 2026'}]}];
 let tot=0;
-$('gauges').innerHTML=G.map(g=>{const s=g.x[0].p+g.x[1].p;tot+=s;return `<details><summary><div><h3>${g.q}</h3><p>${g.a}</p></div><span class="st"><span class="sc" aria-hidden="true">${[-2,-1,0,1,2].map(k=>`<i class="${k===s?(s>0?'u':s<0?'d':'m'):''}"></i>`).join('')}</span>${s===0&&g.z||N[s]}</span><i aria-hidden="true">+</i></summary><div class="two">${g.x.map(x=>`<div><p class="n">${x.n}</p><big>${x.v}</big><p>${x.t}</p><p class="src"><b class="${P[x.p][0]}">${P[x.p][1]}.</b> ${x.l}</p><p class="src">${L(x.h,x.o)}</p></div>`).join('')}<p class="wide">${g.w}</p></div></details>`}).join('');
+$('gauges').innerHTML=G.map(g=>{const s=g.x[0].p+g.x[1].p;tot+=s;return `<details><summary><div><h3>${g.q}</h3><p>${g.a}</p></div><span class="st"><span class="sc" aria-hidden="true">${[-2,-1,0,1,2].map(k=>`<i class="${k===s?(s>0?'u':s<0?'d':'m'):''}"></i>`).join('')}</span>${s===0&&g.z||N[s]}</span><i aria-hidden="true">+</i></summary><div class="two">${g.x.map(x=>`<div><p class="n">${x.n}</p><big>${x.v}</big><p>${x.t}</p><p class="src"><b class="${P[x.p][0]}">${P[x.p][1]}.</b> ${x.l}</p><p class="src">${L(x.h,x.o)}</p></div>`).join('')}${g.w?`<p class="wide">${g.w}</p>`:''}</div></details>`}).join('');
 $('tot').textContent=(tot>0?'+':tot<0?'−':'')+Math.abs(tot);
 
 $('ft').innerHTML=[
-['Longest task AI can finish','27 hours','more than three workdays','200 hours','by July, about five workweeks',L(ME,'METR'),'if today’s trend simply continues'],
-['US businesses using AI','24.7%','','29.0%','by June',L(CE,'Businesses themselves'),'their own plans for the next six months'],
+['Longest task AI can finish','27 hours','','200 hours','by July',L(ME,'METR'),'if the trend holds'],
+['US businesses using AI','24.7%','','29.0%','by June',L(CE,'Businesses themselves'),'their own plans'],
 ['Big Tech spending in a year','$800 billion','in 2026','$1.2 trillion','in 2027',L(CB,'Goldman Sachs'),''],
-['Recent college grads out of work','5.2%',L(NY,'NY Fed')+', July–Sept','6.4%','for the year',L(MC,'Metaculus'),'a crowd of forecasters']
+['Recent college grads out of work','5.2%',L(NY,'NY Fed')+', July–Sept','6.4%','for the year',L(MC,'Metaculus'),'crowd forecast']
 ].map(f=>{const s=t=>t?`<small>${t}</small>`:'';return `<tr><td class="q">${f[0]}</td><td data-l="Now"><span class="big">${f[1]}</span>${s(f[2])}</td><td data-l="2027 forecast"><span class="big">${f[3]}</span>${s(f[4])}</td><td class="s">${f[5]}${s(f[6])}</td></tr>`}).join('');
 
-$('dt').innerHTML=[['Jan 5','Hiring in November','Is office-type hiring still above 4%?'],['Jan 8','December jobs report','Is unemployment still under 4.5%?'],['Late January','Big Tech earnings','Do 2027 spending plans hold?'],['Feb 4','Productivity for late 2026','Is output per hour up more than 2.5%?']].map(d=>`<li><b>${d[0]}</b>${d[1]}<span class="l">${d[2]}</span></li>`).join('');
+$('dt').innerHTML=[['Jan 5','Office-type hiring, November','Still above 4%?'],['Jan 8','Unemployment, December','Still under 4.5%?'],['Late January','Big Tech earnings','Do spending plans hold?'],['Feb 4','Output per hour, late 2026','Up more than 2.5%?']].map(d=>`<li><b>${d[0]}</b>${d[1]}<span class="l">${d[2]}</span></li>`).join('');
 
-const mq=matchMedia('(min-width:761px)'),fold=()=>{for(const d of document.querySelectorAll('details.m,.road details')){if(mq.matches)d.open=true;d.firstElementChild.tabIndex=mq.matches?-1:0}};mq.addEventListener('change',fold);fold();
+const mq=matchMedia('(min-width:761px)'),fold=()=>{for(const d of document.querySelectorAll('.road details')){if(mq.matches)d.open=true;d.firstElementChild.tabIndex=mq.matches?-1:0}};mq.addEventListener('change',fold);fold();
 
 const T={
-'I work in an office':[`Jobs held by people aged 35–40 are up 0.2% over the year. For ages 22 to 34 they’re down 2.2% to 3.1%. (${L(ST,'Stanford and ADP')})`,['List your repeat tasks','Reports, summaries and data entry are the easiest to hand over. Know how much of your week they fill.'],['Let AI do one, then check it','Being the person who can direct AI and catch its mistakes is a safer place to stand.'],['Lean into judgment','Decisions with no clear right answer, and the trust of people you work with, are where AI is weakest.']],
-'I’m a student or new grad':[`Unemployment for recent grads is ${L(NY,'5.2%')}, and forecasters expect ${L(MC,'6.4% in 2027')}.`,['Expect a tougher first step','Starter jobs are where the drop shows up. It’s the market, not only you.'],['Show finished work','A project someone can open says more than a line on a resume.'],['Ask how juniors are trained','Good employers still teach beginners. Ask about it in the interview.']],
-'I’m a parent':[`Jobs for ages 22–25 are down 4.2% in the work AI touches most and 1.3% in the work it touches least. (${L(ST,'Stanford and ADP')})`,['Teach checking, not only using','Have kids find what an AI answer got wrong. That habit will outlast any one tool.'],['Value real experience early','With fewer starter jobs, part-time work and projects count for more.'],['Don’t pick a major from a headline','The numbers move every month. Broad skills hold up on all three paths.']],
-'I run a small business':[`About a quarter of US businesses use AI, and the same quality gets roughly ${L('https://epoch.ai/publications/the-plunging-price-of-thought','13 times cheaper a year')}.`,['Start with one boring task','Quotes, follow-ups or scheduling. Measure the time saved before adding more.'],['Avoid long contracts','Prices keep dropping, so stay free to switch.'],['Keep a person on the final check','Especially for anything a customer sees or signs.']],
-'I work with my hands':[`AI is used at 15.6% of construction firms and 12.0% of hotels and restaurants, against 48.7% of information firms. (${L(CE,'Census')})`,['You have more time to adjust','AI is reaching your field later than office work. Use the time to learn one tool.'],['Hand over the paperwork','Estimates, invoices and scheduling are the easy wins.'],['Keep your hands-on edge','Work that means showing up, fixing and building is hard to do from a screen.']]};
+'I work in an office':[`Jobs held by ages 35–40 are up 0.2% over the year. Ages 22 to 34 are down 2.2% to 3.1%. (${L(ST,'Stanford and ADP')})`,['List your repeat tasks','Reports, summaries and data entry are the easiest to hand over.'],['Let AI do one, then check it','Be the person who catches its mistakes.'],['Lean into judgment','AI is weakest where there’s no clear right answer.']],
+'I’m a student or new grad':[`Unemployment for recent grads is ${L(NY,'5.2%')}. Forecasters expect ${L(MC,'6.4% in 2027')}.`,['Expect a tougher first step','It’s the market, not only you.'],['Show finished work','A project someone can open beats a line on a resume.'],['Ask how juniors are trained','Good employers still teach beginners.']],
+'I’m a parent':[`Jobs for ages 22–25 are down 4.2% in the work AI touches most, and 1.3% in the work it touches least. (${L(ST,'Stanford and ADP')})`,['Teach checking, not only using','Have kids find what an AI answer got wrong.'],['Value real experience early','Part-time work and projects count for more now.'],['Don’t pick a major from a headline','The numbers move every month.']],
+'I run a small business':[`About a quarter of US businesses use AI, and the same quality gets roughly ${L('https://epoch.ai/publications/the-plunging-price-of-thought','13 times cheaper a year')}.`,['Start with one boring task','Try quotes or scheduling, and measure the time saved.'],['Avoid long contracts','Prices keep dropping, so stay free to switch.'],['Keep a person on the final check','Especially for anything a customer sees or signs.']],
+'I work with my hands':[`AI is used at 15.6% of construction firms, against 48.7% of information firms. (${L(CE,'Census')})`,['You have more time to adjust','Use it to learn one tool.'],['Hand over the paperwork','Estimates and invoices are the easy wins.'],['Keep your hands-on edge','Fixing and building is hard to do from a screen.']]};
 const show=k=>{$('pick').innerHTML=Object.keys(T).map((n,i)=>`<button type="button" id="p${i}" aria-pressed="${n===k}">${n}</button>`).join('');$('fact').innerHTML=T[k][0];$('tips').innerHTML=T[k].slice(1).map(t=>`<li><b>${t[0]}</b>${t[1]}</li>`).join('')};
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const id=b.id;show(b.textContent);$(id).focus()}});
 show('I work in an office');
