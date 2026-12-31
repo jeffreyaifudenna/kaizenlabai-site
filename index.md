@@ -13,7 +13,7 @@ KaizenLabAI is an AI lab applying kaizen (continuous, incremental improvement) t
 - [Where AI is heading](https://www.kaizenlabai.com/where-ai-is-heading/): a monthly plain-English report on whether AI is speeding up or stalling, whether it is replacing jobs, and what to expect in 2027, with a source for every number
 - [Bots](https://www.kaizenlabai.com/bots/): live counts of bots that visited this site
 
-On the page, the logo opens a lab remote: Kaizen (a get-better-every-day game), Draw, Kintsugi, Zen, X-ray (the code behind the page), Bot radar, Terminal, Zenkai (a pocket sampler), Tapzen (tap out written rhythms against a metronome), Train (a dot that learns a maze you draw, by trial and error) and Stats (live site numbers).
+On the page, the logo opens a lab remote: Kaizen (a get-better-every-day game), Draw, Kintsugi, Zen, X-ray (the code behind the page), Bot radar, Terminal, Zenkai (a pocket sampler), Tapzen (tap out written rhythms against a metronome), Train (a dot that learns a maze you draw, by trial and error), Stats (live site numbers) and Open Source (links to the code).
 
 - YouTube: https://www.youtube.com/@ZenThePetRock
 - LLM summary: https://www.kaizenlabai.com/llms.txt
