@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "days": [
+    {
+      "date": "2027-01-01",
+      "stories": [
+        {
+          "title": "China’s draft AI law could force companies to destroy an AI system",
+          "source": "The Next Web",
+          "published": "2027-01-01",
+          "kind": "Policy",
+          "status": "confirmed",
+          "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
+          "summary": "China published the full text of its draft AI law, open for comment until January 29. The most serious violations could bring fines of up to 10 million yuan, about $1.5 million, or an order to shut down or destroy the system. It also covers foreign companies offering AI in China.",
+          "why": "The draft would give some liability protection to developers who release free, open-source models and explain the risks. That matters if you build on Chinese open-weight models, though the text can still change."
+        },
+        {
+          "title": "Introducing Grok 5",
+          "source": "SpaceX Super Intelligence",
+          "published": "2026-12-31",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://spacexsi.com/news/grok-5",
+          "summary": "SpaceX launched Grok 5 in beta, aimed at coding, engineering and knowledge work. Its own post lists a score of 60 on the Artificial Analysis index, up from 34 for Grok 4.7 but behind Claude Opus 5.6 and GPT-6.3 Astra. Users must apply to join.",
+          "why": "Another lab is now close to the top models, which gives builders more choice. Some of the headline results come from SpaceX and Tesla's own tests, so try it on your own work before switching."
+        },
+        {
+          "title": "Introducing River-1-Base",
+          "source": "River AI",
+          "published": "2026-12-31",
+          "kind": "Build",
+          "status": "confirmed",
+          "url": "https://river.ai/river-1-base",
+          "summary": "River AI released River-1-Base, an open-weight model with 2.66 trillion parameters and a 1 million token context window. The company says four people built it in about 60 days, with training costing roughly $7.5 million at an example market rate.",
+          "why": "If the cost figures hold up, a small team can now train a very large model. It is a raw base model, not a chatbot, so most builders will want to wait for tuned versions."
+        },
+        {
+          "title": "OpenAI’s gravity proof may settle a 1997 bet against Stephen Hawking",
+          "source": "The Next Web",
+          "published": "2027-01-01",
+          "kind": "Research",
+          "status": "reported",
+          "url": "https://thenextweb.com/news/openais-gravity-proof-may-settle-a-1997-bet-against-stephen-hawking",
+          "summary": "OpenAI posted 55 math papers written by an unreleased AI model. One claims singularities can form outside black holes without fine-tuning, which could decide a bet Hawking made with two physicists. None of the papers has been peer reviewed.",
+          "why": "Checking AI's work is becoming the hard part. About half of these papers have a computer-checked version, but experts still need to confirm the definitions mean what they should."
+        },
+        {
+          "title": "Judge won’t give 25 ex-Meta workers their jobs back in AI layoffs case",
+          "source": "The Next Web",
+          "published": "2027-01-01",
+          "kind": "Industry",
+          "status": "confirmed",
+          "url": "https://thenextweb.com/news/meta-ai-layoffs-judge-denies-injunction-25-workers",
+          "summary": "A US judge declined to reinstate 25 former Meta employees who say AI shaped the company's May layoffs in a discriminatory way. He found they had not shown an automated system chose anyone. Meta denies using AI in the layoffs, and the claims continue in arbitration.",
+          "why": "It shows how hard it is to prove AI influenced a decision without records. If you build tools for hiring or reviews, logging how AI was used protects everyone involved."
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "stories": [
@@ -3203,61 +3258,6 @@
           "url": "https://www.wired.com/story/a-defense-contractor-gave-their-personal-ai-agent-access-to-a-secure-pentagon-system/",
           "summary": "WIRED reports, citing anonymous sources, that an Accenture employee connected a personal Claude account to a Pentagon network holding controlled unclassified information so an AI agent could write and deploy code. The agent ran for about two months before it was found. Accenture says an independent investigation found the allegations without merit.",
           "why": "Personal coding agents can slip past procurement bans and contractor security rules, which is the gap federal incident-reporting and supply-chain policy is now trying to close."
-        }
-      ]
-    },
-    {
-      "date": "2026-11-01",
-      "stories": [
-        {
-          "title": "Judge allows NAACP lawsuit over xAI data center pollution to move forward",
-          "source": "TechCrunch",
-          "published": "2026-10-31",
-          "kind": "Policy",
-          "status": "reported",
-          "url": "https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/",
-          "summary": "A federal judge refused to dismiss a Clean Air Act suit accusing xAI of running at least 35 gas turbines at its Memphis-area Colossus site without air permits. She rejected xAI's claim that the turbines are mobile and exempt.",
-          "why": "Permitting and pollution rules are becoming a real constraint on where AI compute can be built and how fast, not just a local nuisance."
-        },
-        {
-          "title": "OpenAI reportedly lowers funding target for new round",
-          "source": "TechCrunch",
-          "published": "2026-10-31",
-          "kind": "Industry",
-          "status": "reported",
-          "url": "https://techcrunch.com/2026/10/31/openai-reportedly-lowers-funding-target-for-new-round/",
-          "summary": "TechCrunch relays reports that OpenAI cut its target to $20 billion from an earlier $30 billion. The Wall Street Journal says $11 billion is secured so far and some large investors were lukewarm. OpenAI had not yet commented.",
-          "why": "Investor caution on AI spending could affect how aggressively labs price and expand. The figures are second-hand, via the FT and WSJ."
-        },
-        {
-          "title": "Anthropic expected to receive high 'junk' rating from credit agencies following IPO, FT report says",
-          "source": "TechCrunch",
-          "published": "2026-10-30",
-          "kind": "Industry",
-          "status": "reported",
-          "url": "https://techcrunch.com/2026/10/30/anthropic-expected-to-receive-high-junk-rating-from-credit-agencies-following-ipo-report-says/",
-          "summary": "Per the Financial Times, Blackstone told investors it expects a double-B rating for Anthropic after its IPO, lower than an earlier investment-grade forecast. That would make borrowing for compute costlier. Anthropic and Blackstone declined to comment.",
-          "why": "A lab's financing costs shape its compute plans and possibly pricing. This is one report's expectation, not an actual rating."
-        },
-        {
-          "title": "Route and orchestrate models with GitHub Copilot Fusion",
-          "source": "GitHub Changelog",
-          "published": "2026-10-28",
-          "kind": "Build",
-          "status": "confirmed",
-          "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion",
-          "summary": "GitHub made Copilot Fusion generally available. You pick it in the model picker with an effort level, and it chooses models per prompt, using one model, a fallback cascade, or one model critiquing another.",
-          "why": "Automatic routing means less manual model picking in Copilot. Benchmark and cost claims are GitHub's own, so test it on your work."
-        },
-        {
-          "title": "How We Took Over ChatGPT Accounts",
-          "source": "Simon Willison's Weblog",
-          "published": "2026-10-31",
-          "kind": "Research",
-          "status": "reported",
-          "url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
-          "summary": "Parameter Labs describes chaining a message handler, an unsandboxed iframe injection and a permissive content security policy to run script on ChatGPT. Per the post, OpenAI fixed it and paid a bounty.",
-          "why": "A clear example of AI chat apps inheriting classic web security risks when they render user-made HTML. Worth knowing if you let models generate previewable apps."
         }
       ]
     }

@@ -6,7 +6,47 @@
     <atom:link href="https://www.kaizenlabai.com/news/feed.xml" rel="self" type="application/rss+xml"/>
     <description>A short daily digest of AI news, researched and written each morning by an AI task. Every story links to its source.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>China’s draft AI law could force companies to destroy an AI system</title>
+      <link>https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures</link>
+      <guid isPermaLink="false">2027-01-01:China’s draft AI law could force companies to destroy an AI system</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+      <category>Policy</category>
+      <description>China published the full text of its draft AI law, open for comment until January 29. The most serious violations could bring fines of up to 10 million yuan, about $1.5 million, or an order to shut down or destroy the system. It also covers foreign companies offering AI in China.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; The draft would give some liability protection to developers who release free, open-source models and explain the risks. That matters if you build on Chinese open-weight models, though the text can still change. &#8212; The Next Web</description>
+    </item>
+    <item>
+      <title>Introducing Grok 5</title>
+      <link>https://spacexsi.com/news/grok-5</link>
+      <guid isPermaLink="false">2027-01-01:Introducing Grok 5</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>SpaceX launched Grok 5 in beta, aimed at coding, engineering and knowledge work. Its own post lists a score of 60 on the Artificial Analysis index, up from 34 for Grok 4.7 but behind Claude Opus 5.6 and GPT-6.3 Astra. Users must apply to join.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Another lab is now close to the top models, which gives builders more choice. Some of the headline results come from SpaceX and Tesla&#x27;s own tests, so try it on your own work before switching. &#8212; SpaceX Super Intelligence</description>
+    </item>
+    <item>
+      <title>Introducing River-1-Base</title>
+      <link>https://river.ai/river-1-base</link>
+      <guid isPermaLink="false">2027-01-01:Introducing River-1-Base</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <category>Build</category>
+      <description>River AI released River-1-Base, an open-weight model with 2.66 trillion parameters and a 1 million token context window. The company says four people built it in about 60 days, with training costing roughly $7.5 million at an example market rate.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; If the cost figures hold up, a small team can now train a very large model. It is a raw base model, not a chatbot, so most builders will want to wait for tuned versions. &#8212; River AI</description>
+    </item>
+    <item>
+      <title>OpenAI’s gravity proof may settle a 1997 bet against Stephen Hawking [Reported]</title>
+      <link>https://thenextweb.com/news/openais-gravity-proof-may-settle-a-1997-bet-against-stephen-hawking</link>
+      <guid isPermaLink="false">2027-01-01:OpenAI’s gravity proof may settle a 1997 bet against Stephen Hawking</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+      <category>Research</category>
+      <description>OpenAI posted 55 math papers written by an unreleased AI model. One claims singularities can form outside black holes without fine-tuning, which could decide a bet Hawking made with two physicists. None of the papers has been peer reviewed.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Checking AI&#x27;s work is becoming the hard part. About half of these papers have a computer-checked version, but experts still need to confirm the definitions mean what they should. &#8212; The Next Web</description>
+    </item>
+    <item>
+      <title>Judge won’t give 25 ex-Meta workers their jobs back in AI layoffs case</title>
+      <link>https://thenextweb.com/news/meta-ai-layoffs-judge-denies-injunction-25-workers</link>
+      <guid isPermaLink="false">2027-01-01:Judge won’t give 25 ex-Meta workers their jobs back in AI layoffs case</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+      <category>Industry</category>
+      <description>A US judge declined to reinstate 25 former Meta employees who say AI shaped the company&#x27;s May layoffs in a discriminatory way. He found they had not shown an automated system chose anyone. Meta denies using AI in the layoffs, and the claims continue in arbitration.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; It shows how hard it is to prove AI influenced a decision without records. If you build tools for hiring or reviews, logging how AI was used protects everyone involved. &#8212; The Next Web</description>
+    </item>
     <item>
       <title>New York’s AI safety law starts on 1 January, with fines of up to $3M</title>
       <link>https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts</link>
@@ -206,46 +246,6 @@
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
       <category>Industry</category>
       <description>S&amp;P lowered Nvidia&#x27;s credit rating one notch to AA- with a negative outlook. It said the company&#x27;s finances remain strong and pointed to weak internal controls, executive oversight and export-compliance investigations. Nvidia has guaranteed up to $118 billion of other companies&#x27; obligations, most of it tied to an Ohio data center campus where OpenAI is the tenant.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Much of the AI buildout rests on Nvidia&#x27;s balance sheet and promises. A ratings agency flagging governance risk is a reminder that compute supply depends on financing as well as chips. &#8212; Fortune</description>
-    </item>
-    <item>
-      <title>Dutch court bans Meta from selling its smart glasses over privacy</title>
-      <link>https://thenextweb.com/news/dutch-court-bans-meta-smart-glasses-sales-netherlands</link>
-      <guid isPermaLink="false">2026-12-26:Dutch court bans Meta from selling its smart glasses over privacy</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Policy</category>
-      <description>An Amsterdam court has ordered Meta to stop selling its smart glasses in the Netherlands, finding the recording light does too little to warn bystanders. The interim ruling also restricts processing recordings of people there without a valid legal basis. Meta says it will appeal.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Anyone building camera or wearable AI should treat bystander consent as a launch requirement, not a footnote. &#8212; The Next Web</description>
-    </item>
-    <item>
-      <title>Palo Alto Networks to Acquire Terra Security, Bringing Agentic Offensive Security to Defenders</title>
-      <link>https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders</link>
-      <guid isPermaLink="false">2026-12-26:Palo Alto Networks to Acquire Terra Security, Bringing Agentic Offensive Security to Defenders</guid>
-      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Industry</category>
-      <description>Palo Alto Networks plans to buy Terra Security, which uses AI agents with human oversight to probe systems for exploitable flaws. No price was disclosed. Terra will be built into the Cortex platform after the deal closes.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Continuous agent-driven penetration testing is moving into mainstream security suites, so expect it to become a normal part of shipping software. &#8212; Palo Alto Networks</description>
-    </item>
-    <item>
-      <title>Kimi K3.2 Flash now available on AI Gateway</title>
-      <link>https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway</link>
-      <guid isPermaLink="false">2026-12-26:Kimi K3.2 Flash now available on AI Gateway</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Vercel added Moonshot AI&#x27;s Kimi K3.2 Flash, a smaller model with a 1M-token context window, to AI Gateway. Vercel says it costs over 85% less per token than Kimi K3.1 Pro, which is still recommended for the hardest tasks.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; A cheap long-context model is worth testing on high-volume jobs like extraction and classification. &#8212; Vercel</description>
-    </item>
-    <item>
-      <title>Automations cron trigger and more in Copilot for JetBrains</title>
-      <link>https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/</link>
-      <guid isPermaLink="false">2026-12-26:Automations cron trigger and more in Copilot for JetBrains</guid>
-      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>GitHub&#x27;s Copilot update for JetBrains IDEs adds a preview cron trigger for scheduling agent automations, with a way to stop active runs. Assisted approvals for agent sessions are now generally available.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Scheduled agent runs inside the IDE make recurring chores easier to hand off, so check what they are allowed to approve. &#8212; GitHub Changelog</description>
-    </item>
-    <item>
-      <title>Cognition brings its AI coding agent Devin to iPhone and iPad [Reported]</title>
-      <link>https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/</link>
-      <guid isPermaLink="false">2026-12-26:Cognition brings its AI coding agent Devin to iPhone and iPad</guid>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
-      <category>Build</category>
-      <description>Cognition has released its Devin coding agent for iPhone and iPad. Developers can start cloud sessions, get notified when input is needed, and review and merge pull requests from their phone.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Why it matters&lt;/b&gt; Supervising coding agents is becoming a phone task, which makes clear review habits more important before you tap merge. &#8212; TechCrunch</description>
     </item>
   </channel>
 </rss>
